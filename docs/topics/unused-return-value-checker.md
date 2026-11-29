@@ -16,7 +16,7 @@ São valores retornados por expressões que produzem algo diferente de
 * Armazenados em uma variável ou propriedade.
 * Retornados ou lançados.
 * Passados como argumento para outra função.
-* Usados como receptor em uma chamada ou chamada segura.
+* Usados como receiver em uma chamada ou chamada segura.
 * Verificados em uma condição como `if`, `when` ou `while`.
 * Usados como a última instrução de um lambda.
 
@@ -49,13 +49,13 @@ Ela tem os seguintes modos:
 
 * `disable` desativa o verificador de valores de retorno não utilizados (padrão).
 * `check` ativa o verificador e reporta avisos para resultados ignorados de [funções marcadas](#mark-functions-to-check-ignored-results).
-* `full` ativa o verificador, trata todas as funções do seu projeto como [marcadas](#mark-functions-to-check-ignored-results) e reporta avisos para resultados ignorados.
+* `full` ativa o verificador, trata todas as funções do projeto como [marcadas](#mark-functions-to-check-ignored-results) e reporta avisos para resultados ignorados.
 
 > Todas as funções marcadas são propagadas como tal, e os resultados ignorados são reportados se o verificador estiver ativado em projetos que usam seu código como dependência.
 > 
 {style="note"}
 
-Para usar o verificador de valores de retorno não utilizados no seu projeto, adicione a opção de compilador ao arquivo de configuração do build:
+Para usar o verificador de valores de retorno não utilizados no projeto, adicione a opção de compilador ao arquivo de configuração do build:
 
 <tabs>
 <tab id="kotlin" title="Gradle">
@@ -93,7 +93,7 @@ kotlin {
 Quando você define [a opção de compilador `-Xreturn-value-checker`](#configure-the-unused-return-value-checker) como `check`,
 o verificador reporta resultados ignorados apenas de expressões marcadas, como a maioria das funções da biblioteca padrão do Kotlin.
 
-Para marcar o seu próprio código,
+Para marcar código próprio,
 use a anotação [`@MustUseReturnValues`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-must-use-return-values/).
 Você pode aplicá-la a um arquivo, classe ou função, dependendo do escopo que deseja que o verificador cubra.
 
@@ -184,10 +184,10 @@ fun check(g: Greeter) {
 
 ## Verificar resultados não utilizados em funções de ordem superior {id="check-for-unused-results-in-higher-order-functions"}
 
-Algumas funções de ordem superior, como a função de escopo `let`, retornam o resultado de um lambda.
+Algumas funções de ordem superior, como a scope function `let`, retornam o resultado de um lambda.
 Para verificar resultados de lambda não utilizados em funções de ordem superior, adicione o contrato `returnsResultOf()` [Experimental](components-stability.md#stability-levels-explained) ao contrato da função.
 
-> Os contratos do Kotlin são Experimental. Para aderir, adicione a anotação `@OptIn(ExperimentalContracts::class)` ao declarar uma função com contrato.
+> Os contratos do Kotlin são Experimental. Para habilitar, adicione a anotação `@OptIn(ExperimentalContracts::class)` ao declarar uma função com contrato.
 >
 {style="warning"}
 
@@ -223,7 +223,7 @@ fun handleNullablePackageName(packageName: String?, builder: StringBuilder) {
 >
 {style="warning"}
 
-Para habilitar no seu projeto, adicione a seguinte opção de compilador ao arquivo de build:
+Para habilitar no projeto, adicione a seguinte opção de compilador ao arquivo de build:
 
 <tabs group="build-system">
 <tab title="Gradle" group-key="gradle">

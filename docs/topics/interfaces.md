@@ -72,7 +72,7 @@ data class Employee(
 
 ## Resolvendo conflitos de sobrescrita {id="resolving-overriding-conflicts"}
 
-Quando você declara muitos tipos na sua lista de supertipos, pode herdar mais de uma implementação do mesmo método:
+Quando você declara muitos tipos na lista de supertipos, pode herdar mais de uma implementação do mesmo método:
 
 ```kotlin
 interface A {

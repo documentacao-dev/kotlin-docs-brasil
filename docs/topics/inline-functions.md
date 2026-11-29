@@ -5,7 +5,7 @@ um closure. Um closure é um escopo de variáveis que podem ser acessadas no cor
 Alocações de memória (tanto para objetos de função quanto para classes) e chamadas virtuais introduzem overhead em tempo de execução.
 
 Mas, em muitos casos, esse tipo de overhead pode ser eliminado ao fazer inlining das expressões lambda.
-As funções mostradas abaixo são bons exemplos dessa situação. A função `lock()` poderia ser facilmente incorporada nos pontos de chamada.
+As funções mostradas abaixo são bons exemplos dessa situação. A função `lock()` poderia ser facilmente inlinada nos pontos de chamada.
 Considere o caso a seguir:
 
 ```kotlin
@@ -29,7 +29,7 @@ Para que o compilador faça isso, marque a função `lock()` com o modificador `
 inline fun <T> lock(lock: Lock, body: () -> T): T { ... }
 ```
 
-O modificador `inline` afeta tanto a própria função quanto as lambdas passadas a ela: todas elas serão incorporadas
+O modificador `inline` afeta tanto a própria função quanto as lambdas passadas a ela: todas elas serão inlinadas
 no ponto de chamada.
 
 O inlining pode fazer o código gerado crescer. No entanto, se você fizer isso de forma razoável (evitando fazer inlining de funções grandes),
@@ -79,7 +79,7 @@ fun main() {
 ```
 {kotlin-runnable="true" validate="false"}
 
-Mas, se a função para a qual a lambda é passada for inline, o return também pode ser incorporado. Por isso, ele é permitido:
+Mas, se a função para a qual a lambda é passada for inline, o return também pode ser inlinado. Por isso, ele é permitido:
 
 ```kotlin
 inline fun inlined(block: () -> Unit) {
@@ -183,7 +183,7 @@ inline fun <reified T> TreeNode.findParentOfType(): T? {
 ```
 
 O código acima marca o parâmetro de tipo com o modificador `reified` para torná-lo acessível dentro da função,
-quase como se fosse uma classe normal. Como a função é incorporada, não é necessária reflexão, e operadores comuns como `!is`
+quase como se fosse uma classe normal. Como a função é inlinada, não é necessária reflexão, e operadores comuns como `!is`
 e `as` ficam disponíveis para uso. Além disso, você pode chamar a função como mostrado acima: `myTree.findParentOfType<MyTreeNodeType>()`.
 
 Embora a reflexão possa não ser necessária em muitos casos, você ainda pode usá-la com um parâmetro de tipo reified:
@@ -222,13 +222,13 @@ inline var bar: Bar
     set(v) { ... }
 ```
 
-No ponto de chamada, os acessores inline são incorporados como funções inline comuns.
+No ponto de chamada, os acessores inline são inlinados como funções inline comuns.
 
 ## Restrições para funções inline da API pública {id="restrictions-for-public-api-inline-functions"}
 
 Quando uma função inline é `public` ou `protected`, mas não faz parte de uma declaração `private` ou `internal`,
 ela é considerada parte da API pública de um [módulo](visibility-modifiers.md#modules). Ela pode ser chamada em outros módulos e é
-incorporada nesses pontos de chamada também.
+inlinada nesses pontos de chamada também.
 
 Isso impõe certos riscos de incompatibilidade binária causados por mudanças no módulo que declara a função inline,
 caso o módulo chamador não seja recompilado após a mudança.

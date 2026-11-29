@@ -2,7 +2,7 @@
 
 O Kotlin permite fornecer implementações personalizadas para o conjunto predefinido de operadores de tipos. Esses operadores têm
 representação simbólica (como `+` ou `*`) e precedência predefinidas. Para implementar um operador, forneça uma [função membro](functions.md#member-functions)
-ou uma [função de extensão](extensions.md) com um nome específico para o tipo correspondente. Esse tipo se torna o tipo do lado esquerdo
+ou uma [extension function](extensions.md) com um nome específico para o tipo correspondente. Esse tipo se torna o tipo do lado esquerdo
 em operações binárias e o tipo do argumento em operações unárias.
 
 Para sobrecarregar um operador, marque a função correspondente com o modificador `operator`:
@@ -33,8 +33,8 @@ class OrdersList: IndexedContainer {
 Esta tabela significa que, quando o compilador processa, por exemplo, uma expressão `+a`, ele executa os seguintes passos:
 
 * Determina o tipo de `a`, seja ele `T`.
-* Procura uma função `unaryPlus()` com o modificador `operator` e sem parâmetros para o receptor `T`, ou seja, uma função membro
-ou uma função de extensão.
+* Procura uma função `unaryPlus()` com o modificador `operator` e sem parâmetros para o receiver `T`, ou seja, uma função membro
+ou uma extension function.
 * Se a função estiver ausente ou for ambígua, é um erro de compilação.
 * Se a função estiver presente e o tipo de retorno for `R`, a expressão `+a` tem o tipo `R`.
 
@@ -71,7 +71,7 @@ modificar o objeto sobre o qual `inc` ou `dec` foi invocado.
 O compilador executa os seguintes passos para resolver um operador na forma *pós-fixada*, por exemplo `a++`:
 
 * Determina o tipo de `a`, seja ele `T`.
-* Procura uma função `inc()` com o modificador `operator` e sem parâmetros, aplicável ao receptor do tipo `T`.
+* Procura uma função `inc()` com o modificador `operator` e sem parâmetros, aplicável ao receiver do tipo `T`.
 * Verifica se o tipo de retorno da função é um subtipo de `T`.
 
 O efeito do cálculo da expressão é:
@@ -159,8 +159,8 @@ Parênteses são traduzidos em chamadas a `invoke` com o número apropriado de a
 Para as operações de atribuição, por exemplo `a += b`, o compilador executa os seguintes passos:
 
 * Se a função da coluna da direita estiver disponível:
-  * Se a função binária correspondente (ou seja, `plus()` para `plusAssign()`) também estiver disponível, `a` for uma variável mutável e o tipo de retorno de `plus` for um subtipo do tipo de `a`, relata um erro (ambiguidade).
-  * Garante que o tipo de retorno seja `Unit`, e relata um erro caso contrário.
+  * Se a função binária correspondente (ou seja, `plus()` para `plusAssign()`) também estiver disponível, `a` for uma variável mutável e o tipo de retorno de `plus` for um subtipo do tipo de `a`, reporta um erro (ambiguidade).
+  * Garanta que o tipo de retorno seja `Unit` e reporte um erro caso contrário.
   * Gera código para `a.plusAssign(b)`.
 * Caso contrário, tenta gerar código para `a = a + b` (isso inclui uma verificação de tipo: o tipo de `a + b` deve ser um subtipo de `a`).
 
