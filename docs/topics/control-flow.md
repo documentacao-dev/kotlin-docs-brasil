@@ -1,18 +1,18 @@
-[//]: # (title: Conditions and loops)
+[//]: # (title: Condições e loops)
 
-Kotlin gives you flexible tools to control your program's flow. Use `if`, `when`, and loops to define clear, 
-expressive logic for your conditions.
+O Kotlin oferece ferramentas flexíveis para controlar o fluxo do seu programa. Use `if`, `when` e loops para definir uma lógica
+clara e expressiva para as suas condições.
 
-## If expression
+## Expressão if {id="if-expression"}
 
-To use `if` in Kotlin, add the condition to check within parentheses `()` and the action to take if the result is true
-within curly braces `{}`. You can use `else` and `else if` for additional branches and checks.
+Para usar `if` no Kotlin, coloque a condição a ser verificada entre parênteses `()` e a ação a ser executada caso o resultado
+seja verdadeiro entre chaves `{}`. Você pode usar `else` e `else if` para ramificações e verificações adicionais.
 
-You can also write `if` as an expression, which lets you assign its returned value directly to a variable.
-In this form, an `else` branch is required. The `if` expression serves the same purpose as the ternary operator 
-(`condition ? then : else`) found in other languages.
+Você também pode escrever `if` como uma expressão, o que permite atribuir o valor retornado diretamente a uma variável.
+Nessa forma, um ramo `else` é obrigatório. A expressão `if` tem a mesma função do operador ternário
+(`condition ? then : else`) encontrado em outras linguagens.
 
-For example:
+Por exemplo:
 
 ```kotlin
 fun main() {
@@ -46,7 +46,7 @@ fun main() {
 ```
 {kotlin-runnable="true" id="if-else-if-kotlin"}
 
-Each branch in an `if` expression can be a block, where the value of the last expression becomes the result:
+Cada ramo de uma expressão `if` pode ser um bloco, em que o valor da última expressão se torna o resultado:
 
 ```kotlin
 fun main() {
@@ -68,11 +68,11 @@ fun main() {
 ```
 {kotlin-runnable="true" id="if-else-blocks-kotlin"}
 
-## When expressions and statements
+## Expressões e instruções when {id="when-expressions-and-statements"}
 
-`when` is a conditional expression that runs code based on multiple possible values or conditions. It's
-similar to the `switch` statement in Java, C, and other languages. `when` evaluates its argument and compares the result
-against each branch in order until one branch condition is satisfied. For example:
+`when` é uma expressão condicional que executa código com base em vários valores ou condições possíveis. Ele é
+semelhante à instrução `switch` do Java, do C e de outras linguagens. O `when` avalia o argumento dele e compara o resultado
+com cada ramo, em ordem, até que a condição de um ramo seja satisfeita. Por exemplo:
 
 ```kotlin
 fun main() {
@@ -89,13 +89,13 @@ fun main() {
 ```
 {kotlin-runnable="true" id="kotlin-conditions-when-statement"}
 
-You can use `when` either as an **expression** or a **statement**. As an expression, `when` returns a value you can use
-later in your code. As a statement, `when` completes an action without returning a result:
+Você pode usar `when` como **expressão** ou como **instrução**. Como expressão, `when` retorna um valor que você pode usar
+mais adiante no código. Como instrução, `when` executa uma ação sem retornar um resultado:
 
 <table>
    <tr>
-       <td>Expression</td>
-       <td>Statement</td>
+       <td>Expressão</td>
+       <td>Instrução</td>
    </tr>
    <tr>
 <td>
@@ -127,13 +127,13 @@ when (x) {
 </tr>
 </table>
 
-Secondly, you can use `when` with or without a subject. The behavior stays the same either way. Using a subject usually
-makes your code more readable and maintainable because it clearly shows what you're checking.
+Em seguida, você pode usar `when` com ou sem um sujeito. O comportamento é o mesmo nos dois casos. Usar um sujeito geralmente
+deixa o código mais legível e fácil de manter, porque mostra claramente o que você está verificando.
 
 <table>
    <tr>
-       <td>With subject <code>x</code></td>
-       <td>Without subject</td>
+       <td>Com sujeito <code>x</code></td>
+       <td>Sem sujeito</td>
    </tr>
    <tr>
 <td>
@@ -153,13 +153,13 @@ when { ... }
 </tr>
 </table>
 
-How you use `when` determines whether you need to cover all possible cases in your branches. Covering all possible cases
-is called being _exhaustive_.
+A forma como você usa `when` determina se é preciso cobrir todos os casos possíveis nos seus ramos. Cobrir todos os casos
+possíveis é chamado de ser _exaustivo_.
 
-### Statements
+### Instruções {id="statements"}
 
-If you use `when` as a statement, you don't need to cover all possible cases. In this example, some cases aren't covered,
-so no branch is triggered. However, no error occurs:
+Se você usar `when` como instrução, não precisa cobrir todos os casos possíveis. Neste exemplo, alguns casos não são cobertos,
+então nenhum ramo é acionado. Mesmo assim, nenhum erro ocorre:
 
 ```kotlin
 fun main() {
@@ -175,16 +175,16 @@ fun main() {
 ```
 {kotlin-runnable="true" id="kotlin-when-statement"}
 
-Just like with `if`, each branch can be a block, and its value is the value of the last expression in the block.
+Assim como no `if`, cada ramo pode ser um bloco, e o valor dele é o valor da última expressão do bloco.
 
-### Expressions
+### Expressões {id="expressions"}
 
-If you use `when` as an expression, you **must** cover all possible cases. The value of the first matching branch becomes
-the value of the overall expression. If you don't cover all cases, the compiler throws an error.
+Se você usar `when` como expressão, **precisa** cobrir todos os casos possíveis. O valor do primeiro ramo correspondente se
+torna o valor da expressão como um todo. Se você não cobrir todos os casos, o compilador gera um erro.
 
-If your `when` expression has a subject, you can use an `else` branch to make sure that all possible cases are covered, but
-it isn't mandatory. For example, if your subject is a `Boolean`, [`enum` class](enum-classes.md), [`sealed` class](sealed-classes.md),
-or one of their nullable counterparts, you can cover all cases without an `else` branch:
+Se a sua expressão `when` tiver um sujeito, você pode usar um ramo `else` para garantir que todos os casos possíveis estejam
+cobertos, mas isso não é obrigatório. Por exemplo, se o sujeito for um `Boolean`, uma [`enum` class](enum-classes.md), uma
+[`sealed` class](sealed-classes.md) ou a versão nullable de algum deles, você pode cobrir todos os casos sem um ramo `else`:
 
 ```kotlin
 import kotlin.random.Random
@@ -211,15 +211,17 @@ fun main() {
 ```
 {kotlin-runnable="true" id="kotlin-when-expression-subject"}
 
-> To simplify `when` expressions and reduce repetition, try out context-sensitive resolution (currently in preview).
-> This feature allows you to omit the type name when using enum entries or sealed class members in `when` expressions if the expected type is known.
+> Para simplificar expressões `when` e reduzir a repetição, experimente a resolução sensível ao contexto (atualmente em prévia).
+> Esse recurso permite omitir o nome do tipo ao usar entradas de enum ou membros de sealed class em expressões `when`,
+> se o tipo esperado for conhecido.
 > 
-> For more information, see [Preview of context-sensitive resolution](whatsnew22.md#preview-of-context-sensitive-resolution) or the related [KEEP proposal](https://github.com/Kotlin/KEEP/blob/improved-resolution-expected-type/proposals/context-sensitive-resolution.md).
+> Para mais informações, consulte [Prévia da resolução sensível ao contexto](whatsnew22.md#preview-of-context-sensitive-resolution)
+> ou a [proposta KEEP](https://github.com/Kotlin/KEEP/blob/improved-resolution-expected-type/proposals/context-sensitive-resolution.md) relacionada.
 > 
 {style="tip"}
 
-If your `when` expression **doesn't** have a subject, you **must** have an `else` branch or the compiler throws an error.
-The `else` branch is evaluated when none of the other branch conditions are satisfied:
+Se a sua expressão `when` **não** tiver um sujeito, você **precisa** ter um ramo `else`, senão o compilador gera um erro.
+O ramo `else` é avaliado quando nenhuma das outras condições dos ramos é satisfeita:
 
 ```kotlin
 fun main() {
@@ -240,12 +242,12 @@ fun main() {
 ```
 {kotlin-runnable="true" id="kotlin-when-no-subject"}
 
-### Other ways to use when
+### Outras formas de usar when {id="other-ways-to-use-when"}
 
-`when` expressions and statements offer different ways to simplify your code, handle multiple conditions, and perform 
-type checks.
+As expressões e instruções `when` oferecem formas diferentes de simplificar o código, tratar várias condições e fazer
+verificações de tipo.
 
-Group multiple conditions into a single branch using commas: 
+Agrupe várias condições em um único ramo usando vírgulas: 
 
 ```kotlin
 fun main() {
@@ -260,7 +262,7 @@ fun main() {
 ```
 {kotlin-runnable="true" id="kotlin-when-multiple-cases"}
 
-Use expressions that evaluate to `true` or `false` as branch conditions:
+Use expressões que resultam em `true` ou `false` como condições dos ramos:
 
 ```kotlin
 fun main() {
@@ -278,7 +280,7 @@ fun main() {
 ```
 {kotlin-runnable="true" id="kotlin-when-branch-expression"}
 
-Check whether a value is or isn't contained in a [range](ranges.md) or collection using the `in` or `!in` keywords:
+Verifique se um valor está ou não contido em um [intervalo](ranges.md) ou em uma coleção usando as palavras-chave `in` ou `!in`:
 
 ```kotlin
 fun main() {
@@ -297,8 +299,8 @@ fun main() {
 ```
 {kotlin-runnable="true" id="kotlin-when-ranges"}
 
-Check a value's type using the `is` or `!is` keywords. Due to [smart casts](typecasts.md#smart-casts), you can access the member functions 
-and properties of the type directly:
+Verifique o tipo de um valor usando as palavras-chave `is` ou `!is`. Graças aos [smart casts](typecasts.md#smart-casts), você
+pode acessar diretamente as funções e propriedades membro do tipo:
 
 ```kotlin
 fun hasPrefix(input: Any): Boolean = when (input) {
@@ -314,8 +316,8 @@ fun main() {
 ```
 {kotlin-runnable="true" id="kotlin-when-type-checks"}
 
-Use `when` instead of a traditional `if`-`else` `if` chain.
-Without a subject, the branch conditions are simply boolean expressions. The first branch with a `true` condition runs:
+Use `when` no lugar de uma cadeia tradicional de `if`-`else if`.
+Sem sujeito, as condições dos ramos são simplesmente expressões booleanas. O primeiro ramo com condição `true` é executado:
 
 ```kotlin
 fun Int.isOdd() = this % 2 != 0
@@ -337,7 +339,7 @@ fun main() {
 ```
 {kotlin-runnable="true" id="kotlin-when-replace-if"}
 
-Finally, capture the subject in a variable by using the following syntax:
+Por fim, capture o sujeito em uma variável usando a seguinte sintaxe:
 
 ```kotlin
 fun main() {
@@ -353,14 +355,14 @@ fun main() {
 ```
 {kotlin-runnable="true" id="kotlin-when-capture-subject"}
 
-The scope of a variable introduced as the subject is restricted to the body of the `when` expression or statement.
+O escopo de uma variável introduzida como sujeito fica restrito ao corpo da expressão ou instrução `when`.
 
-### Guard conditions {id="guard-conditions-in-when-expressions"}
+### Condições de guarda {id="guard-conditions-in-when-expressions"}
 
-Guard conditions allow you to include more than one condition to the branches of a `when` expression or statement, making complex 
-control flow more explicit and concise. You can use guard conditions with `when` as long as it has a subject.
+As condições de guarda permitem incluir mais de uma condição nos ramos de uma expressão ou instrução `when`, tornando o fluxo
+de controle complexo mais explícito e conciso. Você pode usar condições de guarda com `when` desde que ele tenha um sujeito.
 
-Place a guard condition after the primary condition in the same branch, separated by `if`:
+Coloque uma condição de guarda depois da condição principal, no mesmo ramo, separada por `if`:
 
 ```kotlin
 sealed interface Animal {
@@ -401,24 +403,24 @@ fun main() {
 ```
 {kotlin-runnable="true" kotlin-min-compiler-version="2.2" id="kotlin-when-guard-conditions"}
 
-You can't use guard conditions when you have multiple conditions separated by a comma. For example:
+Você não pode usar condições de guarda quando há várias condições separadas por vírgula. Por exemplo:
 
 ```kotlin
 0, 1 -> print("x == 0 or x == 1")
 ```
 
-In a single `when` expression or statement, you can combine branches with and without guard conditions. 
-The code in a branch with a guard condition runs only if both the primary condition and the guard condition evaluate to `true`.
-If the primary condition doesn't match, the guard condition isn't evaluated. 
+Em uma mesma expressão ou instrução `when`, você pode combinar ramos com e sem condições de guarda.
+O código de um ramo com condição de guarda só é executado se a condição principal e a condição de guarda resultarem em `true`.
+Se a condição principal não corresponder, a condição de guarda não é avaliada.
 
-Since `when` statements don't need to cover all cases, using guard conditions in `when` statements without an 
-`else` branch means that if no conditions match, no code is run. 
+Como as instruções `when` não precisam cobrir todos os casos, usar condições de guarda nelas sem um ramo `else`
+significa que, se nenhuma condição corresponder, nenhum código é executado.
 
-Unlike statements, `when` expressions must cover all cases. If you use guard conditions in `when` expressions without an `else` branch,
-the compiler requires you to handle every possible case to avoid runtime errors.
+Diferentemente das instruções, as expressões `when` precisam cobrir todos os casos. Se você usar condições de guarda em
+expressões `when` sem um ramo `else`, o compilador exige que você trate todos os casos possíveis para evitar erros em tempo de execução.
 
-Combine multiple guard conditions within a single branch using the boolean operators `&&` (AND) or `||` (OR).
-Use parentheses around the boolean expressions to [avoid confusion](coding-conventions.md#guard-conditions-in-when-expression):
+Combine várias condições de guarda em um único ramo usando os operadores booleanos `&&` (E) ou `||` (OU).
+Use parênteses em volta das expressões booleanas para [evitar confusão](coding-conventions.md#guard-conditions-in-when-expression):
 
 ```kotlin
 when (animal) {
@@ -426,7 +428,7 @@ when (animal) {
 }
 ```
 
-Guard conditions also support `else if`:
+As condições de guarda também aceitam `else if`:
 
 ```kotlin
 when (animal) {
@@ -441,22 +443,23 @@ when (animal) {
 }
 ```
 
-### Bytecode generation on the JVM
+### Geração de bytecode na JVM {id="bytecode-generation-on-the-jvm"}
 
-When you compile Kotlin code for JVM 21 or later, the compiler generates an [`invokedynamic`](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/invoke/package-summary.html)
-instruction for eligible `when` expressions. This produces smaller bytecode, similar to the bytecode produced by Java `switch` statements.
+Ao compilar código Kotlin para a JVM 21 ou posterior, o compilador gera uma instrução
+[`invokedynamic`](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/invoke/package-summary.html)
+para expressões `when` elegíveis. Isso produz um bytecode menor, semelhante ao bytecode gerado por instruções `switch` do Java.
 
-The compiler uses `invokedynamic` with the [`SwitchBootstraps.typeSwitch()`](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/runtime/SwitchBootstraps.html)
-method when all the following conditions are met:
+O compilador usa `invokedynamic` com o método [`SwitchBootstraps.typeSwitch()`](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/runtime/SwitchBootstraps.html)
+quando todas as condições a seguir são atendidas:
 
-* All conditions except for `else` are `is` or `null` checks.
-* The `when` expression doesn't contain [guard conditions (`if`)](#guard-conditions-in-when-expressions).
-* The conditions don't include types that can't be type-checked directly, such as mutable Kotlin collections
-  (`MutableList`) or function types (`kotlin.Function1`, `kotlin.Function2`, and so on).
-* The `when` expression has at least two conditions besides `else`.
-* All branches check the same subject of the `when` expression.
+* Todas as condições, exceto `else`, são verificações com `is` ou `null`.
+* A expressão `when` não contém [condições de guarda (`if`)](#guard-conditions-in-when-expressions).
+* As condições não incluem tipos que não podem ser verificados diretamente, como coleções mutáveis do Kotlin
+  (`MutableList`) ou tipos de função (`kotlin.Function1`, `kotlin.Function2`, e assim por diante).
+* A expressão `when` tem pelo menos duas condições além de `else`.
+* Todos os ramos verificam o mesmo sujeito da expressão `when`.
 
-For example:
+Por exemplo:
 
 ```kotlin
 open class Shape
@@ -473,18 +476,18 @@ fun countCorners(shape: Shape) = when (shape) {
 }
 ```
 
-The `when (shape)` expression here compiles to a single `invokedynamic` type switch instead of multiple `instanceof` checks
-in the bytecode.
+Aqui, a expressão `when (shape)` é compilada para um único type switch via `invokedynamic`, em vez de várias verificações
+`instanceof` no bytecode.
 
-## For loops
+## Loops for {id="for-loops"}
 
-Use the `for` loop to iterate through a [collection](collections-overview.md), [array](arrays.md), or [range](ranges.md):
+Use o loop `for` para iterar sobre uma [coleção](collections-overview.md), um [array](arrays.md) ou um [intervalo](ranges.md):
 
 ```kotlin
 for (item in collection) print(item)
 ```
 
-The body of a `for` loop can be a block with curly braces `{}`.
+O corpo de um loop `for` pode ser um bloco entre chaves `{}`.
 
 ```kotlin
 fun main() {
@@ -503,9 +506,9 @@ fun main() {
 ```
 {kotlin-runnable="true" id="kotlin-for-loop"}
 
-### Ranges
+### Intervalos {id="ranges"}
 
-To iterate over a range of numbers, use a [range expression](ranges.md) with `..` and `..<` operators:
+Para iterar sobre um intervalo de números, use uma [expressão de intervalo](ranges.md) com os operadores `..` e `..<`:
 
 ```kotlin
 fun main() {
@@ -537,7 +540,7 @@ fun main() {
 
 ### Arrays
 
-If you want to iterate through an array or a list with an index, you can use the `indices` property:
+Se você quiser iterar sobre um array ou uma lista com índice, pode usar a propriedade `indices`:
 
 ```kotlin
 fun main() {
@@ -554,7 +557,7 @@ fun main() {
 ```
 {kotlin-runnable="true" id="kotlin-for-loop-array"}
 
-Alternatively, you can use the [`.withIndex()`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/with-index.html) function from the standard library:
+Como alternativa, você pode usar a função [`.withIndex()`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/with-index.html) da biblioteca padrão:
 
 ```kotlin
 fun main() {
@@ -571,16 +574,16 @@ fun main() {
 ```
 {kotlin-runnable="true" id="kotlin-for-loop-array-index"}
 
-### Iterators
+### Iteradores {id="iterators"}
 
-The `for` loop iterates through anything that provides an [iterator](iterators.md). Collections provide iterators by 
-default, whereas ranges and arrays are compiled into index-based loops.
+O loop `for` itera sobre qualquer coisa que forneça um [iterador](iterators.md). As coleções fornecem iteradores por padrão,
+enquanto intervalos e arrays são compilados em loops baseados em índice.
 
-You can create your own iterators by providing a member or extension function called `iterator()` that returns an `Iterator<>`. 
-The `iterator()` function must have a `next()` function and a `hasNext()` function that returns a `Boolean`.
+Você pode criar os seus próprios iteradores fornecendo uma função membro ou de extensão chamada `iterator()` que retorna um
+`Iterator<>`. A função `iterator()` precisa ter uma função `next()` e uma função `hasNext()` que retorna um `Boolean`.
 
-The easiest way to create your own iterator for a class is to inherit from the [`Iterable<T>`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-iterable/) interface and override the
-`iterator()`, `next()`, and `hasNext()` functions that are already there. For example:
+A forma mais fácil de criar um iterador próprio para uma classe é herdar da interface [`Iterable<T>`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-iterable/)
+e sobrescrever as funções `iterator()`, `next()` e `hasNext()` que já estão lá. Por exemplo:
 
 ```kotlin
 class Booklet(val totalPages: Int) : Iterable<Int> {
@@ -605,11 +608,11 @@ fun main() {
 ```
 {kotlin-runnable="true" id="kotlin-for-loop-inherit-iterator"}
 
-> Learn more about [interfaces](interfaces.md) and [inheritance](inheritance.md).
+> Saiba mais sobre [interfaces](interfaces.md) e [herança](inheritance.md).
 > 
 {style="tip"}
 
-Alternatively, you can create the functions from scratch. In this case, add the `operator` keyword to the functions:
+Como alternativa, você pode criar as funções do zero. Nesse caso, adicione a palavra-chave `operator` às funções:
 
 ```kotlin
 //sampleStart
@@ -642,16 +645,16 @@ fun main() {
 ```
 {kotlin-runnable="true" id="kotlin-for-loop-iterator-from-scratch"}
 
-## While loops
+## Loops while {id="while-loops"}
 
-`while` and `do-while` loops run the code in their body continuously while the condition is satisfied.
-The difference between them is the condition checking time:
+Os loops `while` e `do-while` executam o código do corpo continuamente enquanto a condição for satisfeita.
+A diferença entre eles está no momento em que a condição é verificada:
 
-* `while` checks the condition and, if it's satisfied, runs the code in its body and then returns to the condition check.
-* `do-while` runs the code in its body and then checks the condition. If it's satisfied, the loop repeats. So, the body of `do-while`
-runs at least once, regardless of the condition.
+* `while` verifica a condição e, se ela for satisfeita, executa o código do corpo e depois volta a verificar a condição.
+* `do-while` executa o código do corpo e depois verifica a condição. Se ela for satisfeita, o loop se repete. Assim, o corpo
+do `do-while` é executado pelo menos uma vez, independentemente da condição.
 
-For a `while` loop, place the condition to check in parentheses `()` and the body within curly braces `{}`:
+Em um loop `while`, coloque a condição a ser verificada entre parênteses `()` e o corpo entre chaves `{}`:
 
 ```kotlin
 fun main() {
@@ -672,7 +675,7 @@ fun main() {
 ```
 {kotlin-runnable="true" id="kotlin-while-loop"}
 
-For a `do-while` loop, place the body within curly braces `{}` first before the condition to check in parentheses `()`:
+Em um loop `do-while`, coloque primeiro o corpo entre chaves `{}` e depois a condição a ser verificada entre parênteses `()`:
 
 ```kotlin
 import kotlin.random.Random
@@ -694,6 +697,8 @@ fun main() {
 ```
 {kotlin-runnable="true" id="kotlin-do-while-loop"}
 
-## Break and continue in loops
+## Break e continue em loops {id="break-and-continue-in-loops"}
 
-Kotlin supports traditional `break` and `continue` operators in loops. See [Returns and jumps](returns.md).
+O Kotlin tem os operadores tradicionais `break` e `continue` para loops. Veja [Retornos e saltos](returns.md).
+
+<!-- ia-translate: true -->

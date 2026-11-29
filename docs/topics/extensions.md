@@ -1,21 +1,19 @@
-[//]: # (title: Extensions)
+[//]: # (title: Extensões)
 
-Kotlin _extensions_ let you extend a class or an interface with new functionality without using inheritance or
-design patterns like _Decorator_. They are useful when working with third-party libraries you can't modify 
-directly. Once created, you call these extensions as if they were members of the original class or interface.
+_Extensões_ do Kotlin permitem estender uma classe ou uma interface com novas funcionalidades sem usar herança ou padrões de projeto como o _Decorator_. Elas são úteis ao trabalhar com bibliotecas de terceiros que você não pode modificar diretamente. Depois de criadas, você chama essas extensões como se fossem membros da classe ou interface original.
 
-The most common forms of extensions are [_extension functions_](#extension-functions) and [_extension properties_](#extension-properties).
+As formas mais comuns de extensões são [_funções de extensão_](#extension-functions) e [_propriedades de extensão_](#extension-properties).
 
-Importantly, extensions don't modify the classes or interfaces they extend. When you define an extension, you don't add new members.
-You make new functions callable or new properties accessible using the same syntax.
+Importante: extensões não modificam as classes ou interfaces que estendem. Ao definir uma extensão, você não adiciona novos membros.
+Você torna novas funções chamáveis ou novas propriedades acessíveis usando a mesma sintaxe.
 
 ## Receivers
 
-Extensions are always called on a receiver. The receiver has to have the same type as the class or interface being extended.
-To use an extension, prefix it with the receiver followed by a `.` and the function or property name.
+Extensões são sempre chamadas em um receiver. O receiver precisa ter o mesmo tipo da classe ou interface sendo estendida.
+Para usar uma extensão, prefixe-a com o receiver seguido de um `.` e o nome da função ou propriedade.
 
-For example, the [`.appendLine()`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.text/append-line.html) extension function from the standard library extends the `StringBuilder` class.
-So in this case, the receiver is a `StringBuilder` instance, and the _receiver type_ is `StringBuilder`:
+Por exemplo, a função de extensão [`.appendLine()`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.text/append-line.html) da biblioteca padrão estende a classe `StringBuilder`.
+Nesse caso, o receiver é uma instância de `StringBuilder`, e o _receiver type_ é `StringBuilder`:
 
 ```kotlin
 fun main() { 
@@ -35,17 +33,17 @@ fun main() {
 ```
 {kotlin-runnable="true" id="kotlin-extension-function-stringbuilder"}
 
-## Extension functions
+## Funções de extensão {id="extension-functions"}
 
-Before creating your own extension functions, see if what you are looking for is already available in the Kotlin [standard library](https://kotlinlang.org/api/core/kotlin-stdlib/).
-The standard library provides many useful extension functions for:
+Antes de criar as suas próprias funções de extensão, veja se o que você procura já está disponível na [biblioteca padrão](https://kotlinlang.org/api/core/kotlin-stdlib/) do Kotlin.
+A biblioteca padrão oferece muitas funções de extensão úteis para:
 
-* Operating on collections: [`.map()`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/map.html), [`.filter()`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/filter.html), [`.reduce()`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/reduce.html), [`.fold()`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/fold.html), [`.groupBy()`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/group-by.html).
-* Converting to strings: [`.joinToString()`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/join-to-string.html).
-* Working with null values: [`.filterNotNull()`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/filter-not-null.html).
+* Operar sobre coleções: [`.map()`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/map.html), [`.filter()`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/filter.html), [`.reduce()`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/reduce.html), [`.fold()`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/fold.html), [`.groupBy()`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/group-by.html).
+* Converter para strings: [`.joinToString()`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/join-to-string.html).
+* Trabalhar com valores nulos: [`.filterNotNull()`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/filter-not-null.html).
 
-To create your own extension function, prefix its name with a receiver type followed by a `.`. In this example, the `.truncate()`
-function extends the `String` class, so the receiver type is `String`:
+Para criar sua própria função de extensão, prefixe o nome dela com um tipo de receiver seguido de um `.`. Neste exemplo, a função
+`.truncate()` estende a classe `String`, então o tipo do receiver é `String`:
 
 ```kotlin
 fun String.truncate(maxLength: Int): String {
@@ -64,10 +62,10 @@ fun main() {
 ```
 {kotlin-runnable="true" id="kotlin-extension-function-truncate"}
 
-The `.truncate()` function truncates any string that it's called on by the number in the `maxLength` argument and adds an ellipsis `...`.
-If the string is shorter than `maxLength`, the function returns the original string.
+A função `.truncate()` trunca qualquer string sobre a qual é chamada usando o número do argumento `maxLength` e adiciona reticências `...`.
+Se a string for menor que `maxLength`, a função retorna a string original.
 
-In this example, the `.displayInfo()` function extends the `User` interface:
+Neste exemplo, a função `.displayInfo()` estende a interface `User`:
 
 ```kotlin
 interface User {
@@ -88,11 +86,9 @@ fun main() {
 ```
 {kotlin-runnable="true" id="kotlin-extension-function-interface"}
 
-The `.displayInfo()` function returns a string containing the `name` and `email` of a `RegularUser` instance. Defining 
-an extension on an interface like this is useful when you want to add functionality to all types that implement an interface
-only once.
+A função `.displayInfo()` retorna uma string contendo o `name` e o `email` de uma instância de `RegularUser`. Definir uma extensão em uma interface desse jeito é útil quando você quer adicionar funcionalidade a todos os tipos que implementam uma interface, de uma só vez.
 
-In this example, the `.mostVoted()` function extends the `Map<String, Int>` class:
+Neste exemplo, a função `.mostVoted()` estende a classe `Map<String, Int>`:
 
 ```kotlin
 fun Map<String, Int>.mostVoted(): String? {
@@ -112,16 +108,14 @@ fun main() {
 ```
 {kotlin-runnable="true" id="kotlin-extension-function-mostvoted"}
 
-The `.mostVoted()` function iterates through the key-value pairs of the map it's called on and uses the [`maxByOrNull()`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/max-by-or-null.html)
-function to return the key of the pair containing the highest value. If the map is empty, the `maxByOrNull()` function
-returns `null`. The `mostVoted()` function uses a safe call `?.` to only access the `key` property when the `maxByOrNull()` function
-returns a non-null value.
+A função `.mostVoted()` itera pelos pares chave-valor do mapa sobre o qual é chamada e usa a função [`maxByOrNull()`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/max-by-or-null.html)
+para retornar a chave do par com o maior valor. Se o mapa estiver vazio, `maxByOrNull()` retorna `null`. A função `mostVoted()` usa uma chamada segura `?.` para acessar a propriedade `key` apenas quando `maxByOrNull()`
+retorna um valor não nulo.
 
-### Generic extension functions
+### Funções de extensão genéricas {id="generic-extension-functions"}
 
-To create generic extension functions, declare the generic type parameter before the function name
-to make it available in the receiver type expression. In this example, the `.endpoints()` function extends `List<T>` 
-where `T` can be any type:
+Para criar funções de extensão genéricas, declare o parâmetro de tipo genérico antes do nome da função, para torná-lo disponível na expressão do tipo do receiver. Neste exemplo, a função `.endpoints()` estende `List<T>`,
+em que `T` pode ser qualquer tipo:
 
 ```kotlin
 fun <T> List<T>.endpoints(): Pair<T, T> {
@@ -143,20 +137,17 @@ fun main() {
 ```
 {kotlin-runnable="true" id="kotlin-extension-function-endpoints"}
 
-The `.endpoints()` function returns a pair containing the first and last elements of the list that it's called on.
-Inside the function body, it calls the `first()` and `last()` functions and combines their returned values into a `Pair`
-using the `to` infix function.
+A função `.endpoints()` retorna um par contendo o primeiro e o último elementos da lista sobre a qual é chamada.
+Dentro do corpo da função, ela chama as funções `first()` e `last()` e combina os valores retornados em um `Pair`
+usando a função infix `to`.
 
-For more information about generics, see [generic functions](generics.md).
+Para mais informações sobre genéricos, veja [funções genéricas](generics.md).
 
-### Nullable receivers
+### Receivers nuláveis {id="nullable-receivers"}
 
-You can define extension functions with a nullable receiver type, which allows you to call them on a variable
-even if its value is null. When the receiver is `null`, `this` is also `null`. Make sure to handle nullability correctly
-within your functions. For example, use `this == null` checks inside function bodies, [safe calls `?.`](null-safety.md#safe-call-operator), or the [Elvis operator `?:`](null-safety.md#elvis-operator).
+Você pode definir funções de extensão com um tipo de receiver nulável, o que permite chamá-las em uma variável mesmo que o valor seja null. Quando o receiver é `null`, `this` também é `null`. Garanta que a nulabilidade seja tratada corretamente dentro das suas funções. Por exemplo, use verificações `this == null` dentro dos corpos das funções, [chamadas seguras `?.`](null-safety.md#safe-call-operator) ou o [operador Elvis `?:`](null-safety.md#elvis-operator).
 
-In this example, you can call the `.toString()` function without checking for `null` because the check already happens inside
-the extension function:
+Neste exemplo, você pode chamar a função `.toString()` sem verificar se o valor é `null`, porque a verificação já acontece dentro da função de extensão:
 
 ```kotlin
 fun main() {
@@ -181,11 +172,10 @@ fun main() {
 ```
 {kotlin-runnable="true" id="kotlin-extension-function-nullable-receiver"}
 
-### Extension or member functions?
+### Funções de extensão ou de membro? {id="extension-or-member-functions"}
 
-Since extension and member function calls have the same notation, how does the compiler know which one to use?
-Extension functions are dispatched _statically_, meaning the compiler determines which function to call based on the
-receiver type at compile time. For example:
+Como chamadas de funções de extensão e de membro têm a mesma notação, como o compilador sabe qual usar?
+Funções de extensão são despachadas _estaticamente_, ou seja, o compilador determina qual função chamar com base no tipo do receiver em tempo de compilação. Por exemplo:
 
 ```kotlin
 fun main() {
@@ -207,15 +197,11 @@ fun main() {
 ```
 {kotlin-runnable="true" id="kotlin-extension-function-shape"}
 
-In this example, the compiler calls the `Shape.getName()` extension function because the parameter `shape` is declared
-as type `Shape`. Because extension functions are resolved statically, the compiler chooses the function based on the declared
-type, not the actual instance.
+Neste exemplo, o compilador chama a função de extensão `Shape.getName()` porque o parâmetro `shape` é declarado como do tipo `Shape`. Como funções de extensão são resolvidas estaticamente, o compilador escolhe a função com base no tipo declarado, e não na instância real.
 
-So even though the example passes a `Rectangle` instance, the `.getName()` function resolves to `Shape.getName()` since the 
-variable is declared as type `Shape`.
+Então, mesmo que o exemplo passe uma instância de `Rectangle`, a função `.getName()` resolve para `Shape.getName()`, já que a variável é declarada como do tipo `Shape`.
 
-If a class has a member function and there's an extension function with the same receiver type,
-the same name, and compatible arguments, the member function takes precedence. For example:
+Se uma classe tiver uma função de membro e existir uma função de extensão com o mesmo tipo de receiver, o mesmo nome e argumentos compatíveis, a função de membro tem precedência. Por exemplo:
 
 ```kotlin
 fun main() {
@@ -233,7 +219,7 @@ fun main() {
 ```
 {kotlin-runnable="true" id="kotlin-extension-function-member-function"}
 
-However, extension functions can overload member functions that have the same name but a _different_ signature:
+No entanto, funções de extensão podem sobrecarregar funções de membro que têm o mesmo nome, mas uma assinatura _diferente_:
 
 ```kotlin
 fun main() {
@@ -252,15 +238,13 @@ fun main() {
 ```
 {kotlin-runnable="true" id="kotlin-extension-function-member-function-overload"}
 
-In this example, since an `Int` is passed to the `.printFunctionType()` function, the compiler chooses the extension
-function because it matches the signature. The compiler ignores the member function, which takes no arguments.
+Neste exemplo, como um `Int` é passado para a função `.printFunctionType()`, o compilador escolhe a função de extensão porque ela corresponde à assinatura. O compilador ignora a função de membro, que não recebe argumentos.
 
-### Anonymous extension functions
+### Funções de extensão anônimas {id="anonymous-extension-functions"}
 
-You can define extension functions without giving them a name. This is useful when you want to avoid cluttering the global
-namespace or when you need to pass some extension behavior as a parameter.
+Você pode definir funções de extensão sem dar um nome a elas. Isso é útil quando você quer evitar poluir o namespace global ou quando precisa passar algum comportamento de extensão como parâmetro.
 
-For example, suppose you want to extend a data class with a one-time function to calculate shipping, without giving it a name:
+Por exemplo, suponha que você queira estender uma data class com uma função de uso único para calcular o frete, sem dar um nome a ela:
 
 ```kotlin
 fun main() {
@@ -276,8 +260,7 @@ fun main() {
 ```
 {kotlin-runnable="true" id="kotlin-extension-function-anonymous"}
 
-To pass extension behavior as a parameter, use a [lambda expression](lambdas.md#lambda-expression-syntax) with a type annotation.
-For example, let's say you want to check if a number is within a range without defining a named function:
+Para passar comportamento de extensão como parâmetro, use uma [expressão lambda](lambdas.md#lambda-expression-syntax) com uma anotação de tipo. Por exemplo, suponha que você queira verificar se um número está dentro de um intervalo sem definir uma função nomeada:
 
 ```kotlin
 fun main() {
@@ -291,23 +274,19 @@ fun main() {
 ```
  {kotlin-runnable="true" id="kotlin-extension-function-anonymous-lambda"}
 
-In this example, the `isInRange` variable holds a function of type `Int.(min: Int, max: Int) -> Boolean`. The type is
-an extension function on the `Int` class that takes `min` and `max` parameters and returns a `Boolean`.
+Neste exemplo, a variável `isInRange` guarda uma função do tipo `Int.(min: Int, max: Int) -> Boolean`. O tipo é uma função de extensão sobre a classe `Int` que recebe os parâmetros `min` e `max` e retorna um `Boolean`.
 
-The lambda body `{ min, max -> this in min..max }` checks whether the `Int` value the function is called on falls within the
-range between `min` and `max` parameters. If the check is successful, the lambda returns `true`.
+O corpo da lambda `{ min, max -> this in min..max }` verifica se o valor `Int` sobre o qual a função é chamada está dentro do intervalo entre os parâmetros `min` e `max`. Se a verificação for bem-sucedida, a lambda retorna `true`.
 
-For more information, see [Lambda expressions and anonymous functions](lambdas.md).
+Para mais informações, veja [Expressões lambda e funções anônimas](lambdas.md).
 
-## Extension properties
+## Propriedades de extensão {id="extension-properties"}
 
-Kotlin supports extension properties, which are useful for performing data transformations or creating UI display helpers
-without cluttering the class you're working with. 
+O Kotlin oferece suporte a propriedades de extensão, que são úteis para realizar transformações de dados ou criar auxiliares de exibição de UI sem poluir a classe com que você está trabalhando.
 
-To create an extension property, write the name of the class that you want to extend, followed by a `.` and the name of your property.
+Para criar uma propriedade de extensão, escreva o nome da classe que você quer estender, seguido de um `.` e o nome da propriedade.
 
-For example, suppose you have a data class that represents a user with a first and last name, and you want to create a 
-property that returns an email-style username when accessed. Your code might look like this:
+Por exemplo, suponha que você tenha uma data class que representa um usuário com nome e sobrenome, e você queira criar uma propriedade que retorne um nome de usuário no estilo e-mail quando for acessada. Seu código pode ser assim:
 
 ```kotlin
 data class User(val firstName: String, val lastName: String)
@@ -325,9 +304,7 @@ fun main() {
 ```
 {kotlin-runnable="true" id="kotlin-extension-function-property"}
 
-Since extensions don't actually add members to classes, there's no efficient way for an extension
-property to have a [backing field](properties.md#backing-fields). That's why initializers are not allowed for
-extension properties. You can define their behavior only by explicitly providing getters and setters. For example:
+Como extensões não adicionam membros de fato às classes, não há uma forma eficiente de uma propriedade de extensão ter um [backing field](properties.md#backing-fields). Por isso, inicializadores não são permitidos em propriedades de extensão. Você só pode definir o comportamento delas fornecendo explicitamente getters e setters. Por exemplo:
 
 ```kotlin
 data class House(val streetName: String)
@@ -362,15 +339,11 @@ fun main() {
 ```
 {kotlin-runnable="true" id="kotlin-extension-function-property-error"}
 
-In this example, the getter uses the [Elvis operator](null-safety.md#elvis-operator) to return the house number if it exists in the `houseNumbers` map or
-`1`. To learn more about how to write getters and setters, see [Custom getters and setters](properties.md#custom-getters-and-setters).
+Neste exemplo, o getter usa o [operador Elvis](null-safety.md#elvis-operator) para retornar o número da casa, se ele existir no mapa `houseNumbers`, ou `1`. Para saber mais sobre como escrever getters e setters, veja [Getters e setters personalizados](properties.md#custom-getters-and-setters).
 
-## Companion object extensions
+## Extensões de companion object {id="companion-object-extensions"}
 
-If a class defines a [companion object](object-declarations.md#companion-objects), you can also define extension
-functions and properties for the companion object. Just like regular members of the companion object,
-you can call them using only the class name as the qualifier. The compiler names the companion object `Companion` by
-default:
+Se uma classe define um [companion object](object-declarations.md#companion-objects), você também pode definir funções e propriedades de extensão para o companion object. Assim como os membros regulares do companion object, você pode chamá-las usando apenas o nome da classe como qualificador. O compilador nomeia o companion object `Companion` por padrão:
 
 ```kotlin
 class Logger {
@@ -388,15 +361,15 @@ fun main() {
 ```
 {kotlin-runnable="true" id="kotlin-extension-function-companion-object"}
 
-## Declaring extensions as members
+## Declarando extensões como membros {id="declaring-extensions-as-members"}
 
-You can declare extensions for one class inside another. Extensions like this have multiple _implicit receivers_.
-An implicit receiver is an object whose members you can access without qualifying them with [`this`](this-expressions.md#qualified-this):
+Você pode declarar extensões para uma classe dentro de outra. Extensões assim têm múltiplos _receivers implícitos_.
+Um receiver implícito é um objeto cujos membros você pode acessar sem qualificá-los com [`this`](this-expressions.md#qualified-this):
 
-* The class where you declare the extension is the _dispatch receiver_.
-* The extension function's receiver type is the _extension receiver_.
+* A classe onde você declara a extensão é o _dispatch receiver_.
+* O tipo de receiver da função de extensão é o _extension receiver_.
 
-Consider this example where the `Connection` class has an extension function for the `Host` class called `printConnectionString()`:
+Considere este exemplo em que a classe `Connection` tem uma função de extensão para a classe `Host` chamada `printConnectionString()`:
 
 ```kotlin
 class Host(val hostname: String) {
@@ -434,11 +407,9 @@ fun main() {
 ```
 {kotlin-runnable="true" id="kotlin-extension-function-members"}
 
-This example declares the `printConnectionString()` function inside the `Connection` class, so the `Connection` class is the
-dispatch receiver. The extension function's receiver type is the `Host` class, so the `Host` class is the extension receiver.
+Este exemplo declara a função `printConnectionString()` dentro da classe `Connection`, então a classe `Connection` é o dispatch receiver. O tipo de receiver da função de extensão é a classe `Host`, então a classe `Host` é o extension receiver.
 
-If the dispatch receiver and the extension receiver have members with the same name, the extension receiver's member takes
-precedence. To access the dispatch receiver explicitly, use the [qualified `this` syntax](this-expressions.md#qualified-this):
+Se o dispatch receiver e o extension receiver tiverem membros com o mesmo nome, o membro do extension receiver tem precedência. Para acessar o dispatch receiver explicitamente, use a [sintaxe `this` qualificada](this-expressions.md#qualified-this):
 
 ```kotlin
 class Connection {
@@ -451,19 +422,17 @@ class Connection {
 }
 ```
 
-### Overriding member extensions
+### Sobrescrevendo extensões de membro {id="overriding-member-extensions"}
 
-You can declare member extensions as `open` and override them in subclasses, which is useful when you want
-to customize the extension's behavior for each subclass. The compiler handles each receiver type differently:
+Você pode declarar extensões de membro como `open` e sobrescrevê-las em subclasses, o que é útil quando você quer personalizar o comportamento da extensão para cada subclasse. O compilador trata cada tipo de receiver de forma diferente:
 
-| Receiver type      | Resolution time | Dispatch type |
+| Tipo de receiver  | Momento da resolução | Tipo de despacho |
 |--------------------|-----------------|---------------|
-| Dispatch receiver  | Runtime         | Virtual       |
-| Extension receiver | Compile time    | Static        |
+| Dispatch receiver  | Tempo de execução         | Virtual       |
+| Extension receiver | Tempo de compilação    | Estático        |
 
-Consider this example, where the `User` class is `open` and the `Admin` class inherits from it. The `NotificationSender`
-class defines `sendNotification()` extension functions for both `User` and `Admin` classes, and the
-`SpecialNotificationSender` class overrides them:
+Considere este exemplo, em que a classe `User` é `open` e a classe `Admin` herda dela. A classe `NotificationSender`
+define as extensões `sendNotification()` tanto para `User` quanto para `Admin`, e a classe `SpecialNotificationSender` as sobrescreve:
 
 ```kotlin
 open class User
@@ -517,16 +486,13 @@ fun main() {
 ```
 {kotlin-runnable="true" id="kotlin-extension-open"}
 
-The dispatch receiver is resolved at runtime using virtual dispatch, which makes the behavior in the `main()` function
-easier to follow. What may surprise you is that when you call the `notify()` function on an `Admin` instance, the 
-compiler chooses the extension based on the declared type: `user: User`, because it resolves the extension receiver statically.
+O dispatch receiver é resolvido em tempo de execução usando despacho virtual, o que torna o comportamento na função `main()` mais fácil de acompanhar. O que pode surpreender é que, quando você chama a função `notify()` em uma instância de `Admin`, o compilador escolhe a extensão com base no tipo declarado: `user: User`, porque resolve o extension receiver estaticamente.
 
-## Extensions and visibility modifiers
+## Extensões e modificadores de visibilidade {id="extensions-and-visibility-modifiers"}
 
-Extensions use the same [visibility modifiers](visibility-modifiers.md) as regular functions declared in the same scope, including extensions
-declared as members of other classes.
+Extensões usam os mesmos [modificadores de visibilidade](visibility-modifiers.md) que as funções regulares declaradas no mesmo escopo, incluindo extensões declaradas como membros de outras classes.
 
-For example, an extension declared at the top level of a file can access other `private` top-level declarations in the same file:
+Por exemplo, uma extensão declarada no nível superior de um arquivo pode acessar outras declarações `private` de nível superior no mesmo arquivo:
 
 ```kotlin
 // File: StringUtils.kt
@@ -552,7 +518,7 @@ fun main() {
 ```
 {kotlin-runnable="true" id="kotlin-extension-visibility-top-level"}
 
-And if an extension is declared outside its receiver type, it can't access the receiver's `private` or `protected` members:
+E se uma extensão for declarada fora do seu tipo de receiver, ela não pode acessar os membros `private` ou `protected` do receiver:
 
 ```kotlin
 class User(private val password: String) {
@@ -577,7 +543,7 @@ fun main() {
 ```
 {kotlin-runnable="true" id="kotlin-extension-visibility-outside-receiver"}
 
-If an extension is marked as `internal`, it's only accessible within its [module](visibility-modifiers.md#modules):
+Se uma extensão for marcada como `internal`, ela só é acessível dentro do seu [módulo](visibility-modifiers.md#modules):
 
 ```kotlin
 // Networking module
@@ -587,9 +553,9 @@ internal fun String.parseJson(): Map<String, Any> {
 }
 ```
 
-## Scope of extensions
+## Escopo das extensões {id="scope-of-extensions"}
 
-In most cases, you define extensions on the top level, directly under packages:
+Na maioria dos casos, você define extensões no nível superior, diretamente sob os pacotes:
 
 ```kotlin
 package org.example.declarations
@@ -597,7 +563,7 @@ package org.example.declarations
 fun List<String>.getLongestString() { /*...*/}
 ```
 
-To use an extension outside its declaring package, import it at the call site:
+Para usar uma extensão fora do pacote em que foi declarada, importe-a no ponto de chamada:
 
 ```kotlin
 package org.example.usage
@@ -610,4 +576,6 @@ fun main() {
 }
 ```
 
-For more information, see [Imports](packages.md#imports).
+Para mais informações, veja [Importações](packages.md#imports).
+
+<!-- ia-translate: true -->

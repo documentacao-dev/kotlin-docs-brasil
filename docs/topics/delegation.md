@@ -1,9 +1,8 @@
-[//]: # (title: Delegation)
+[//]: # (title: Delegação)
 
-The [Delegation pattern](https://en.wikipedia.org/wiki/Delegation_pattern) has proven to be a good alternative to 
-implementation inheritance, and Kotlin supports it natively requiring zero boilerplate code.
+O [padrão de delegação](https://en.wikipedia.org/wiki/Delegation_pattern) se mostrou uma boa alternativa à herança de implementação, e o Kotlin oferece suporte nativo a ele, sem exigir código repetitivo (boilerplate).
 
-A class `Derived` can implement an interface `Base` by delegating all of its public members to a specified object:
+Uma classe `Derived` pode implementar uma interface `Base` delegando todos os seus membros públicos a um objeto especificado:
 
 ```kotlin
 interface Base {
@@ -26,14 +25,11 @@ fun main() {
 ```
 {kotlin-runnable="true"}
 
-The `by`-clause in the supertype list for `Derived` indicates that `b` will be stored internally in objects 
-of `Derived` and the compiler will generate all the methods of `Base` that forward to `b`.
+A cláusula `by` na lista de supertipos de `Derived` indica que `b` será armazenado internamente nos objetos de `Derived`, e o compilador vai gerar todos os métodos de `Base` que encaminham para `b`.
 
-## Overriding a member of an interface implemented by delegation 
+## Sobrescrevendo um membro de uma interface implementada por delegação {id="overriding-a-member-of-an-interface-implemented-by-delegation"}
 
-[Overrides](inheritance.md#overriding-methods) work as you expect: the compiler will use your `override` 
-implementations instead of those in the delegate object. If you want to add `override fun printMessage() { print("abc") }` to 
-`Derived`, the program would print *abc* instead of *10* when `printMessage` is called:
+[Sobrescritas](inheritance.md#overriding-methods) funcionam como você espera: o compilador usa as suas implementações com `override` em vez das do objeto delegado. Se você adicionar `override fun printMessage() { print("abc") }` a `Derived`, o programa imprimirá *abc* em vez de *10* quando `printMessage` for chamado:
 
 ```kotlin
 interface Base {
@@ -62,8 +58,7 @@ fun main() {
 ```
 {kotlin-runnable="true"}
 
-Note, however, that members overridden in this way do not get called from the members of the 
-delegate object, which can only access its own implementations of the interface members:
+Observe, porém, que membros sobrescritos dessa forma não são chamados a partir dos membros do objeto delegado, que só pode acessar as próprias implementações dos membros da interface:
 
 ```kotlin
 interface Base {
@@ -94,4 +89,6 @@ fun main() {
 ```
 {kotlin-runnable="true"}
 
-Learn more about [delegated properties](delegated-properties.md).
+Saiba mais sobre [propriedades delegadas](delegated-properties.md).
+
+<!-- ia-translate: true -->

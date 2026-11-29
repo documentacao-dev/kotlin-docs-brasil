@@ -1,28 +1,28 @@
-[//]: # (title: Inheritance)
+[//]: # (title: Herança)
 
-> Before creating an inheritance hierarchy with classes, consider using [abstract classes](classes.md#abstract-classes) or [interfaces](interfaces.md). 
-> You can inherit from abstract classes and interfaces by default. They are designed so that other classes can inherit their members and implement them.
+> Antes de criar uma hierarquia de herança com classes, considere usar [classes abstratas](classes.md#abstract-classes) ou [interfaces](interfaces.md).
+> Você pode herdar de classes abstratas e interfaces por padrão. Elas são projetadas para que outras classes possam herdar seus membros e implementá-los.
 >
 {style="tip"}
 
-All classes in Kotlin have a common superclass, `Any`, which is the default superclass for a class with no supertypes declared:
+Todas as classes em Kotlin têm uma superclasse comum, `Any`, que é a superclasse padrão para uma classe sem supertipos declarados:
 
 ```kotlin
 class Example // Implicitly inherits from Any
 ```
 
-`Any` has three methods: `equals()`, `hashCode()`, and `toString()`. Thus, these methods are defined for all Kotlin classes.
+`Any` tem três métodos: `equals()`, `hashCode()` e `toString()`. Assim, esses métodos são definidos para todas as classes Kotlin.
 
-By default, Kotlin classes are final – they can't be inherited. To make a class inheritable, mark it with the `open` keyword:
+Por padrão, as classes em Kotlin são final: não podem ser herdadas. Para tornar uma classe herdável, marque-a com a palavra-chave `open`:
 
 ```kotlin
 open class Base // Class is open for inheritance
 
 ```
 
-[For more information, see `open` keyword](#open-keyword).
+[Para mais informações, veja a palavra-chave `open`](#open-keyword).
 
-To declare an explicit supertype, place the type after a colon in the class header:
+Para declarar um supertipo explícito, coloque o tipo depois de dois-pontos no cabeçalho da classe:
 
 ```kotlin
 open class Base(p: Int)
@@ -30,12 +30,9 @@ open class Base(p: Int)
 class Derived(p: Int) : Base(p)
 ```
 
-If the derived class has a primary constructor, the base class can (and must) be initialized in that primary constructor
-according to its parameters.
+Se a classe derivada tiver um construtor primário, a classe base pode (e deve) ser inicializada nesse construtor primário de acordo com os seus parâmetros.
 
-If the derived class has no primary constructor, then each secondary constructor has to initialize the base type using
-the `super` keyword or it has to delegate to another constructor which does. Note that in this case, different secondary
-constructors can call different constructors of the base type:
+Se a classe derivada não tiver um construtor primário, cada construtor secundário precisa inicializar o tipo base usando a palavra-chave `super` ou delegar para outro construtor que faça isso. Observe que, nesse caso, construtores secundários diferentes podem chamar construtores diferentes do tipo base:
 
 ```kotlin
 class MyView : View {
@@ -45,11 +42,10 @@ class MyView : View {
 }
 ```
 
-## `open` keyword
+## Palavra-chave `open` {id="open-keyword"}
 
-In Kotlin, the `open` keyword indicates that a class or a member (function or property) can be overridden in subclasses.
-By default, Kotlin classes and their members are _final_, meaning they cannot be inherited from (for classes) or overridden 
-(for members) unless you explicitly mark them as `open`:
+Em Kotlin, a palavra-chave `open` indica que uma classe ou um membro (função ou propriedade) pode ser sobrescrito em subclasses.
+Por padrão, classes Kotlin e seus membros são _final_, o que significa que não podem ser herdadas (no caso de classes) ou sobrescritas (no caso de membros), a menos que você os marque explicitamente como `open`:
 
 ```kotlin
 // Base class with the open keyword to allow inheritance
@@ -73,10 +69,7 @@ class Student(
 }
 ```
 
-If you override a member of a base class, the overriding member
-is also open by default. If you want to change this and forbid the subclasses of your
-class from overriding your implementation, you can explicitly mark the overriding
-member as `final`:
+Se você sobrescrever um membro de uma classe base, o membro que sobrescreve também é open por padrão. Se quiser mudar isso e proibir que subclasses da sua classe sobrescrevam sua implementação, marque explicitamente o membro que sobrescreve como `final`:
 
 ```kotlin
 // Base class with the open keyword to allow inheritance
@@ -101,9 +94,9 @@ class Student(
 }
 ```
 
-## Overriding methods
+## Sobrescrevendo métodos {id="overriding-methods"}
 
-Kotlin requires explicit modifiers for overridable members and overrides:
+Kotlin exige modificadores explícitos para membros sobrescrevíveis e para sobrescritas:
 
 ```kotlin
 open class Shape {
@@ -116,13 +109,9 @@ class Circle() : Shape() {
 }
 ```
 
-The `override` modifier is required for `Circle.draw()`. If it's missing, the compiler will complain. If there is no
-`open` modifier on a function, like `Shape.fill()`, declaring a method with the same signature in a subclass is not allowed,
-either with `override` or without it. The `open` modifier has no effect when added to members of a final class – a class
-without an `open` modifier.
+O modificador `override` é obrigatório em `Circle.draw()`. Se ele estiver ausente, o compilador vai reclamar. Se uma função não tiver o modificador `open`, como `Shape.fill()`, não é permitido declarar um método com a mesma assinatura em uma subclasse, nem com `override` nem sem ele. O modificador `open` não tem efeito quando adicionado a membros de uma classe final – uma classe sem o modificador `open`.
 
-A member marked `override` is itself open, so it may be overridden in subclasses. If you want to prohibit re-overriding,
-use `final`:
+Um membro marcado com `override` é, por si só, open, então pode ser sobrescrito em subclasses. Se você quiser proibir novas sobrescritas, use `final`:
 
 ```kotlin
 open class Rectangle() : Shape() {
@@ -130,11 +119,9 @@ open class Rectangle() : Shape() {
 }
 ```
 
-## Overriding properties
+## Sobrescrevendo propriedades {id="overriding-properties"}
 
-The overriding mechanism works on properties in the same way that it does on methods. Properties declared on a superclass
-that are then redeclared on a derived class must be prefaced with `override`, and they must have a compatible type.
-Each declared property can be overridden by a property with an initializer or by a property with a `get` method:
+O mecanismo de sobrescrita funciona com propriedades da mesma forma que funciona com métodos. Propriedades declaradas em uma superclasse que sejam redeclaradas em uma classe derivada precisam ser precedidas por `override` e devem ter um tipo compatível. Cada propriedade declarada pode ser sobrescrita por uma propriedade com inicializador ou por uma propriedade com um método `get`:
 
 ```kotlin
 open class Shape {
@@ -146,10 +133,9 @@ class Rectangle : Shape() {
 }
 ```
 
-You can also override a `val` property with a `var` property, but not vice versa. This is allowed because a `val` property
-essentially declares a `get` method, and overriding it as a `var` additionally declares a `set` method in the derived class.
+Você também pode sobrescrever uma propriedade `val` com uma propriedade `var`, mas não o contrário. Isso é permitido porque uma propriedade `val` essencialmente declara um método `get`, e sobrescrevê-la como `var` adiciona também um método `set` na classe derivada.
 
-Note that you can use the `override` keyword as part of the property declaration in a primary constructor:
+Observe que você pode usar a palavra-chave `override` como parte da declaração da propriedade em um construtor primário:
 
 ```kotlin
 interface Shape {
@@ -163,11 +149,9 @@ class Polygon : Shape {
 }
 ```
 
-## Derived class initialization order
+## Ordem de inicialização da classe derivada {id="derived-class-initialization-order"}
 
-During the construction of a new instance of a derived class, the base class initialization is done as the first step
-(preceded only by evaluation of the arguments for the base class constructor), which means that it happens before the
-initialization logic of the derived class is run.
+Durante a construção de uma nova instância de uma classe derivada, a inicialização da classe base é feita como primeiro passo (precedida apenas pela avaliação dos argumentos do construtor da classe base), o que significa que ela acontece antes da lógica de inicialização da classe derivada ser executada.
 
 ```kotlin
 //sampleStart
@@ -198,15 +182,11 @@ fun main() {
 ```
 {kotlin-runnable="true"}
 
-This means that when the base class constructor is executed, the properties declared or overridden in the derived class
-have not yet been initialized. Using any of those properties in the base class initialization logic (either directly or
-indirectly through another overridden `open` member implementation) may lead to incorrect behavior or a runtime failure.
-When designing a base class, you should therefore avoid using `open` members in the constructors, property initializers,
-or `init` blocks.
+Isso significa que, quando o construtor da classe base é executado, as propriedades declaradas ou sobrescritas na classe derivada ainda não foram inicializadas. Usar qualquer uma dessas propriedades na lógica de inicialização da classe base (diretamente ou indiretamente, por meio de outra implementação de membro `open` sobrescrita) pode levar a comportamento incorreto ou a uma falha em tempo de execução. Por isso, ao projetar uma classe base, evite usar membros `open` nos construtores, nos inicializadores de propriedades ou nos blocos `init`.
 
-## Calling the superclass implementation
+## Chamando a implementação da superclasse {id="calling-the-superclass-implementation"}
 
-Code in a derived class can call its superclass functions and property accessor implementations using the `super` keyword:
+Código em uma classe derivada pode chamar as funções da superclasse e as implementações de acessores de propriedade usando a palavra-chave `super`:
 
 ```kotlin
 open class Rectangle {
@@ -224,8 +204,7 @@ class FilledRectangle : Rectangle() {
 }
 ```
 
-Inside an inner class, accessing the superclass of the outer class is done using the `super` keyword qualified with the
-outer class name: `super@Outer`:
+Dentro de uma classe interna, o acesso à superclasse da classe externa é feito usando a palavra-chave `super` qualificada pelo nome da classe externa: `super@Outer`:
 
 ```kotlin
 open class Rectangle {
@@ -258,14 +237,11 @@ fun main() {
 ```
 {kotlin-runnable="true"}
 
-## Overriding rules
+## Regras de sobrescrita {id="overriding-rules"}
 
-In Kotlin, implementation inheritance is regulated by the following rule: if a class inherits multiple implementations of
-the same member from its immediate superclasses, it must override this member and provide its own implementation (perhaps,
-using one of the inherited ones).
+Em Kotlin, a herança de implementação é regida pela seguinte regra: se uma classe herda múltiplas implementações do mesmo membro de suas superclasses imediatas, ela deve sobrescrever esse membro e fornecer a própria implementação (talvez usando uma das herdadas).
 
-To denote the supertype from which the inherited implementation is taken, use `super` qualified by the supertype name in
-angle brackets, such as `super<Base>`:
+Para indicar de qual supertipo vem a implementação herdada, use `super` qualificado pelo nome do supertipo entre colchetes angulares, como `super<Base>`:
 
 ```kotlin
 open class Rectangle {
@@ -285,6 +261,6 @@ class Square() : Rectangle(), Polygon {
 }
 ```
 
-It's fine to inherit from both `Rectangle` and `Polygon`,
-but both of them have their implementations of `draw()`, so you need to override `draw()` in `Square` and provide a separate
-implementation for it to eliminate the ambiguity.
+Não há problema em herdar de `Rectangle` e de `Polygon`, mas ambos têm suas próprias implementações de `draw()`, então você precisa sobrescrever `draw()` em `Square` e fornecer uma implementação separada para eliminar a ambiguidade.
+
+<!-- ia-translate: true -->

@@ -1,10 +1,8 @@
 [//]: # (title: Interfaces)
 
-Interfaces in Kotlin can contain declarations of abstract methods, as well as method
-implementations. What makes them different from abstract classes is that interfaces cannot store state. They can have
-properties, but these need to be abstract or provide accessor implementations.
+As interfaces em Kotlin podem conter declarações de métodos abstratos, além de implementações de métodos. O que as diferencia das classes abstratas é que interfaces não podem armazenar estado. Elas podem ter propriedades, mas estas precisam ser abstratas ou fornecer implementações de acessores.
 
-An interface is defined using the keyword `interface`:
+Uma interface é definida usando a palavra-chave `interface`:
 
 ```kotlin
 interface MyInterface {
@@ -15,9 +13,9 @@ interface MyInterface {
 }
 ```
 
-## Implementing interfaces
+## Implementando interfaces {id="implementing-interfaces"}
 
-A class or object can implement one or more interfaces:
+Uma classe ou objeto pode implementar uma ou mais interfaces:
 
 ```kotlin
 class Child : MyInterface {
@@ -27,11 +25,9 @@ class Child : MyInterface {
 }
 ```
 
-## Properties in interfaces
+## Propriedades em interfaces {id="properties-in-interfaces"}
 
-You can declare properties in interfaces. A property declared in an interface can either be abstract or provide
-implementations for accessors. Properties declared in interfaces can't have backing fields, and therefore accessors
-declared in interfaces can't reference them:
+Você pode declarar propriedades em interfaces. Uma propriedade declarada em uma interface pode ser abstrata ou fornecer implementações para os acessores. Propriedades declaradas em interfaces não podem ter backing fields e, por isso, os acessores declarados em interfaces não podem referenciá-los:
 
 ```kotlin
 interface MyInterface {
@@ -50,11 +46,9 @@ class Child : MyInterface {
 }
 ```
 
-## Interfaces Inheritance
+## Herança de interfaces {id="interfaces-inheritance"}
 
-An interface can derive from other interfaces, meaning it can both provide implementations for their members and declare new
-functions and properties. Quite naturally, classes implementing such an interface are only required to define
-the missing implementations:
+Uma interface pode derivar de outras interfaces, ou seja, pode tanto fornecer implementações para os membros delas quanto declarar novas funções e propriedades. Naturalmente, as classes que implementam essa interface só precisam definir as implementações que faltam:
 
 ```kotlin
 interface Named {
@@ -76,9 +70,9 @@ data class Employee(
 ) : Person
 ```
 
-## Resolving overriding conflicts
+## Resolvendo conflitos de sobrescrita {id="resolving-overriding-conflicts"}
 
-When you declare many types in your supertype list, you may inherit more than one implementation of the same method:
+Quando você declara muitos tipos na sua lista de supertipos, pode herdar mais de uma implementação do mesmo método:
 
 ```kotlin
 interface A {
@@ -107,24 +101,20 @@ class D : A, B {
 }
 ```
 
-Interfaces *A* and *B* both declare functions *foo()* and *bar()*. Both of them implement *foo()*, but only *B* implements
-*bar()* (*bar()* is not marked as abstract in *A*, because this is the default for interfaces if the function has no body).
-Now, if you derive a concrete class *C* from *A*, you have to override *bar()* and provide an implementation.
+As interfaces *A* e *B* declaram as funções *foo()* e *bar()*. Ambas implementam *foo()*, mas apenas *B* implementa *bar()* (*bar()* não é marcada como abstract em *A*, porque esse é o padrão para interfaces quando a função não tem corpo). Agora, se você derivar uma classe concreta *C* de *A*, precisa sobrescrever *bar()* e fornecer uma implementação.
 
-However, if you derive *D* from *A* and *B*, you need to implement all the methods that you have
-inherited from multiple interfaces, and you need to specify how exactly *D* should implement them. This rule applies
-both to methods for which you've inherited a single implementation (*bar()*) and to those for which you've inherited multiple implementations (*foo()*).
+Por outro lado, se você derivar *D* de *A* e *B*, precisa implementar todos os métodos herdados de múltiplas interfaces e especificar exatamente como *D* deve implementá-los. Essa regra se aplica tanto aos métodos para os quais você herdou uma única implementação (*bar()*) quanto àqueles para os quais herdou múltiplas implementações (*foo()*).
 
-## JVM default method generation for interface functions
+## Geração de métodos default da JVM para funções de interface {id="jvm-default-method-generation-for-interface-functions"}
 
-On the JVM, functions declared in interfaces are compiled to default methods.
-You can control this behavior using the `-jvm-default` compiler option with the following values:
+Na JVM, funções declaradas em interfaces são compiladas como métodos default.
+Você pode controlar esse comportamento usando a opção de compilador `-jvm-default` com os seguintes valores:
 
-* `enable` (default): generates default implementations in interfaces and includes bridge functions in subclasses and `DefaultImpls` classes. Use this mode to maintain binary compatibility with older Kotlin versions.
-* `no-compatibility`: generates only default implementations in interfaces. This mode skips compatibility bridges and `DefaultImpls` classes, making it suitable for new Kotlin code.
-* `disable`: skips default methods and generates only compatibility bridges and `DefaultImpls` classes.
+* `enable` (padrão): gera implementações default em interfaces e inclui funções de ponte em subclasses e classes `DefaultImpls`. Use este modo para manter compatibilidade binária com versões anteriores do Kotlin.
+* `no-compatibility`: gera apenas implementações default em interfaces. Este modo pula as pontes de compatibilidade e as classes `DefaultImpls`, o que o torna adequado para código Kotlin novo.
+* `disable`: pula os métodos default e gera apenas as pontes de compatibilidade e as classes `DefaultImpls`.
 
-To configure the `-jvm-default` compiler option, set the `jvmDefault` property in your Gradle Kotlin DSL:
+Para configurar a opção de compilador `-jvm-default`, defina a propriedade `jvmDefault` no seu Gradle Kotlin DSL:
 
 ```kotlin
 kotlin {
@@ -134,3 +124,4 @@ kotlin {
 }
 ```
 
+<!-- ia-translate: true -->

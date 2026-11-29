@@ -1,40 +1,43 @@
-[//]: # (title: Exception and error handling)
+[//]: # (title: Tratamento de exceções e erros)
 
-<web-summary>Learn how Kotlin uses exceptions to handle runtime errors.</web-summary>
+<web-summary>Saiba como o Kotlin usa exceções para tratar erros em tempo de execução.</web-summary>
 
-Exceptions help your code run more predictably, even when runtime errors occur that could disrupt program execution.
-Kotlin treats all exceptions as _unchecked_ by default.
-Unchecked exceptions simplify the exception handling process: you can catch exceptions, but you don't need to explicitly handle or [declare](java-to-kotlin-interop.md#checked-exceptions) them. 
+As exceções ajudam o seu código a rodar de forma mais previsível, mesmo quando ocorrem erros em tempo de execução que
+poderiam interromper a execução do programa.
+Por padrão, o Kotlin trata todas as exceções como _unchecked_.
+Exceções unchecked simplificam o processo de tratamento de exceções: você pode capturá-las, mas não precisa tratá-las
+explicitamente nem [declará-las](java-to-kotlin-interop.md#checked-exceptions).
 
-> Learn more about how Kotlin handles exceptions when interacting with Java, Swift, and Objective-C in the
-> [Exception interoperability with Java, Swift, and Objective-C](#exception-interoperability-with-java-swift-and-objective-c) section.
+> Saiba mais sobre como o Kotlin trata exceções ao interagir com Java, Swift e Objective-C na seção
+> [Interoperabilidade de exceções com Java, Swift e Objective-C](#exception-interoperability-with-java-swift-and-objective-c).
 > 
 {style="tip"}
 
-Working with exceptions consists of two primary actions:
+Trabalhar com exceções consiste em duas ações principais:
 
-* **Throwing exceptions:** indicate when a problem occurs.
-* **Catching exceptions:** handle the unexpected exception manually by resolving the issue or notifying the developer or application user.
+* **Lançar exceções:** indicar quando um problema ocorre.
+* **Capturar exceções:** tratar a exceção inesperada manualmente, resolvendo o problema ou notificando o desenvolvedor ou o
+usuário da aplicação.
 
-Exceptions are represented by subclasses of the 
-[`Exception`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin/-exception/) class, which is a subclass of the 
-[`Throwable`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin/-throwable/) class. For more information about the 
-hierarchy, see the [Exception hierarchy](#exception-hierarchy) section. Since `Exception` is an [`open 
-class`](inheritance.md), you can create [custom exceptions](#create-custom-exceptions) to suit your application's specific needs.
+As exceções são representadas por subclasses da classe [`Exception`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin/-exception/),
+que é uma subclasse da classe [`Throwable`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin/-throwable/). Para mais informações sobre a
+hierarquia, consulte a seção [Hierarquia de exceções](#exception-hierarchy). Como `Exception` é uma [`open
+class`](inheritance.md), você pode criar [exceções personalizadas](#create-custom-exceptions) para atender às necessidades
+específicas da sua aplicação.
 
-## Throw exceptions
+## Lançar exceções {id="throw-exceptions"}
 
-You can manually throw exceptions with the `throw` keyword.
-Throwing an exception indicates that an unexpected runtime error has occurred in the code.
-Exceptions are [objects](classes.md#creating-instances), and throwing one creates an instance of an exception class.
+Você pode lançar exceções manualmente com a palavra-chave `throw`.
+Lançar uma exceção indica que um erro inesperado de tempo de execução ocorreu no código.
+As exceções são [objetos](classes.md#creating-instances), e lançar uma cria uma instância de uma classe de exceção.
 
-You can throw an exception without any parameters: 
+Você pode lançar uma exceção sem nenhum parâmetro:
 
 ```kotlin
 throw IllegalArgumentException()
 ```
 
-To better understand the source of the problem, include additional information, such as a custom message and the original cause:
+Para entender melhor a origem do problema, inclua informações adicionais, como uma mensagem personalizada e a causa original:
 
 ```kotlin
 val cause = IllegalStateException("Original cause: illegal state")
@@ -46,30 +49,30 @@ if (userInput < 0) {
 }
 ```
 
-In this example, an `IllegalArgumentException` is thrown when the user inputs a negative value.
-You can create custom error messages and keep the original cause (`cause`) of the exception, 
-which will be included in the [stack trace](#stack-trace).
+Neste exemplo, uma `IllegalArgumentException` é lançada quando o usuário informa um valor negativo.
+Você pode criar mensagens de erro personalizadas e manter a causa original (`cause`) da exceção,
+que será incluída no [stack trace](#stack-trace).
 
-### Throw exceptions with precondition functions
+### Lançar exceções com funções de pré-condição {id="throw-exceptions-with-precondition-functions"}
 
-Kotlin offers additional ways to automatically throw exceptions using precondition functions. 
-Precondition functions include:
+O Kotlin oferece outras formas de lançar exceções automaticamente usando funções de pré-condição.
+As funções de pré-condição incluem:
 
-| Precondition function            | Use case                                 | Exception thrown                                                                                                 |
+| Função de pré-condição           | Caso de uso                                 | Exceção lançada                                                                                                  |
 |----------------------------------|------------------------------------------|------------------------------------------------------------------------------------------------------------------|
-| [`require()`](#require-function) | Checks user input validity               | [`IllegalArgumentException`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin/-illegal-argument-exception/)   |
-| [`check()`](#check-function)     | Checks object or variable state validity | [`IllegalStateException`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin/-illegal-state-exception/)         |
-| [`error()`](#error-function)     | Indicates an illegal state or condition  | [`IllegalStateException`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin/-illegal-state-exception/)         |
+| [`require()`](#require-function) | Verifica a validade da entrada do usuário | [`IllegalArgumentException`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin/-illegal-argument-exception/)   |
+| [`check()`](#check-function)     | Verifica a validade do estado de um objeto ou variável | [`IllegalStateException`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin/-illegal-state-exception/)         |
+| [`error()`](#error-function)     | Indica um estado ou condição ilegal  | [`IllegalStateException`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin/-illegal-state-exception/)         |
 
-These functions are suitable for situations where the program's flow cannot continue if specific conditions aren't met.
-This streamlines your code and makes handling these checks efficient.
+Essas funções são adequadas para situações em que o fluxo do programa não pode continuar se determinadas condições não forem atendidas.
+Isso simplifica o código e torna o tratamento dessas verificações eficiente.
 
-#### require() function
+#### Função require() {id="require-function"}
 
-Use the [`require()`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin/require.html) function to validate input arguments when they are crucial for the function's operation,
-and the function can't proceed if these arguments are invalid.
+Use a função [`require()`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin/require.html) para validar argumentos de entrada quando eles são
+essenciais para o funcionamento da função, e ela não pode prosseguir se esses argumentos forem inválidos.
 
-If the condition in `require()` is not met, it throws an [`IllegalArgumentException`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin/-illegal-argument-exception/):
+Se a condição em `require()` não for atendida, ela lança uma [`IllegalArgumentException`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin/-illegal-argument-exception/):
 
 ```kotlin
 fun getIndices(count: Int): List<Int> {
@@ -88,9 +91,9 @@ fun main() {
 ```
 {kotlin-runnable="true"}
 
-> The `require()` function allows the compiler to perform [smart casting](typecasts.md#smart-casts).
-> After a successful check, the variable is automatically cast to a non-nullable type.
-> These functions are often used for nullability checks to ensure that the variable is not null before proceeding. For example:
+> A função `require()` permite que o compilador faça um [smart casting](typecasts.md#smart-casts).
+> Após uma verificação bem-sucedida, a variável é convertida automaticamente para um tipo não nullable.
+> Essas funções são frequentemente usadas para verificações de nullability, garantindo que a variável não seja null antes de prosseguir. Por exemplo:
 >
 > ```kotlin
 > fun printNonNullString(str: String?) {
@@ -104,12 +107,12 @@ fun main() {
 >
 {style="note"}
 
-#### check() function
+#### Função check() {id="check-function"}
 
-Use the [`check()`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin/check.html) function to validate the state of an object or variable.
-If the check fails, it indicates a logic error that needs to be addressed.
+Use a função [`check()`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin/check.html) para validar o estado de um objeto ou variável.
+Se a verificação falhar, isso indica um erro de lógica que precisa ser corrigido.
 
-If the condition specified in the `check()` function is `false`, it throws an [`IllegalStateException`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin/-illegal-state-exception/):
+Se a condição especificada em `check()` for `false`, ela lança uma [`IllegalStateException`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin/-illegal-state-exception/):
 
 ```kotlin
 fun main() {
@@ -136,9 +139,9 @@ fun main() {
 ```
 {kotlin-runnable="true"}
 
-> The `check()` function allows the compiler to perform [smart casting](typecasts.md#smart-casts).
-> After a successful check, the variable is automatically cast to a non-nullable type.
-> These functions are often used for nullability checks to ensure that the variable is not null before proceeding. For example:
+> A função `check()` permite que o compilador faça um [smart casting](typecasts.md#smart-casts).
+> Após uma verificação bem-sucedida, a variável é convertida automaticamente para um tipo não nullable.
+> Essas funções são frequentemente usadas para verificações de nullability, garantindo que a variável não seja null antes de prosseguir. Por exemplo:
 >
 > ```kotlin
 > fun printNonNullString(str: String?) {
@@ -152,15 +155,16 @@ fun main() {
 >
 {style="note"}
 
-#### error() function
+#### Função error() {id="error-function"}
 
-The [`error()`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin/error.html) function is used to signal an illegal state or a condition in the code that logically should not occur.
-It's suitable for scenarios when you want to throw an exception intentionally in your code, such as when the code encounters 
-an unexpected state. 
-This function is particularly useful in `when` expressions, providing a clear way to handle cases that shouldn't logically happen.
+A função [`error()`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin/error.html) é usada para sinalizar um estado ilegal ou uma condição no código
+que, logicamente, não deveria ocorrer.
+Ela é indicada para cenários em que você quer lançar uma exceção de propósito no código, como quando o código encontra
+um estado inesperado.
+Essa função é especialmente útil em expressões `when`, oferecendo uma forma clara de tratar casos que, logicamente, não deveriam acontecer.
 
-In the following example, the `error()` function is used to handle an undefined user role.
-If the role is not one of the predefined ones, an [`IllegalStateException`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin/-illegal-state-exception/) is thrown:
+No exemplo a seguir, a função `error()` é usada para tratar um papel de usuário não definido.
+Se o papel não for um dos predefinidos, uma [`IllegalStateException`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin/-illegal-state-exception/) é lançada:
 
 ```kotlin
 class User(val name: String, val role: String)
@@ -187,14 +191,14 @@ fun main() {
 ```
 {kotlin-runnable="true"}
 
-## Handle exceptions using try-catch blocks
+## Tratar exceções com blocos try-catch {id="handle-exceptions-using-try-catch-blocks"}
 
-When an exception is thrown, it interrupts the normal execution of the program.
-You can handle exceptions gracefully with the `try` and `catch` keywords to keep your program stable.
-The `try` block contains the code that might throw an exception, while the `catch` block catches and handles the exception if it occurs.
-The exception is caught by the first `catch` block that matches its specific type or a [superclass](inheritance.md) of the exception.
+Quando uma exceção é lançada, ela interrompe a execução normal do programa.
+Você pode tratar exceções de forma elegante com as palavras-chave `try` e `catch` para manter o programa estável.
+O bloco `try` contém o código que pode lançar uma exceção, enquanto o bloco `catch` captura e trata a exceção, caso ela ocorra.
+A exceção é capturada pelo primeiro bloco `catch` que corresponder ao tipo específico dela ou a uma [superclasse](inheritance.md) dela.
 
-Here's how you can use the `try` and `catch` keywords together:
+Veja como você pode usar as palavras-chave `try` e `catch` juntas:
 
 ```kotlin
 try {
@@ -204,8 +208,7 @@ try {
 }
 ```
 
-It's a common approach to use `try-catch` as an expression, so it can return a value from either
-the `try` block or the `catch` block:
+É comum usar `try-catch` como expressão, para que ele retorne um valor tanto do bloco `try` quanto do bloco `catch`:
 
 ```kotlin
 fun main() {
@@ -234,10 +237,10 @@ fun count(): Int {
 ```
 {kotlin-runnable="true"}
 
-You can handle an exception without using the exception instance.
-For example, you can provide a fallback value or a generic error message in the `catch` block.
+Você pode tratar uma exceção sem usar a instância da exceção.
+Por exemplo, você pode fornecer um valor de fallback ou uma mensagem de erro genérica no bloco `catch`.
 
-Use an underscore (`_`) instead of the exception parameter name to indicate that the exception instance is intentionally ignored:
+Use um sublinhado (`_`) no lugar do nome do parâmetro da exceção para indicar que a instância da exceção é ignorada de propósito:
 
 ```kotlin
 import java.io.File
@@ -260,13 +263,13 @@ fun main() {
 ```
 {kotlin-runnable="true"}
 
-You can use multiple `catch` handlers for the same `try` block.
-You can add as many `catch` blocks as needed to handle different exceptions distinctively.
-When you have multiple `catch` blocks, it's important to order them from the most
-specific to the least specific exception, following a top-to-bottom order in your code.
-This ordering aligns with the program's execution flow.
+Você pode usar vários handlers `catch` para o mesmo bloco `try`.
+Você pode adicionar quantos blocos `catch` forem necessários para tratar exceções diferentes de forma distinta.
+Quando há vários blocos `catch`, é importante ordená-los da exceção mais específica para a menos específica, seguindo
+uma ordem de cima para baixo no código.
+Essa ordem acompanha o fluxo de execução do programa.
 
-Consider this example with [custom exceptions](#create-custom-exceptions):
+Considere este exemplo com [exceções personalizadas](#create-custom-exceptions):
 
 ```kotlin
 open class WithdrawalException(message: String) : Exception(message)
@@ -301,17 +304,18 @@ fun main() {
 ```
 {kotlin-runnable="true"}
 
-A general catch block handling `WithdrawalException`, catches all exceptions of its type, including specific ones like `InsufficientFundsException`,
-unless they are caught earlier by a more specific catch block.
+Um bloco catch genérico que trata `WithdrawalException` captura todas as exceções do tipo dele, incluindo as específicas,
+como `InsufficientFundsException`, a menos que elas já tenham sido capturadas antes por um bloco catch mais específico.
 
-### The finally block
+### O bloco finally {id="the-finally-block"}
 
-The `finally` block contains code that always executes, regardless of whether the `try` block completes successfully or
-throws an exception.
-With the `finally` block, you can clean up code after the execution of `try` and `catch` blocks.
-This is especially important when working with resources like files or network connections, as `finally` guarantees they are properly closed or released.
+O bloco `finally` contém código que é sempre executado, independentemente de o bloco `try` ser concluído com sucesso ou
+de lançar uma exceção.
+Com o bloco `finally`, você pode limpar o código depois da execução dos blocos `try` e `catch`.
+Isso é especialmente importante ao trabalhar com recursos como arquivos ou conexões de rede, pois o `finally` garante que eles
+sejam fechados ou liberados corretamente.
 
-Here is how you would typically use the `try-catch-finally` blocks together:
+Veja como você normalmente usaria os blocos `try-catch-finally` juntos:
 
 ```kotlin
 try {
@@ -325,11 +329,11 @@ finally {
 }
 ```
 
-The returned value of a `try` expression is determined by the last executed expression in either the `try` or `catch` block.
-If no exceptions occur, the result comes from the `try` block; if an exception is handled, it comes from the `catch` block.
-The `finally` block is always executed, but it doesn't change the result of the `try-catch` block.
+O valor retornado de uma expressão `try` é determinado pela última expressão executada, seja no bloco `try`, seja no `catch`.
+Se nenhuma exceção ocorrer, o resultado vem do bloco `try`; se uma exceção for tratada, ele vem do bloco `catch`.
+O bloco `finally` é sempre executado, mas não altera o resultado do bloco `try-catch`.
 
-Let's look at an example to demonstrate:
+Vamos ver um exemplo para demonstrar:
 
 ```kotlin
 fun divideOrNull(a: Int): Int {
@@ -360,11 +364,11 @@ fun main() {
 ```
 {kotlin-runnable="true"}
 
-> In Kotlin, the idiomatic way to manage resources that implement the [`AutoClosable`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin/-auto-closeable/) interface,
-> such as file streams like `FileInputStream` or `FileOutputStream`, is to use the [`.use()`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin/use.html) function. 
-> This function automatically closes the resource when the block of code completes, regardless of whether
-> an exception is thrown, thereby eliminating the need for a `finally` block. 
-> Consequently, Kotlin does not require a special syntax like [Java's try-with-resources](https://docs.oracle.com/javase/tutorial/essential/exceptions/tryResourceClose.html) for resource management.
+> No Kotlin, a forma idiomática de gerenciar recursos que implementam a interface [`AutoClosable`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin/-auto-closeable/),
+> como streams de arquivo, por exemplo `FileInputStream` ou `FileOutputStream`, é usar a função [`.use()`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin/use.html).
+> Essa função fecha o recurso automaticamente quando o bloco de código termina, independentemente de ocorrer uma exceção,
+> eliminando a necessidade de um bloco `finally`.
+> Por isso, o Kotlin não exige uma sintaxe especial como o [try-with-resources do Java](https://docs.oracle.com/javase/tutorial/essential/exceptions/tryResourceClose.html) para gerenciamento de recursos.
 > 
 > ```kotlin
 > FileWriter("test.txt").use { writer ->
@@ -375,7 +379,7 @@ fun main() {
 > 
 {style="note"}
 
-If your code requires resource cleanup without handling exceptions, you can also use `try` with the `finally` block without `catch` blocks:
+Se o seu código precisa de limpeza de recursos sem tratar exceções, você também pode usar `try` com o bloco `finally` e sem blocos `catch`:
 
 ```kotlin
 class MockResource { 
@@ -415,41 +419,41 @@ fun main() {
 ```
 {kotlin-runnable="true"}
 
-As you can see, the `finally` block guarantees that the resource is closed, regardless of whether an exception occurs.
+Como você pode ver, o bloco `finally` garante que o recurso seja fechado, independentemente de ocorrer uma exceção.
 
-In Kotlin, you have the flexibility to use only a `catch` block, only a `finally` block, or both, depending on your 
-specific needs, but a `try` block must always be accompanied by at least one `catch` block or a `finally` block.
+No Kotlin, você tem a flexibilidade de usar apenas um bloco `catch`, apenas um bloco `finally` ou os dois, conforme a sua
+necessidade. Mas um bloco `try` sempre deve ser acompanhado de pelo menos um bloco `catch` ou um bloco `finally`.
 
-## Create custom exceptions
+## Criar exceções personalizadas {id="create-custom-exceptions"}
 
-In Kotlin, you can define custom exceptions by creating classes that extend the built-in `Exception` class. 
-This allows you to create more specific error types tailored to your application's needs.
+No Kotlin, você pode definir exceções personalizadas criando classes que estendem a classe `Exception` integrada.
+Isso permite criar tipos de erro mais específicos, adaptados às necessidades da sua aplicação.
 
-To create one, you can define a class that extends `Exception`:
+Para criar uma, você pode definir uma classe que estenda `Exception`:
 
 ```kotlin
 class MyException: Exception("My message")
 ```
 
-In this example, there is a default error message, "My message", but you can leave it blank if you want.
+Neste exemplo, há uma mensagem de erro padrão, "My message", mas você pode deixá-la em branco, se quiser.
 
-> Exceptions in Kotlin are stateful objects, carrying information specific to the context of their creation, referred to as the [stack trace](#stack-trace).
-> Avoid creating exceptions using [object declarations](object-declarations.md#object-declarations-overview).
-> Instead, create a new instance of the exception every time you need one.
-> This way, you can ensure the exception's state accurately reflects the specific context.
+> As exceções no Kotlin são objetos com estado, que carregam informações específicas do contexto da criação delas, conhecidas como [stack trace](#stack-trace).
+> Evite criar exceções usando [declarações de objeto](object-declarations.md#object-declarations-overview).
+> Em vez disso, crie uma nova instância da exceção sempre que precisar dela.
+> Assim, você garante que o estado da exceção reflita com precisão o contexto específico.
 >
 {style="tip"}
 
-Custom exceptions can also be a subclass of any pre-existent exception subclass, like the `ArithmeticException` subclass:
+Exceções personalizadas também podem ser subclasses de qualquer subclasse de exceção já existente, como a subclasse `ArithmeticException`:
 
 ```kotlin
 class NumberTooLargeException: ArithmeticException("My message")
 ```
 
-> If you want to create subclasses of custom exceptions, you must declare the parent class as `open`
-> because [classes are final by default](inheritance.md) and cannot be subclassed otherwise.
+> Se você quiser criar subclasses de exceções personalizadas, precisa declarar a classe pai como `open`,
+> porque [classes são final por padrão](inheritance.md) e não podem ser estendidas de outra forma.
 > 
-> For example:
+> Por exemplo:
 >
 > ```kotlin
 > // Declares a custom exception as an open class, making it subclassable
@@ -461,8 +465,8 @@ class NumberTooLargeException: ArithmeticException("My message")
 >
 {style="note"}
 
-Custom exceptions behave just like built-in exceptions. You can throw them using the `throw` keyword, 
-and handle them with `try-catch-finally` blocks. Let's look at an example to demonstrate:
+Exceções personalizadas se comportam exatamente como as exceções integradas. Você pode lançá-las usando a palavra-chave `throw`
+e tratá-las com blocos `try-catch-finally`. Vamos ver um exemplo para demonstrar:
 
 ```kotlin
 class NegativeNumberException: Exception("Parameter is less than zero.")
@@ -481,16 +485,17 @@ fun main() {
 ```
 {kotlin-runnable="true"}
 
-In applications with diverse error scenarios,
-creating a hierarchy of exceptions can help make the code clearer and more specific.
-You can achieve this by using an [abstract class](classes.md#abstract-classes) or a
-[sealed class](sealed-classes.md#constructors) as a base for common exception features and creating specific 
-subclasses for detailed exception types.
-Additionally, custom exceptions including parameters with default values offer flexibility, allowing initialization with varied messages,
-which enables more granular error handling.
+Em aplicações com cenários de erro variados,
+criar uma hierarquia de exceções pode deixar o código mais claro e específico.
+Você pode fazer isso usando uma [classe abstrata](classes.md#abstract-classes) ou uma
+[sealed class](sealed-classes.md#constructors) como base para os recursos comuns das exceções e criando subclasses específicas
+para os tipos de exceção detalhados.
+Além disso, exceções personalizadas com parâmetros que têm valores padrão oferecem flexibilidade, permitindo a inicialização com
+mensagens variadas, o que possibilita um tratamento de erros mais granular.
 
-Let's look at an example using the sealed class `AccountException` as the base for an exception hierarchy, 
-and class `APIKeyExpiredException`, a subclass, which showcases the use of parameters with default values for improved exception detail:
+Vamos ver um exemplo usando a sealed class `AccountException` como base para uma hierarquia de exceções,
+e a classe `APIKeyExpiredException`, uma subclasse, que mostra o uso de parâmetros com valores padrão para um detalhamento
+melhor da exceção:
 
 ```kotlin
 //sampleStart
@@ -531,22 +536,22 @@ fun main() {
 ```
 {kotlin-runnable="true"}
 
-## The Nothing type
+## O tipo Nothing {id="the-nothing-type"}
 
-In Kotlin, every expression has a type.
-The type of the expression `throw IllegalArgumentException()` is [`Nothing`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin/-nothing.html), a built-in type that is
-a subtype of all other types, also known as [the bottom type](https://en.wikipedia.org/wiki/Bottom_type). 
-This means `Nothing` can be used as a return type or generic type where any other type is expected, without causing type errors.
+No Kotlin, toda expressão tem um tipo.
+O tipo da expressão `throw IllegalArgumentException()` é [`Nothing`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin/-nothing.html), um tipo integrado que é
+subtipo de todos os outros tipos, também conhecido como [bottom type](https://en.wikipedia.org/wiki/Bottom_type).
+Isso significa que `Nothing` pode ser usado como tipo de retorno ou tipo genérico onde qualquer outro tipo é esperado, sem causar erros de tipo.
 
-`Nothing` is a special type in Kotlin used to represent functions or expressions that never complete successfully,
-either because they always throw an exception or enter an endless execution path like an infinite loop.
-You can use `Nothing` to mark functions that are not yet implemented or are designed to always throw an exception,
-clearly indicating your intentions to both the compiler and code readers.
-If the compiler infers a `Nothing` type in a function signature, it will warn you.
-Explicitly defining `Nothing` as the return type can eliminate this warning.
+`Nothing` é um tipo especial no Kotlin, usado para representar funções ou expressões que nunca são concluídas com sucesso,
+seja porque sempre lançam uma exceção, seja porque entram em um caminho de execução infinito, como um loop infinito.
+Você pode usar `Nothing` para marcar funções que ainda não foram implementadas ou que foram feitas para sempre lançar uma exceção,
+deixando clara a sua intenção tanto para o compilador quanto para quem lê o código.
+Se o compilador inferir um tipo `Nothing` na assinatura de uma função, ele emitirá um aviso.
+Declarar explicitamente `Nothing` como tipo de retorno pode eliminar esse aviso.
 
-This Kotlin code demonstrates the use of the `Nothing` type, where the compiler marks the code following the function
-call as unreachable:
+Este código Kotlin demonstra o uso do tipo `Nothing`, em que o compilador marca o código após a chamada da função
+como inalcançável:
 
 ```kotlin
 class Person(val name: String?)
@@ -569,8 +574,8 @@ fun main() {
 ```
 {kotlin-runnable="true"}
 
-Kotlin's [`TODO()`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin/-t-o-d-o.html) function, which also uses the `Nothing` type, serves as a placeholder to highlight areas of the code that
-need future implementation:
+A função [`TODO()`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin/-t-o-d-o.html) do Kotlin, que também usa o tipo `Nothing`, serve como um marcador para destacar
+trechos do código que precisam ser implementados no futuro:
 
 ```kotlin
 fun notImplementedFunction(): Int {
@@ -585,26 +590,26 @@ fun main() {
 ```
 {kotlin-runnable="true"}
 
-As you can see, the `TODO()` function always throws a [`NotImplementedError`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin/-not-implemented-error/) exception.
+Como você pode ver, a função `TODO()` sempre lança uma exceção [`NotImplementedError`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin/-not-implemented-error/).
 
-## Exception classes
+## Classes de exceção {id="exception-classes"}
 
-Let's explore some common exception types found in Kotlin, which are all subclasses of the [`RuntimeException`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin/-runtime-exception/) class:
+Vamos explorar alguns tipos comuns de exceção encontrados no Kotlin, todos subclasses da classe [`RuntimeException`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin/-runtime-exception/):
 
-* [`ArithmeticException`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin/-arithmetic-exception/): This exception occurs when an arithmetic operation is impossible to perform, like division by zero.
+* [`ArithmeticException`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin/-arithmetic-exception/): esta exceção ocorre quando uma operação aritmética não pode ser realizada, como uma divisão por zero.
 
     ```kotlin
     val example = 2 / 0 // throws ArithmeticException
     ```
 
-* [`IndexOutOfBoundsException`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin/-index-out-of-bounds-exception/): This exception is thrown to indicate that an index of some sort, such as an array or string, is out of range.
+* [`IndexOutOfBoundsException`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin/-index-out-of-bounds-exception/): esta exceção é lançada para indicar que um índice, como o de um array ou de uma string, está fora do intervalo.
 
     ```kotlin
     val myList = mutableListOf(1, 2, 3)
     myList.removeAt(3)  // throws IndexOutOfBoundsException
     ```
 
-    > To avoid this exception, use a safer alternative, such as the [`getOrNull()`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.collections/get-or-null.html) function:
+    > Para evitar essa exceção, use uma alternativa mais segura, como a função [`getOrNull()`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.collections/get-or-null.html):
     > 
     > ```kotlin
     > val myList = listOf(1, 2, 3)
@@ -615,16 +620,16 @@ Let's explore some common exception types found in Kotlin, which are all subclas
     > 
     {style="note"}
 
-* [`NoSuchElementException`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin/-no-such-element-exception/): This exception is thrown when an element that does not exist in a
-particular collection is accessed. It occurs when using methods that expect a specific element,
-such as [`first()`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.collections/first.html) or [`last()`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.collections/last.html).
+* [`NoSuchElementException`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin/-no-such-element-exception/): esta exceção é lançada quando se acessa um elemento que não existe em
+uma coleção específica. Ela ocorre ao usar métodos que esperam um elemento específico,
+como [`first()`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.collections/first.html) ou [`last()`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.collections/last.html).
 
     ```kotlin
     val emptyList = listOf<Int>()
     val firstElement = emptyList.first()  // throws NoSuchElementException
     ```
 
-    > To avoid this exception, use a safer alternative, such as the [`firstOrNull()`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.collections/first-or-null.html) function:
+    > Para evitar essa exceção, use uma alternativa mais segura, como a função [`firstOrNull()`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.collections/first-or-null.html):
     >
     > ```kotlin
     > val emptyList = listOf<Int>()
@@ -635,15 +640,15 @@ such as [`first()`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.collecti
     >
     {style="note"}
 
-* [`NumberFormatException`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin/-number-format-exception/): This exception occurs when attempting to convert a string to a numeric type, 
-but the string doesn't have an appropriate format.
+* [`NumberFormatException`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin/-number-format-exception/): esta exceção ocorre ao tentar converter uma string para um tipo numérico,
+mas a string não tem um formato adequado.
 
     ```kotlin
     val string = "This is not a number"
     val number = string.toInt() // throws NumberFormatException
     ```
     
-    > To avoid this exception, use a safer alternative, such as the [`toIntOrNull()`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.text/to-int-or-null.html) function:
+    > Para evitar essa exceção, use uma alternativa mais segura, como a função [`toIntOrNull()`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.text/to-int-or-null.html):
     >
     > ```kotlin
     > val nonNumericString = "not a number"
@@ -654,44 +659,44 @@ but the string doesn't have an appropriate format.
     >
     {style="note"}
 
-* [`NullPointerException`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin/-null-pointer-exception/): This exception is thrown when an application attempts to use an object reference that has the `null` value.
-Even though Kotlin's null safety features significantly reduce the risk of NullPointerExceptions, 
-they can still occur either through deliberate use of the `!!` operator or when interacting with Java, which lacks 
-Kotlin's null safety.
+* [`NullPointerException`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin/-null-pointer-exception/): esta exceção é lançada quando a aplicação tenta usar uma referência de objeto que tem o valor `null`.
+Mesmo que os recursos de null safety do Kotlin reduzam bastante o risco de NullPointerExceptions,
+elas ainda podem ocorrer, seja pelo uso deliberado do operador `!!`, seja ao interagir com Java, que não tem
+a null safety do Kotlin.
 
     ```kotlin
     val text: String? = null
     println(text!!.length)  // throws a NullPointerException
     ```
 
-While all exceptions are unchecked in Kotlin, and you don't have to catch them explicitly, you still have the flexibility to catch them if desired.
+Embora todas as exceções sejam unchecked no Kotlin, e você não precise capturá-las explicitamente, ainda tem a flexibilidade de capturá-las, se quiser.
 
-### Exception hierarchy
+### Hierarquia de exceções {id="exception-hierarchy"}
 
-The root of the Kotlin exception hierarchy is the [`Throwable`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin/-throwable/) class.
-It has two direct subclasses, [`Error`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin/-error/) and [`Exception`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin/-exception/):
+A raiz da hierarquia de exceções do Kotlin é a classe [`Throwable`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin/-throwable/).
+Ela tem duas subclasses diretas, [`Error`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin/-error/) e [`Exception`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin/-exception/):
 
-* The `Error` subclass represents serious fundamental problems that an application might not be able to recover from by itself. 
-These are problems that you generally would not attempt to handle, such as [`OutOfMemoryError`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin/-out-of-memory-error/) or `StackOverflowError`.
+* A subclasse `Error` representa problemas fundamentais graves dos quais uma aplicação pode não conseguir se recuperar sozinha.
+São problemas que você geralmente não tentaria tratar, como [`OutOfMemoryError`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin/-out-of-memory-error/) ou `StackOverflowError`.
 
-* The `Exception` subclass is used for conditions that you might want to handle. Subtypes of 
-the `Exception` type, such as the [`RuntimeException`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin/-runtime-exception/) and `IOException` (Input/Output Exception), 
-deal with exceptional events in applications.
+* A subclasse `Exception` é usada para condições que você pode querer tratar. Subtipos do
+tipo `Exception`, como [`RuntimeException`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin/-runtime-exception/) e `IOException` (Input/Output Exception),
+lidam com eventos excepcionais nas aplicações.
 
-![Exception hierarchy - the Throwable class](throwable.svg){width=700}
+![Hierarquia de exceções: a classe Throwable](throwable.svg){width=700}
 
-`RuntimeException` is usually caused by insufficient checks in the program code and can be prevented programmatically.
-Kotlin helps prevent common `RuntimeExceptions` like `NullPointerException` and provides compile-time warnings for potential runtime errors, 
-such as division by zero. The following picture demonstrates a hierarchy of subtypes descended from `RuntimeException`:
+`RuntimeException` geralmente é causada por verificações insuficientes no código do programa e pode ser evitada programaticamente.
+O Kotlin ajuda a prevenir `RuntimeExceptions` comuns, como `NullPointerException`, e fornece avisos em tempo de compilação para possíveis erros
+de tempo de execução, como a divisão por zero. A imagem a seguir mostra uma hierarquia de subtipos derivados de `RuntimeException`:
 
-![Hierarchy of RuntimeExceptions](runtime-exception.svg){width=700}
+![Hierarquia de RuntimeExceptions](runtime-exception.svg){width=700}
 
 ## Stack trace
 
-The _stack trace_ is a report generated by the runtime environment, used for debugging.
-It shows the sequence of function calls leading to a specific point in the program, especially where an error or exception occurred.
+O _stack trace_ é um relatório gerado pelo ambiente de execução, usado para depuração.
+Ele mostra a sequência de chamadas de função que levam a um ponto específico do programa, especialmente onde ocorreu um erro ou uma exceção.
 
-Let's see an example where the stack trace is automatically printed because of an exception in a JVM environment:
+Vamos ver um exemplo em que o stack trace é impresso automaticamente por causa de uma exceção em um ambiente JVM:
 
 ```kotlin
 fun main() {
@@ -702,7 +707,7 @@ fun main() {
 ```
 {kotlin-runnable="true"}
 
-Running this code in a JVM environment produces the following output:
+Executar este código em um ambiente JVM produz a seguinte saída:
 
 ```text
 Exception in thread "main" java.lang.ArithmeticException: This is an arithmetic exception!
@@ -710,23 +715,25 @@ Exception in thread "main" java.lang.ArithmeticException: This is an arithmetic 
     at MainKt.main(Main.kt)
 ```
 
-The first line is the exception description, which includes:
+A primeira linha é a descrição da exceção, que inclui:
 
-* Exception type: `java.lang.ArithmeticException`
+* Tipo da exceção: `java.lang.ArithmeticException`
 * Thread: `main` 
-* Exception message: `"This is an arithmetic exception!"`
+* Mensagem da exceção: `"This is an arithmetic exception!"`
 
-Each other line that starts with an `at` after the exception description is the stack trace. A single line is called a _stack trace element_ or a _stack frame_:
+Cada outra linha que começa com `at` depois da descrição da exceção faz parte do stack trace. Uma única linha é chamada de _stack trace element_ ou _stack frame_:
 
-* `at MainKt.main (Main.kt:3)`: This shows the method name (`MainKt.main`) and the source file and line number where the method was called (`Main.kt:3`).
-* `at MainKt.main (Main.kt)`: This shows that the exception occurs in the `main()` function of the `Main.kt` file.
+* `at MainKt.main (Main.kt:3)`: mostra o nome do método (`MainKt.main`) e o arquivo de origem e o número da linha onde o método foi chamado (`Main.kt:3`).
+* `at MainKt.main (Main.kt)`: mostra que a exceção ocorre na função `main()` do arquivo `Main.kt`.
 
-## Exception interoperability with Java, Swift, and Objective-C
+## Interoperabilidade de exceções com Java, Swift e Objective-C {id="exception-interoperability-with-java-swift-and-objective-c"}
 
-Since Kotlin treats all exceptions as unchecked, it can lead to complications when such exceptions are called from
-languages that distinguish between checked and unchecked exceptions.
-To address this disparity in exception handling between Kotlin and languages like Java, Swift, and Objective-C,
-you can use the [`@Throws`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin/-throws/) annotation.
-This annotation alerts callers about possible exceptions.
-For more information, see [Calling Kotlin from Java](java-to-kotlin-interop.md#checked-exceptions) and
-[Interoperability with Swift/Objective-C](native-objc-interop.md#errors-and-exceptions).
+Como o Kotlin trata todas as exceções como unchecked, isso pode gerar complicações quando elas são chamadas a partir de
+linguagens que distinguem exceções checked e unchecked.
+Para lidar com essa diferença no tratamento de exceções entre o Kotlin e linguagens como Java, Swift e Objective-C,
+você pode usar a anotação [`@Throws`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin/-throws/).
+Essa anotação alerta os chamadores sobre as possíveis exceções.
+Para mais informações, consulte [Chamando Kotlin a partir de Java](java-to-kotlin-interop.md#checked-exceptions) e
+[Interoperabilidade com Swift/Objective-C](native-objc-interop.md#errors-and-exceptions).
+
+<!-- ia-translate: true -->
