@@ -137,7 +137,7 @@ println("$name, $age years of age")
 
 ## Data classes da biblioteca padrão {id="standard-data-classes"}
 
-A biblioteca padrão fornece as classes `Pair` e `Triple`. Na maioria dos casos, porém, data classes com nomes são uma escolha de design melhor,
+A biblioteca padrão fornece as classes `Pair` e `Triple`. Na maioria dos casos, porém, data classes nomeadas são uma escolha de design melhor,
 porque tornam o código mais fácil de ler ao fornecer nomes significativos para as propriedades.
 
 <!-- ia-translate: true -->

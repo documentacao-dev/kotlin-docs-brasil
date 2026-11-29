@@ -1,7 +1,7 @@
 [//]: # (title: Condições e loops)
 
-O Kotlin oferece ferramentas flexíveis para controlar o fluxo do seu programa. Use `if`, `when` e loops para definir uma lógica
-clara e expressiva para as suas condições.
+O Kotlin oferece ferramentas flexíveis para controlar o fluxo do programa. Use `if`, `when` e loops para definir uma lógica
+clara e expressiva para as condições.
 
 ## Expressão if {id="if-expression"}
 
@@ -71,7 +71,7 @@ fun main() {
 ## Expressões e instruções when {id="when-expressions-and-statements"}
 
 `when` é uma expressão condicional que executa código com base em vários valores ou condições possíveis. Ele é
-semelhante à instrução `switch` do Java, do C e de outras linguagens. O `when` avalia o argumento dele e compara o resultado
+semelhante à instrução `switch` do Java, do C e de outras linguagens. O `when` avalia o argumento e compara o resultado
 com cada ramo, em ordem, até que a condição de um ramo seja satisfeita. Por exemplo:
 
 ```kotlin
@@ -182,7 +182,7 @@ Assim como no `if`, cada ramo pode ser um bloco, e o valor dele é o valor da ú
 Se você usar `when` como expressão, **precisa** cobrir todos os casos possíveis. O valor do primeiro ramo correspondente se
 torna o valor da expressão como um todo. Se você não cobrir todos os casos, o compilador gera um erro.
 
-Se a sua expressão `when` tiver um sujeito, você pode usar um ramo `else` para garantir que todos os casos possíveis estejam
+Se a expressão `when` tiver um sujeito, você pode usar um ramo `else` para garantir que todos os casos possíveis estejam
 cobertos, mas isso não é obrigatório. Por exemplo, se o sujeito for um `Boolean`, uma [`enum` class](enum-classes.md), uma
 [`sealed` class](sealed-classes.md) ou a versão nullable de algum deles, você pode cobrir todos os casos sem um ramo `else`:
 
@@ -212,7 +212,7 @@ fun main() {
 {kotlin-runnable="true" id="kotlin-when-expression-subject"}
 
 > Para simplificar expressões `when` e reduzir a repetição, experimente a resolução sensível ao contexto (atualmente em prévia).
-> Esse recurso permite omitir o nome do tipo ao usar entradas de enum ou membros de sealed class em expressões `when`,
+> Esse recurso permite omitir o nome do tipo ao usar entradas de enum class ou membros de sealed class em expressões `when`,
 > se o tipo esperado for conhecido.
 > 
 > Para mais informações, consulte [Prévia da resolução sensível ao contexto](whatsnew22.md#preview-of-context-sensitive-resolution)
@@ -220,7 +220,7 @@ fun main() {
 > 
 {style="tip"}
 
-Se a sua expressão `when` **não** tiver um sujeito, você **precisa** ter um ramo `else`, senão o compilador gera um erro.
+Se a expressão `when` **não** tiver um sujeito, você **precisa** ter um ramo `else`, senão o compilador gera um erro.
 O ramo `else` é avaliado quando nenhuma das outras condições dos ramos é satisfeita:
 
 ```kotlin
@@ -579,7 +579,7 @@ fun main() {
 O loop `for` itera sobre qualquer coisa que forneça um [iterador](iterators.md). As coleções fornecem iteradores por padrão,
 enquanto intervalos e arrays são compilados em loops baseados em índice.
 
-Você pode criar os seus próprios iteradores fornecendo uma função membro ou de extensão chamada `iterator()` que retorna um
+Você pode criar os próprios iteradores fornecendo uma member function ou extension function chamada `iterator()` que retorna um
 `Iterator<>`. A função `iterator()` precisa ter uma função `next()` e uma função `hasNext()` que retorna um `Boolean`.
 
 A forma mais fácil de criar um iterador próprio para uma classe é herdar da interface [`Iterable<T>`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-iterable/)

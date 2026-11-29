@@ -326,7 +326,7 @@ operator fun String.unaryPlus() {
 }
 ```
 
-Portanto, o que o prefixo `+` faz aqui é encapsular uma string em uma instância de `TextElement` e adicioná-la à coleção `children`,
+Portanto, o que o prefixo `+` faz aqui é envolver uma string em uma instância de `TextElement` e adicioná-la à coleção `children`,
 para que ela se torne uma parte de fato da árvore de tags.
 
 Tudo isso é definido em um pacote `com.example.html`, importado no topo do exemplo de builder acima.
@@ -450,7 +450,7 @@ html {
 Dentro de uma lambda, somente os membros e as extensões do receiver mais próximo ficam acessíveis, o que evita interações não intencionais entre escopos aninhados.
 
 Quando um membro de um receiver implícito e uma declaração de um [context parameter](context-parameters.md) estão no mesmo escopo com o mesmo nome,
-o compilador emite um aviso, porque o receiver implícito é ofuscado pelo context parameter.
+o compilador emite um aviso, porque o receiver implícito é sombreado (ocultado) pelo context parameter.
 Para resolver isso, use o qualificador `this` para chamar o receiver explicitamente, ou use `contextOf<T>()` para chamar a declaração de contexto:
 
 ```kotlin

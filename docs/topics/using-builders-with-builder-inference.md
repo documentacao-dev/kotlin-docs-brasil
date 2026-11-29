@@ -17,7 +17,7 @@ fun addEntryToMap(baseMap: Map<String, Number>, additionalEntry: Pair<String, In
 }
 ```
 
-Aqui não há informação de tipo suficiente para inferir os argumentos de tipo da forma tradicional, mas a builder inference consegue
+Aqui não há informação de tipo suficiente para inferir os argumentos de tipo da forma comum, mas a builder inference consegue
 analisar as chamadas dentro do argumento lambda. Com base nas informações de tipo das chamadas `putAll()` e `put()`,
 o compilador consegue inferir automaticamente os argumentos de tipo da chamada `buildMap()` como `String` e `Number`.
 A builder inference permite omitir os argumentos de tipo ao usar builders genéricos.
@@ -39,7 +39,7 @@ de um tipo de função com receiver. Também há dois requisitos para o tipo do 
    fun <V> buildList(builder: MutableList<V>.() -> Unit) { ... }
    ```
    
-   > Observe que passar o tipo do parâmetro de tipo diretamente, como em `fun <T> myBuilder(builder: T.() -> Unit)`, ainda não é permitido.
+   > Observe que passar o tipo do parâmetro de tipo diretamente, como em `fun <T> myBuilder(builder: T.() -> Unit)`, ainda não tem suporte.
    > 
    {style="note"}
 
@@ -218,7 +218,7 @@ Ela considera:
       } // result3 has the List<String> type
   }
   ```
-* Obter uma referência de callable para um membro do receiver da lambda
+* Obter uma referência chamável para um membro do receiver da lambda
   ```kotlin
   fun main() {
       val result = buildList {

@@ -69,7 +69,7 @@ fun main() {
 ## Criando instâncias {id="creating-instances"}
 
 Uma instância é criada
-quando você usa a classe como modelo para construir um objeto real para trabalhar no seu programa.
+quando você usa a classe como modelo para construir um objeto real para trabalhar no programa.
 
 Para criar uma instância de uma classe, use o nome da classe seguido de parênteses `()`, de forma semelhante a chamar uma [função](functions.md):
 
@@ -568,7 +568,7 @@ Companion objects são um tipo de declaração de objeto
 que permite acessar seus membros usando o nome da classe, sem criar uma instância da classe.
 
 Suponha que você precise escrever uma função que possa ser chamada sem criar uma instância de uma classe, mas que ainda esteja logicamente
-ligada à classe (como uma função de fábrica). Nesse caso, você pode declarar a função dentro de um [companion object](object-declarations.md) na classe:
+ligada à classe (como uma função de fábrica). Nesse caso, você pode declarar a função dentro de uma [declaração de companion object](object-declarations.md) na classe:
 
 ```kotlin
 // Class with a primary constructor that declares the name property

@@ -436,7 +436,7 @@ run { println("...") }
 
 É muito comum uma expressão lambda ter apenas um parâmetro.
 
-Se o compilador conseguir inferir a assinatura com um único parâmetro, esse parâmetro não precisa ser declarado, e o `->` pode ser omitido. O parâmetro será declarado implicitamente com o nome `it`:
+Se o compilador conseguir interpretar a assinatura sem nenhum parâmetro declarado, esse parâmetro não precisa ser declarado, e o `->` pode ser omitido. O parâmetro será declarado implicitamente com o nome `it`:
 
 ```kotlin
 ints.filter { it > 0 } // this literal is of type '(it: Int) -> Boolean'

@@ -421,8 +421,8 @@ fun getDisplayNameOrDefault(userId: String?): String =
 
 Se uma função tem corpo de bloco e nenhum tipo de retorno explícito, o compilador infere o tipo de retorno dela como `Unit`.
 
-`Unit` é um tipo que tem apenas um valor, que também se chama `Unit`. Esse valor é um [objeto](object-declarations.md), então existe apenas uma instância de `Unit`.
-Diferente de `void` em outras linguagens, `Unit` é um tipo de verdade, e você pode usar o valor dele se o seu código precisar de um.
+`Unit` é um tipo que tem apenas um valor, que também se chama `Unit`. Esse valor é um [object](object-declarations.md), então existe apenas uma instância de `Unit`.
+Diferente de `void` em outras linguagens, `Unit` é um tipo de verdade, e você pode usar o valor dele se o código precisar de um.
 Assim, funções que produzem resultados e funções que apenas executam ações se encaixam no mesmo modelo de tipos: ambas retornam um valor
 e podem ser representadas por tipos de função ou usadas com APIs genéricas.
 
@@ -675,7 +675,7 @@ fun main() {
 {kotlin-runnable="true" id="local-functions-dfs"}
 
 Uma função local pode acessar variáveis locais de funções externas (o closure).
-No exemplo acima, o `visited` pode ser uma variável local da função externa:
+No exemplo acima, o parâmetro de função `visited` pode ser uma variável local:
 
 ```kotlin
 class Person(val name: String) {

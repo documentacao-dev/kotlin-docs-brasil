@@ -2,7 +2,7 @@
 
 <web-summary>Saiba como o Kotlin usa exceções para tratar erros em tempo de execução.</web-summary>
 
-As exceções ajudam o seu código a rodar de forma mais previsível, mesmo quando ocorrem erros em tempo de execução que
+As exceções ajudam o código a rodar de forma mais previsível, mesmo quando ocorrem erros em tempo de execução que
 poderiam interromper a execução do programa.
 Por padrão, o Kotlin trata todas as exceções como _unchecked_.
 Exceções unchecked simplificam o processo de tratamento de exceções: você pode capturá-las, mas não precisa tratá-las
@@ -379,7 +379,7 @@ fun main() {
 > 
 {style="note"}
 
-Se o seu código precisa de limpeza de recursos sem tratar exceções, você também pode usar `try` com o bloco `finally` e sem blocos `catch`:
+Se o código precisa de limpeza de recursos sem tratar exceções, você também pode usar `try` com o bloco `finally` e sem blocos `catch`:
 
 ```kotlin
 class MockResource { 
@@ -421,8 +421,7 @@ fun main() {
 
 Como você pode ver, o bloco `finally` garante que o recurso seja fechado, independentemente de ocorrer uma exceção.
 
-No Kotlin, você tem a flexibilidade de usar apenas um bloco `catch`, apenas um bloco `finally` ou os dois, conforme a sua
-necessidade. Mas um bloco `try` sempre deve ser acompanhado de pelo menos um bloco `catch` ou um bloco `finally`.
+No Kotlin, você tem a flexibilidade de usar apenas um bloco `catch`, apenas um bloco `finally` ou os dois, conforme a necessidade. Mas um bloco `try` sempre deve ser acompanhado de pelo menos um bloco `catch` ou um bloco `finally`.
 
 ## Criar exceções personalizadas {id="create-custom-exceptions"}
 
@@ -546,7 +545,7 @@ Isso significa que `Nothing` pode ser usado como tipo de retorno ou tipo genéri
 `Nothing` é um tipo especial no Kotlin, usado para representar funções ou expressões que nunca são concluídas com sucesso,
 seja porque sempre lançam uma exceção, seja porque entram em um caminho de execução infinito, como um loop infinito.
 Você pode usar `Nothing` para marcar funções que ainda não foram implementadas ou que foram feitas para sempre lançar uma exceção,
-deixando clara a sua intenção tanto para o compilador quanto para quem lê o código.
+deixando clara a intenção tanto para o compilador quanto para quem lê o código.
 Se o compilador inferir um tipo `Nothing` na assinatura de uma função, ele emitirá um aviso.
 Declarar explicitamente `Nothing` como tipo de retorno pode eliminar esse aviso.
 
@@ -669,7 +668,7 @@ a null safety do Kotlin.
     println(text!!.length)  // throws a NullPointerException
     ```
 
-Embora todas as exceções sejam unchecked no Kotlin, e você não precise capturá-las explicitamente, ainda tem a flexibilidade de capturá-las, se quiser.
+Embora todas as exceções sejam unchecked no Kotlin e você não precise capturá-las explicitamente, ainda pode capturá-las, se quiser.
 
 ### Hierarquia de exceções {id="exception-hierarchy"}
 
@@ -679,7 +678,7 @@ Ela tem duas subclasses diretas, [`Error`](https://kotlinlang.org/api/latest/jvm
 * A subclasse `Error` representa problemas fundamentais graves dos quais uma aplicação pode não conseguir se recuperar sozinha.
 São problemas que você geralmente não tentaria tratar, como [`OutOfMemoryError`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin/-out-of-memory-error/) ou `StackOverflowError`.
 
-* A subclasse `Exception` é usada para condições que você pode querer tratar. Subtipos do
+* A subclasse `Exception` é usada para condições que talvez seja necessário tratar. Subtipos do
 tipo `Exception`, como [`RuntimeException`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin/-runtime-exception/) e `IOException` (Input/Output Exception),
 lidam com eventos excepcionais nas aplicações.
 
