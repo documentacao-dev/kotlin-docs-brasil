@@ -1,51 +1,51 @@
 [//]: # (title: Data classes)
 
-Data classes in Kotlin are primarily used to hold data. For each data class, the compiler automatically generates 
-additional member functions that allow you to print an instance to readable output, compare instances, copy instances, and more.
-Data classes are marked with `data`:
+As data classes no Kotlin são usadas principalmente para armazenar dados. Para cada data class, o compilador gera automaticamente
+funções membro adicionais que permitem imprimir uma instância em uma saída legível, comparar instâncias, copiar instâncias e muito mais.
+Data classes são marcadas com `data`:
 
 ```kotlin
 data class User(val name: String, val age: Int)
 ```
 
-The compiler automatically derives the following members from all properties declared in the primary constructor:
+O compilador deriva automaticamente os seguintes membros a partir de todas as propriedades declaradas no construtor primário:
 
-* `equals()`/`hashCode()` pair.
-* `toString()` of the form `"User(name=John, age=42)"`.
-* [`componentN()` functions](destructuring-declarations.md) corresponding to the properties in their order of declaration.
-* [`copy()` function](#copying).
+* O par `equals()`/`hashCode()`.
+* `toString()` no formato `"User(name=John, age=42)"`.
+* [Funções `componentN()`](destructuring-declarations.md) correspondentes às propriedades, na ordem em que foram declaradas.
+* [Função `copy()`](#copying).
 
-To ensure consistency and meaningful behavior of the generated code, data classes have to fulfill the following requirements:
+Para garantir a consistência e um comportamento significativo do código gerado, data classes precisam atender aos seguintes requisitos:
 
-* The primary constructor must have at least one parameter.
-* All primary constructor parameters must be marked as `val` or `var`.
-* Data classes can't be abstract, open, sealed, or inner.
+* O construtor primário deve ter pelo menos um parâmetro.
+* Todos os parâmetros do construtor primário devem ser marcados como `val` ou `var`.
+* Data classes não podem ser abstract, open, sealed ou inner.
 
-Additionally, the generation of data class members follows these rules with regard to the members' inheritance:
+Além disso, a geração dos membros de data classes segue estas regras em relação à herança desses membros:
 
-* If there are explicit implementations of `equals()`, `hashCode()`, or `toString()` in the data class body or
-  `final` implementations in a superclass, then these functions are not generated, and the existing
-  implementations are used.
-* If a supertype has `componentN()` functions that are `open` and return compatible types, the
-  corresponding functions are generated for the data class and override those of the supertype. If the functions of the
-  supertype cannot be overridden due to incompatible signatures or due to their being final, an error is reported.
-* Providing explicit implementations for the `componentN()` and `copy()` functions is not allowed.
+* Se houver implementações explícitas de `equals()`, `hashCode()` ou `toString()` no corpo da data class, ou
+  implementações `final` em uma superclasse, então essas funções não são geradas, e as
+  implementações existentes são usadas.
+* Se um supertipo tiver funções `componentN()` que sejam `open` e retornem tipos compatíveis, as
+  funções correspondentes são geradas para a data class e sobrescrevem as do supertipo. Se as funções do
+  supertipo não puderem ser sobrescritas por causa de assinaturas incompatíveis ou por serem `final`, um erro é reportado.
+* Fornecer implementações explícitas para as funções `componentN()` e `copy()` não é permitido.
 
-Data classes may extend other classes (see [Sealed classes](sealed-classes.md) for examples).
+Data classes podem estender outras classes (veja [Sealed classes](sealed-classes.md) para exemplos).
 
-> On the JVM, if the generated class needs to have a parameterless constructor, default values for the properties have
-> to be specified (see [Constructors](classes.md#constructors-and-initializer-blocks)):
-> 
+> Na JVM, se a classe gerada precisar ter um construtor sem parâmetros, valores padrão para as propriedades devem ser
+> especificados (veja [Construtores](classes.md#constructors-and-initializer-blocks)):
+>
 > ```kotlin
 > data class User(val name: String = "", val age: Int = 0)
 > ```
 >
 {style="note"}
 
-## Properties declared in the class body
+## Propriedades declaradas no corpo da classe {id="properties-declared-in-the-class-body"}
 
-The compiler only uses the properties defined inside the primary constructor for the automatically generated
-functions. To exclude a property from the generated implementations, declare it inside the class body:
+O compilador usa apenas as propriedades definidas dentro do construtor primário para as funções geradas automaticamente.
+Para excluir uma propriedade das implementações geradas, declare-a dentro do corpo da classe:
 
 ```kotlin
 data class Person(val name: String) {
@@ -53,11 +53,11 @@ data class Person(val name: String) {
 }
 ```
 
-In the example below, only the `name` property is used by default inside the `toString()`, `equals()`, `hashCode()`, 
-and `copy()` implementations, and there is only one component function, `component1()`. 
-The `age` property is declared inside the class body and is excluded.
-Therefore, two `Person` objects with the same `name` but different `age` values are considered equal since `equals()` 
-only evaluates properties from the primary constructor:
+No exemplo abaixo, apenas a propriedade `name` é usada por padrão nas implementações de `toString()`, `equals()`, `hashCode()`
+e `copy()`, e há apenas uma função de componente, `component1()`.
+A propriedade `age` é declarada no corpo da classe e fica de fora.
+Por isso, dois objetos `Person` com o mesmo `name`, mas com valores de `age` diferentes, são considerados iguais, já que `equals()`
+avalia apenas as propriedades do construtor primário:
 
 ```kotlin
 data class Person(val name: String) {
@@ -83,27 +83,27 @@ fun main() {
 ```
 {kotlin-runnable="true"}
 
-## Copying
+## Copiando {id="copying"}
 
-Use the `copy()` function to copy an object, allowing you to alter _some_ of its properties while keeping the rest unchanged.
-The implementation of this function for the `User` class above would be as follows:
+Use a função `copy()` para copiar um objeto, permitindo alterar _algumas_ de suas propriedades enquanto mantém o restante inalterado.
+A implementação dessa função para a classe `User` acima seria a seguinte:
 
 ```kotlin
 fun copy(name: String = this.name, age: Int = this.age) = User(name, age)
 ```
 
-You can then write the following:
+Então você pode escrever o seguinte:
 
 ```kotlin
 val jack = User(name = "Jack", age = 1)
 val olderJack = jack.copy(age = 2)
 ```
 
-The `copy()` function creates a _shallow_ copy of the instance. In other words, it doesn't copy components recursively.
-As a result, references to other objects are shared.
+A função `copy()` cria uma cópia _rasa_ da instância. Em outras palavras, ela não copia os componentes recursivamente.
+Como resultado, as referências a outros objetos são compartilhadas.
 
-For example, if a property holds a mutable list, changes made through the "original" value are also visible through the copy,
-and changes made through the copy are visible through the original:
+Por exemplo, se uma propriedade contiver uma lista mutável, as alterações feitas pelo valor "original" também ficam visíveis na cópia,
+e as alterações feitas na cópia ficam visíveis no original:
 
 ```kotlin
 data class Employee(val name: String, val roles: MutableList<String>)
@@ -122,11 +122,11 @@ fun main() {
 ```
 {kotlin-runnable="true"}
 
-As you can see, modifying the `duplicate.roles` property also changes the `original.roles` property because both properties share the same list reference.
+Como você pode ver, modificar `duplicate.roles` também altera `original.roles`, porque as duas propriedades compartilham a mesma referência de lista.
 
-## Data classes and destructuring declarations
+## Data classes e declarações de desestruturação {id="data-classes-and-destructuring-declarations"}
 
-_Component functions_ generated for data classes make it possible to use them in [destructuring declarations](destructuring-declarations.md):
+_Funções de componente_ geradas para data classes permitem usá-las em [declarações de desestruturação](destructuring-declarations.md):
 
 ```kotlin
 val jane = User("Jane", 35)
@@ -135,7 +135,9 @@ println("$name, $age years of age")
 // Jane, 35 years of age
 ```
 
-## Standard data classes
+## Data classes da biblioteca padrão {id="standard-data-classes"}
 
-The standard library provides the `Pair` and `Triple` classes. In most cases, though, named data classes are a better design choice
-because they make the code easier to read by providing meaningful names for the properties.
+A biblioteca padrão fornece as classes `Pair` e `Triple`. Na maioria dos casos, porém, data classes com nomes são uma escolha de design melhor,
+porque tornam o código mais fácil de ler ao fornecer nomes significativos para as propriedades.
+
+<!-- ia-translate: true -->

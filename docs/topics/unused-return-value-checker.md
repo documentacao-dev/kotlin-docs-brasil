@@ -1,32 +1,32 @@
-[//]: # (title: Unused return value checker)
+[//]: # (title: Verificador de valores de retorno não utilizados)
 
 <primary-label ref="experimental-general"/>
 
-> This feature is planned to be stabilized and improved in future Kotlin releases.
-> We would appreciate your feedback in our issue tracker [YouTrack](https://youtrack.jetbrains.com/issue/KT-12719).
+> Este recurso está previsto para ser estabilizado e melhorado em versões futuras do Kotlin.
+> Agradecemos seu feedback no nosso rastreador de issues [YouTrack](https://youtrack.jetbrains.com/issue/KT-12719).
 > 
-> For more information, see the related [KEEP proposal](https://github.com/Kotlin/KEEP/blob/main/proposals/KEEP-0412-unused-return-value-checker.md).
+> Para mais informações, consulte a [proposta KEEP](https://github.com/Kotlin/KEEP/blob/main/proposals/KEEP-0412-unused-return-value-checker.md) relacionada.
 >
 {style="note"}
 
-The unused return value checker allows you to detect _ignored results_.
-These are values returned from expressions that produce something other than
-`Unit`, `Nothing`, or `Nothing?` and aren't:
+O verificador de valores de retorno não utilizados permite detectar _resultados ignorados_.
+São valores retornados por expressões que produzem algo diferente de
+`Unit`, `Nothing` ou `Nothing?` e que não são:
 
-* Stored in a variable or property.
-* Returned or thrown.
-* Passed as an argument to another function.
-* Used as a receiver in a call or safe call.
-* Checked in a condition such as `if`, `when`, or `while`.
-* Used as the last statement of a lambda.
+* Armazenados em uma variável ou propriedade.
+* Retornados ou lançados.
+* Passados como argumento para outra função.
+* Usados como receptor em uma chamada ou chamada segura.
+* Verificados em uma condição como `if`, `when` ou `while`.
+* Usados como a última instrução de um lambda.
 
-The checker doesn't report ignored results for increment operations like `++` and `--`,
-or for boolean shortcuts where the right-hand side exits the current function, for example, `condition || return`.
+O verificador não reporta resultados ignorados em operações de incremento como `++` e `--`,
+nem em atalhos booleanos em que o lado direito encerra a função atual, por exemplo, `condition || return`.
 
-You can use the unused return value checker to catch bugs where a function call produces a meaningful result, but the result is silently dropped.
-This helps prevent unexpected behavior and makes such issues easier to track down.
+Você pode usar o verificador de valores de retorno não utilizados para capturar bugs em que uma chamada de função produz um resultado significativo, mas o resultado é descartado silenciosamente.
+Isso ajuda a evitar comportamentos inesperados e facilita a localização desses problemas.
 
-Here's an example where a string is created but never used, so the checker reports it as an ignored result:
+Veja um exemplo em que uma string é criada, mas nunca usada, então o verificador a reporta como resultado ignorado:
 
 ```kotlin
 fun formatGreeting(name: String): String {
@@ -41,21 +41,21 @@ fun formatGreeting(name: String): String {
 }
 ```
 
-## Configure the unused return value checker
+## Configurar o verificador de valores de retorno não utilizados {id="configure-the-unused-return-value-checker"}
 
-You can control how the compiler reports ignored results with the `-Xreturn-value-checker` compiler option.
+Você pode controlar como o compilador reporta resultados ignorados com a opção de compilador `-Xreturn-value-checker`.
 
-It has the following modes:
+Ela tem os seguintes modos:
 
-* `disable` disables the unused return value checker (default).
-* `check` enables the checker, and reports warnings for ignored results from [marked functions](#mark-functions-to-check-ignored-results).
-* `full` enables the checker, treats all functions in your project as [marked](#mark-functions-to-check-ignored-results), and reports warnings for ignored results.
+* `disable` desativa o verificador de valores de retorno não utilizados (padrão).
+* `check` ativa o verificador e reporta avisos para resultados ignorados de [funções marcadas](#mark-functions-to-check-ignored-results).
+* `full` ativa o verificador, trata todas as funções do seu projeto como [marcadas](#mark-functions-to-check-ignored-results) e reporta avisos para resultados ignorados.
 
-> All marked functions are propagated as such, and ignored results are reported if the checker is enabled in projects that use your code as a dependency.
+> Todas as funções marcadas são propagadas como tal, e os resultados ignorados são reportados se o verificador estiver ativado em projetos que usam seu código como dependência.
 > 
 {style="note"}
 
-To use the unused return value checker in your project, add the compiler option to your build configuration file:
+Para usar o verificador de valores de retorno não utilizados no seu projeto, adicione a opção de compilador ao arquivo de configuração do build:
 
 <tabs>
 <tab id="kotlin" title="Gradle">
@@ -88,16 +88,16 @@ kotlin {
 </tab>
 </tabs>
 
-## Mark functions to check ignored results
+## Marcar funções para verificar resultados ignorados {id="mark-functions-to-check-ignored-results"}
 
-When you set [the `-Xreturn-value-checker` compiler option](#configure-the-unused-return-value-checker) to `check`,
-the checker reports ignored results only from expressions that are marked, like most functions in the Kotlin standard library.
+Quando você define [a opção de compilador `-Xreturn-value-checker`](#configure-the-unused-return-value-checker) como `check`,
+o verificador reporta resultados ignorados apenas de expressões marcadas, como a maioria das funções da biblioteca padrão do Kotlin.
 
-To mark your own code, 
-use the [`@MustUseReturnValues`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-must-use-return-values/) annotation.
-You can apply it to a file, class, or function depending on the scope you want the checker to cover.
+Para marcar o seu próprio código,
+use a anotação [`@MustUseReturnValues`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-must-use-return-values/).
+Você pode aplicá-la a um arquivo, classe ou função, dependendo do escopo que deseja que o verificador cubra.
 
-For example, you can mark an entire file:
+Por exemplo, você pode marcar um arquivo inteiro:
 
 ```kotlin
 // Marks all functions and classes in this file so the checker reports unused return values
@@ -108,7 +108,7 @@ package my.project
 fun someFunction(): String
 ```
 
-Or a specific class:
+Ou uma classe específica:
 
 ```kotlin
 // Marks all functions in this class so the checker reports unused return values
@@ -120,15 +120,15 @@ class Greeter {
 fun someFunction(): Int = ...
 ```
 
-> You can apply the checker to your entire project by setting the `-Xreturn-value-checker` compiler option to `full`.
-> With this option, you don't have to annotate your code with `@MustUseReturnValues`.
+> Você pode aplicar o verificador a todo o projeto definindo a opção de compilador `-Xreturn-value-checker` como `full`.
+> Com essa opção, você não precisa anotar seu código com `@MustUseReturnValues`.
 >
 {style="note"}
 
-## Suppress reports for ignored results
+## Suprimir relatórios de resultados ignorados {id="suppress-reports-for-ignored-results"}
 
-You can suppress reports on specific functions by annotating them with [`@IgnorableReturnValue`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-ignorable-return-value/).
-Annotate functions where ignoring the result is common and expected, such as `MutableList.add`:
+Você pode suprimir relatórios em funções específicas anotando-as com [`@IgnorableReturnValue`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-ignorable-return-value/).
+Anote funções em que ignorar o resultado é comum e esperado, como `MutableList.add`:
 
 ```kotlin
 @IgnorableReturnValue
@@ -137,8 +137,8 @@ fun <T> MutableList<T>.addAndIgnoreResult(element: T): Boolean {
 }
 ```
 
-You can suppress a warning without annotating the function itself.
-To do this, assign the result to a special unnamed variable with an underscore syntax (`_`):
+Você pode suprimir um aviso sem anotar a própria função.
+Para isso, atribua o resultado a uma variável especial sem nome, com a sintaxe de sublinhado (`_`):
 
 ```kotlin
 // Non-ignorable function
@@ -154,13 +154,13 @@ fun main() {
 }
 ```
 
-### Ignored results in function overrides
+### Resultados ignorados em sobrescritas de funções {id="ignored-results-in-function-overrides"}
 
-When you override a function, the override inherits the reporting rules defined by the annotations on the base declaration.
-This also applies when the base declaration is part of the Kotlin standard library or of other library dependencies, so the checker reports ignored results for overrides of functions like `Any.hashCode()`.
+Quando você sobrescreve uma função, a sobrescrita herda as regras de relatório definidas pelas anotações na declaração base.
+Isso também vale quando a declaração base faz parte da biblioteca padrão do Kotlin ou de outras dependências de biblioteca, então o verificador reporta resultados ignorados em sobrescritas de funções como `Any.hashCode()`.
 
-Additionally, you can't override a function marked with `@IgnorableReturnValue` with another function that [requires its return value to be used](#mark-functions-to-check-ignored-results).
-However, you can mark an override with `@IgnorableReturnValue` in a class or interface annotated with `@MustUseReturnValues` when its result can be safely ignored:
+Além disso, você não pode sobrescrever uma função marcada com `@IgnorableReturnValue` por outra função que [exige que o valor de retorno seja usado](#mark-functions-to-check-ignored-results).
+No entanto, você pode marcar uma sobrescrita com `@IgnorableReturnValue` em uma classe ou interface anotada com `@MustUseReturnValues` quando o resultado puder ser ignorado com segurança:
 
 ```kotlin
 @MustUseReturnValues
@@ -182,16 +182,16 @@ fun check(g: Greeter) {
 }
 ```
 
-## Check for unused results in higher-order functions
+## Verificar resultados não utilizados em funções de ordem superior {id="check-for-unused-results-in-higher-order-functions"}
 
-Some higher-order functions, such as the `let` scope function, return the result of a lambda.
-To check for unused lambda results of higher-order functions, add the [Experimental](components-stability.md#stability-levels-explained) `returnsResultOf()` contract to the function's contract.
+Algumas funções de ordem superior, como a função de escopo `let`, retornam o resultado de um lambda.
+Para verificar resultados de lambda não utilizados em funções de ordem superior, adicione o contrato `returnsResultOf()` [Experimental](components-stability.md#stability-levels-explained) ao contrato da função.
 
-> Kotlin contracts are Experimental. To opt in, add the `@OptIn(ExperimentalContracts::class)` annotation when declaring a function with a contract.
+> Os contratos do Kotlin são Experimental. Para aderir, adicione a anotação `@OptIn(ExperimentalContracts::class)` ao declarar uma função com contrato.
 >
 {style="warning"}
 
-Here's an example:
+Veja um exemplo:
 
 ```kotlin
 import kotlin.contracts.ExperimentalContracts
@@ -206,7 +206,7 @@ inline fun <T, R> T.customLet(block: (T) -> R): R {
 }
 ```
 
-You can then use a function with this contract, such as `.customLet()`, to check if the lambda result is used:
+Você pode então usar uma função com esse contrato, como `.customLet()`, para verificar se o resultado do lambda é usado:
 
 ```kotlin
 fun handleNullablePackageName(packageName: String?, builder: StringBuilder) {
@@ -218,12 +218,12 @@ fun handleNullablePackageName(packageName: String?, builder: StringBuilder) {
 }
 ```
 
-> The `returnsResultOf()` contract requires a separate compiler option to opt in.
-> Be aware that using it produces pre-release binaries that Kotlin compiler versions earlier than 2.4.0 can't read.
+> O contrato `returnsResultOf()` exige uma opção de compilador separada para ser habilitado.
+> Lembre-se de que usá-lo produz binários de pré-lançamento que versões do compilador do Kotlin anteriores à 2.4.0 não conseguem ler.
 >
 {style="warning"}
 
-To opt in for your project, add the following compiler option to your build file:
+Para habilitar no seu projeto, adicione a seguinte opção de compilador ao arquivo de build:
 
 <tabs group="build-system">
 <tab title="Gradle" group-key="gradle">
@@ -259,10 +259,10 @@ kotlin {
 </tab> 
 </tabs>
 
-## Interoperability with Java annotations
+## Interoperabilidade com anotações do Java {id="interoperability-with-java-annotations"}
 
-Some Java libraries use similar mechanisms with different annotations. 
-The unused return value checker treats the following annotations as equivalent to using `@MustUseReturnValues`:
+Algumas bibliotecas Java usam mecanismos semelhantes com anotações diferentes.
+O verificador de valores de retorno não utilizados trata as seguintes anotações como equivalentes a usar `@MustUseReturnValues`:
 
 * [`com.google.errorprone.annotations.CheckReturnValue`](https://errorprone.info/api/latest/com/google/errorprone/annotations/CheckReturnValue.html)
 * [`edu.umd.cs.findbugs.annotations.CheckReturnValue`](https://findbugs.sourceforge.net/api/edu/umd/cs/findbugs/annotations/CheckReturnValue.html)
@@ -270,4 +270,6 @@ The unused return value checker treats the following annotations as equivalent t
 * [`org.springframework.lang.CheckReturnValue`](https://docs.spring.io/spring-framework/docs/current/javadoc-api/org/springframework/lang/CheckReturnValue.html)
 * [`org.jooq.CheckReturnValue`](https://www.jooq.org/javadoc/latest/org.jooq/org/jooq/CheckReturnValue.html)
 
-It also treats [`com.google.errorprone.annotations.CanIgnoreReturnValue`](https://errorprone.info/api/latest/com/google/errorprone/annotations/CanIgnoreReturnValue.html) as equivalent to using `@IgnorableReturnValue`.
+Ele também trata [`com.google.errorprone.annotations.CanIgnoreReturnValue`](https://errorprone.info/api/latest/com/google/errorprone/annotations/CanIgnoreReturnValue.html) como equivalente a usar `@IgnorableReturnValue`.
+
+<!-- ia-translate: true -->

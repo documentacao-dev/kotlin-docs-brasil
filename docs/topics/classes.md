@@ -1,49 +1,49 @@
 [//]: # (title: Classes)
 
-> Before creating classes, consider using a [data class](data-classes.md) if the purpose is to store data.
-> Alternatively, think about extending an existing class with an [extension](extensions.md), rather than creating a new one from scratch.
+> Antes de criar classes, considere usar uma [data class](data-classes.md) se o objetivo for armazenar dados.
+> Como alternativa, pense em estender uma classe existente com uma [extensão](extensions.md), em vez de criar uma nova do zero.
 >
 {style="tip"}
 
-Like other object-oriented languages, Kotlin uses _classes_ to encapsulate data (properties) and behavior (functions)
-for reusable, structured code.
+Como outras linguagens orientadas a objetos, o Kotlin usa _classes_ para encapsular dados (propriedades) e comportamento (funções)
+em código reutilizável e estruturado.
 
-Classes are blueprints or templates for objects, which you 
-create via [constructors](#constructors-and-initializer-blocks). 
-When you [create an instance of a class](#creating-instances), you are creating 
-a concrete object based on that blueprint.
+Classes são moldes ou modelos para objetos, que você
+cria por meio de [construtores](#constructors-and-initializer-blocks).
+Quando você [cria uma instância de uma classe](#creating-instances), está criando
+um objeto concreto com base nesse modelo.
 
-Kotlin offers concise syntax for declaring classes. To declare a class, use the `class` keyword 
-followed by the class name:
+O Kotlin oferece uma sintaxe concisa para declarar classes. Para declarar uma classe, use a palavra-chave `class`
+seguida do nome da classe:
 
 ```kotlin
 class Person { /*...*/ }
 ```
 
-The class declaration consists of: 
-* **Class header**, including but not limited to:
-  * `class` keyword
-  * Class name
-  * Type parameters (if any)
-  * [Primary constructor](#primary-constructor) (optional)
-* **Class body** (optional), surrounded by curly braces `{}`, and including **class members** such as:
-  * [Secondary constructors](#secondary-constructors)
-  * [Initializer blocks](#initializer-blocks)
-  * [Functions](functions.md)
-  * [Properties](properties.md)
-  * [Nested and inner classes](nested-classes.md)
-  * [Object declarations](object-declarations.md)
+A declaração de classe consiste em:
+* **Cabeçalho da classe**, incluindo, entre outros:
+  * Palavra-chave `class`
+  * Nome da classe
+  * Parâmetros de tipo (se houver)
+  * [Construtor primário](#primary-constructor) (opcional)
+* **Corpo da classe** (opcional), delimitado por chaves `{}`, e incluindo **membros da classe**, como:
+  * [Construtores secundários](#secondary-constructors)
+  * [Blocos de inicialização](#initializer-blocks)
+  * [Funções](functions.md)
+  * [Propriedades](properties.md)
+  * [Classes aninhadas e internas](nested-classes.md)
+  * [Declarações de objeto](object-declarations.md)
 
-You can keep both the class header and body to a bare minimum. 
-If the class doesn't have a body, you can omit the curly braces `{}`:
+Você pode manter o cabeçalho e o corpo da classe no mínimo necessário.
+Se a classe não tiver corpo, você pode omitir as chaves `{}`:
 
 ```kotlin
 // Class with primary constructor, but without a body 
 class Person(val name: String, var age: Int)
 ```
 
-Here's an example that declares a class with a header and body, 
-then [creates an instance](#creating-instances) from it:
+Veja um exemplo que declara uma classe com cabeçalho e corpo,
+e depois [cria uma instância](#creating-instances) a partir dela:
 
 ```kotlin
 // Person class with a primary constructor 
@@ -66,24 +66,24 @@ fun main() {
 ```
 {kotlin-runnable="true" id="class-with-header-and-body"}
 
-## Creating instances
+## Criando instâncias {id="creating-instances"}
 
-An instance is created
-when you use the class as a blueprint to build a real object to work with in your program.
+Uma instância é criada
+quando você usa a classe como modelo para construir um objeto real para trabalhar no seu programa.
 
-To create an instance of a class, use the class name followed by parentheses `()`, similar to calling a [function](functions.md):
+Para criar uma instância de uma classe, use o nome da classe seguido de parênteses `()`, de forma semelhante a chamar uma [função](functions.md):
 
 ```kotlin
 // Creates an instance of the Person class
 val anonymousUser = Person()
 ```
 
-In Kotlin, you can create instances:
+No Kotlin, você pode criar instâncias:
 
-* **Without arguments** (`Person()`): creates an instance using the default values, if they are declared in the class.
-* **With arguments** (`Person(value)`): creates an instance by passing specific values.
+* **Sem argumentos** (`Person()`): cria uma instância usando os valores padrão, se eles forem declarados na classe.
+* **Com argumentos** (`Person(value)`): cria uma instância passando valores específicos.
 
-You can assign the created instance to a mutable (`var`) or read-only (`val`) [variable](basic-syntax.md#variables):
+Você pode atribuir a instância criada a uma [variável](basic-syntax.md#variables) mutável (`var`) ou somente leitura (`val`):
 
 ```kotlin
 // Creates an instance using the default value 
@@ -95,12 +95,12 @@ var anonymousUser = Person()
 val namedUser = Person("Joe")
 ```
 
-It's possible to create instances wherever you need them, inside the [`main()` function](basic-syntax.md#program-entry-point), within other functions, or inside another class.
-Additionally, you can create instances inside another function and call that function from `main()`.
+É possível criar instâncias onde você precisar, dentro da [função `main()`](basic-syntax.md#program-entry-point), dentro de outras funções ou dentro de outra classe.
+Além disso, você pode criar instâncias dentro de outra função e chamar essa função a partir de `main()`.
 
-The following code declares a `Person` class with a property for storing a name. 
-It also demonstrates
-how to create an instance with both the default constructor's value and a specific value:
+O código a seguir declara uma classe `Person` com uma propriedade para armazenar um nome.
+Ele também demonstra
+como criar uma instância com o valor padrão do construtor e com um valor específico:
 
 ```kotlin
 // Class header with a primary constructor 
@@ -123,55 +123,55 @@ fun main() {
 ```
 {kotlin-runnable="true" id="create-instance-of-a-class"}
 
-> In Kotlin, unlike other object-oriented programming languages,
-> there is no need for the `new` keyword when creating class instances.
+> No Kotlin, diferentemente de outras linguagens de programação orientadas a objetos,
+> não é necessário usar a palavra-chave `new` para criar instâncias de classes.
 >
 {style="note"}
 
-For information about creating instances of nested, inner, and anonymous inner classes,
-see the [Nested classes](nested-classes.md) section.
+Para informações sobre a criação de instâncias de classes aninhadas, internas e internas anônimas,
+consulte a seção [Classes aninhadas](nested-classes.md).
 
-## Constructors and initializer blocks
+## Construtores e blocos de inicialização {id="constructors-and-initializer-blocks"}
 
-When you create a class instance, you call one of its constructors. A class in Kotlin can have a 
-[_primary constructor_](#primary-constructor) and one or more [_secondary constructors_](#secondary-constructors).
+Quando você cria uma instância de classe, chama um dos seus construtores. Uma classe no Kotlin pode ter um
+[_construtor primário_](#primary-constructor) e um ou mais [_construtores secundários_](#secondary-constructors).
 
-The primary constructor is the main way to initialize a class. 
-You declare it in the class header.
-A secondary constructor provides additional initialization logic. 
-You declare it in the class body.
+O construtor primário é a forma principal de inicializar uma classe.
+Você o declara no cabeçalho da classe.
+Um construtor secundário fornece lógica de inicialização adicional.
+Você o declara no corpo da classe.
 
-Both primary and secondary constructors are optional, but a class must have at least one constructor.
+Tanto o construtor primário quanto os secundários são opcionais, mas uma classe deve ter pelo menos um construtor.
 
-### Primary constructor
+### Construtor primário {id="primary-constructor"}
 
-The primary constructor sets up the initial state of an instance when [it's created](#creating-instances).
+O construtor primário define o estado inicial de uma instância quando [ela é criada](#creating-instances).
 
-To declare a primary constructor, place it in the class header after the class name:
+Para declarar um construtor primário, coloque-o no cabeçalho da classe, após o nome da classe:
 
 ```kotlin
 class Person constructor(name: String) { /*...*/ }
 ```
 
-If the primary constructor doesn't have any [annotations](annotations.md) or [visibility modifiers](visibility-modifiers.md#constructors), 
-you can omit the `constructor` keyword:
+Se o construtor primário não tiver nenhuma [anotação](annotations.md) ou [modificador de visibilidade](visibility-modifiers.md#constructors),
+você pode omitir a palavra-chave `constructor`:
 
 ```kotlin
 class Person(name: String) { /*...*/ }
 ```
 
-The primary constructor can declare parameters as properties. Use the `val` keyword before the argument name to declare a read-only property 
-and the `var` keyword for a mutable property:
+O construtor primário pode declarar parâmetros como propriedades. Use a palavra-chave `val` antes do nome do argumento para declarar uma propriedade somente leitura
+e a palavra-chave `var` para uma propriedade mutável:
 
 ```kotlin
 class Person(val name: String, var age: Int) { /*...*/ }
 ```
 
-These constructor parameter properties are stored as part of the instance and are accessible from outside the class.
+Essas propriedades declaradas como parâmetros do construtor são armazenadas como parte da instância e são acessíveis de fora da classe.
 
-It's also possible to declare primary constructor parameters that are not properties. 
-These parameters don't have 
-`val` or `var` in front of them, so they are not stored in the instance and are available only within the class body:
+Também é possível declarar parâmetros do construtor primário que não são propriedades.
+Esses parâmetros não têm
+`val` ou `var` na frente, então não são armazenados na instância e ficam disponíveis apenas dentro do corpo da classe:
 
 ```kotlin
 // Primary constructor parameter that is also a property
@@ -192,8 +192,8 @@ class PersonWithAssignment(name: String) {
 }
 ```
 
-Properties declared in the primary constructor are accessible by
-[member functions](functions.md) of the class:
+As propriedades declaradas no construtor primário são acessíveis pelas
+[funções membro](functions.md) da classe:
 
 ```kotlin
 // Class with a primary constructor declaring properties
@@ -205,14 +205,14 @@ class Person(val name: String, var age: Int) {
 }
 ```
 
-You can also assign default values to properties in the primary constructor:
+Você também pode atribuir valores padrão às propriedades no construtor primário:
 
 ```kotlin
 class Person(val name: String = "John", var age: Int = 30) { /*...*/ }
 ```
 
-If no value is passed to the constructor during [instance creation](#creating-instances), 
-properties use their default value:
+Se nenhum valor for passado ao construtor durante a [criação da instância](#creating-instances),
+as propriedades usam o valor padrão:
 
 ```kotlin
 // Class with a primary constructor 
@@ -228,7 +228,7 @@ fun main() {
 ```
 {kotlin-runnable="true" id="class-with-primary-constructor"}
 
-You can use the primary constructor parameters to initialize additional class properties directly in the class body:
+Você pode usar os parâmetros do construtor primário para inicializar propriedades adicionais da classe diretamente no corpo da classe:
 
 ```kotlin
 // Class with a primary constructor 
@@ -252,7 +252,7 @@ fun main() {
 ```
 {kotlin-runnable="true" id="class-with-default-values"}
 
-As with functions, you can use [trailing commas](coding-conventions.md#trailing-commas) in constructor declarations:
+Assim como nas funções, você pode usar [vírgulas finais](coding-conventions.md#trailing-commas) nas declarações de construtor:
 
 ```kotlin
 class Person(
@@ -262,16 +262,16 @@ class Person(
 ) { /*...*/ }
 ```
 
-### Initializer blocks
+### Blocos de inicialização {id="initializer-blocks"}
 
-The primary constructor initializes the class and sets its properties. 
-In most cases, you can handle this with simple code.
+O construtor primário inicializa a classe e define suas propriedades.
+Na maioria dos casos, você pode resolver isso com código simples.
 
-If you need to perform more complex operations during [instance creation](#creating-instances),
-place that logic in _initializer blocks_ inside the class body. These blocks run when the primary constructor executes.
+Se você precisar executar operações mais complexas durante a [criação da instância](#creating-instances),
+coloque essa lógica em _blocos de inicialização_ dentro do corpo da classe. Esses blocos são executados quando o construtor primário é executado.
 
-Declare initializer blocks with the `init` keyword followed by curly braces `{}`. 
-Write within the curly braces any code that you want to run during initialization:
+Declare blocos de inicialização com a palavra-chave `init` seguida de chaves `{}`.
+Escreva dentro das chaves qualquer código que você queira executar durante a inicialização:
 
 ```kotlin
 // Class with a primary constructor that initializes name and age
@@ -290,8 +290,8 @@ fun main() {
 ```
 {kotlin-runnable="true" id="class-with-initializer-block"}
 
-Add as many initializer blocks (`init {}`) as you need. They run in the order in which they appear in the class body, 
-along with property initializers:
+Adicione quantos blocos de inicialização (`init {}`) você precisar. Eles são executados na ordem em que aparecem no corpo da classe,
+junto com os inicializadores de propriedades:
 
 ```kotlin
 //sampleStart
@@ -324,10 +324,10 @@ fun main() {
 ```
 {kotlin-runnable="true" id="class-with-second-initializer-block"}
 
-You can use primary constructor parameters in initializer blocks. For example, in the code above, the first and second initializers use
-the `name` and `age` parameters from the primary constructor. 
+Você pode usar parâmetros do construtor primário nos blocos de inicialização. Por exemplo, no código acima, o primeiro e o segundo inicializadores usam
+os parâmetros `name` e `age` do construtor primário.
 
-A common use case for `init` blocks is data validation. For example, by calling the [`require` function](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/require.html):
+Um caso de uso comum para blocos `init` é a validação de dados. Por exemplo, chamando a [função `require`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/require.html):
 
 ```kotlin
 class Person(val age: Int) {
@@ -337,15 +337,15 @@ class Person(val age: Int) {
 }
 ```
 
-### Secondary constructors
+### Construtores secundários {id="secondary-constructors"}
 
-In Kotlin, secondary constructors are additional constructors that a class can have beyond its primary constructor. 
-Secondary constructors are useful 
-when you need multiple ways to initialize a class or for [Java interoperability](java-to-kotlin-interop.md).
+No Kotlin, construtores secundários são construtores adicionais que uma classe pode ter além do seu construtor primário.
+Construtores secundários são úteis
+quando você precisa de várias formas de inicializar uma classe ou para [interoperabilidade com Java](java-to-kotlin-interop.md).
 
-To declare a secondary constructor, use the `constructor`
-keyword inside the class body with the constructor parameters within parentheses `()`. 
-Add the constructor logic within curly braces `{}`:
+Para declarar um construtor secundário, use a palavra-chave `constructor`
+dentro do corpo da classe, com os parâmetros do construtor entre parênteses `()`.
+Adicione a lógica do construtor entre chaves `{}`:
 
 ```kotlin
 // Class header with a primary constructor that initializes name and age
@@ -366,21 +366,21 @@ fun main() {
 ```
 {kotlin-runnable="true" id="class-with-secondary-constructor"}
 
-> The expression `age.toIntOrNull() ?: 0` uses the Elvis operator. For more information, see [Null safety](null-safety.md#elvis-operator).
+> A expressão `age.toIntOrNull() ?: 0` usa o operador Elvis. Para mais informações, consulte [Null safety](null-safety.md#elvis-operator).
 >
 {style="tip"}
 
-In the code above, the secondary constructor delegates to the primary constructor via the `this` keyword, 
-passing `name` and the `age` value converted to an integer.
+No código acima, o construtor secundário delega ao construtor primário por meio da palavra-chave `this`,
+passando `name` e o valor de `age` convertido para inteiro.
 
-In Kotlin, secondary constructors must delegate to the primary constructor. This delegation ensures that all primary 
-constructor initialization logic is executed before any secondary constructor logic runs. 
+No Kotlin, construtores secundários devem delegar ao construtor primário. Essa delegação garante que toda a lógica de inicialização do construtor primário
+seja executada antes de qualquer lógica do construtor secundário.
 
-Constructor delegation can be: 
-* **Direct**, where the secondary constructor calls the primary constructor immediately.
-* **Indirect**, where one secondary constructor calls another, which in turn delegates to the primary constructor.
+A delegação de construtores pode ser:
+* **Direta**, em que o construtor secundário chama o construtor primário imediatamente.
+* **Indireta**, em que um construtor secundário chama outro, que por sua vez delega ao construtor primário.
 
-Here's an example demonstrating how direct and indirect delegation works:
+Veja um exemplo que demonstra como funcionam a delegação direta e a indireta:
 
 ```kotlin
 // Class header with a primary constructor that initializes name and age
@@ -414,10 +414,10 @@ fun main() {
 ```
 {kotlin-runnable="true" id="class-delegation"}
 
-In classes with initializer blocks (`init {}`), the code within these blocks becomes part of the primary constructor.
-Given that secondary constructors delegate to the primary constructor first, all initializer blocks
-and property initializers run before the body of the secondary constructor. Even if the class has no primary constructor, 
-the delegation still happens implicitly:
+Em classes com blocos de inicialização (`init {}`), o código dentro desses blocos passa a fazer parte do construtor primário.
+Como os construtores secundários delegam primeiro ao construtor primário, todos os blocos de inicialização
+e os inicializadores de propriedades são executados antes do corpo do construtor secundário. Mesmo que a classe não tenha construtor primário,
+a delegação continua acontecendo implicitamente:
 
 ```kotlin
 // Class header with no primary constructor
@@ -444,10 +444,10 @@ fun main() {
 ```
 {kotlin-runnable="true" id="class-delegation-sequence"}
 
-### Classes without constructors
+### Classes sem construtores {id="classes-without-constructors"}
 
-Classes that don't declare any constructors (primary or secondary) have an implicit primary constructor
-with no parameters:
+Classes que não declaram nenhum construtor (primário ou secundário) têm um construtor primário implícito
+sem parâmetros:
 
 ```kotlin
 // Class with no explicit constructors
@@ -462,61 +462,61 @@ fun main() {
 }
 ```
 
-The visibility of this implicit primary constructor is public, meaning it can be accessed from anywhere.
-If you don't want your class to have a public constructor, declare an empty primary constructor with non-default visibility:
+A visibilidade desse construtor primário implícito é pública, o que significa que ele pode ser acessado de qualquer lugar.
+Se você não quiser que sua classe tenha um construtor público, declare um construtor primário vazio com visibilidade diferente da padrão:
 
 ```kotlin
 class Person private constructor() { /*...*/ }
 ```
 
-> On the JVM, if all primary constructor parameters have default values, the compiler implicitly provides 
-> a parameterless constructor that uses those default values. 
-> 
-> This makes it easier to use Kotlin with libraries such as [Jackson](https://github.com/FasterXML/jackson) 
-> or [Spring Data JPA](https://spring.io/projects/spring-data-jpa), which create class instances through 
-> parameterless constructors.
+> Na JVM, se todos os parâmetros do construtor primário tiverem valores padrão, o compilador fornece implicitamente
+> um construtor sem parâmetros que usa esses valores padrão.
 >
-> In the following example, Kotlin implicitly provides a parameterless constructor `Person()` that uses the default value `""`:
-> 
+> Isso facilita o uso do Kotlin com bibliotecas como [Jackson](https://github.com/FasterXML/jackson)
+> ou [Spring Data JPA](https://spring.io/projects/spring-data-jpa), que criam instâncias de classes por meio de
+> construtores sem parâmetros.
+>
+> No exemplo a seguir, o Kotlin fornece implicitamente um construtor sem parâmetros `Person()` que usa o valor padrão `""`:
+>
 > ```kotlin
 > class Person(val personName: String = "")
 > ```
 >
 {style="note"}
 
-## Inheritance
+## Herança {id="inheritance"}
 
-Class inheritance in Kotlin allows you to create a new class (derived class) from an existing class (base class), 
-inheriting its properties and functions while adding or modifying behavior.
+A herança de classes no Kotlin permite criar uma nova classe (classe derivada) a partir de uma classe existente (classe base),
+herdando suas propriedades e funções enquanto adiciona ou modifica comportamentos.
 
-For detailed information about inheritance hierarchies and how to use the `open` keyword, see the [Inheritance](inheritance.md) section.
+Para informações detalhadas sobre hierarquias de herança e como usar a palavra-chave `open`, consulte a seção [Herança](inheritance.md).
 
-## Abstract classes
+## Classes abstratas {id="abstract-classes"}
 
-In Kotlin, abstract classes are classes that can't be instantiated directly. They are designed to be inherited by other 
-classes which define their actual behavior. This behavior is called an _implementation_.
+No Kotlin, classes abstratas são classes que não podem ser instanciadas diretamente. Elas são projetadas para serem herdadas por outras
+classes que definem o comportamento real. Esse comportamento é chamado de _implementação_.
 
-An abstract class can declare abstract properties and functions, which must be implemented 
-by subclasses.
+Uma classe abstrata pode declarar propriedades e funções abstratas, que devem ser implementadas
+pelas subclasses.
 
-Abstract classes can also have constructors. 
-These constructors initialize class properties and enforce required parameters for subclasses.
-Declare an abstract class using the `abstract` keyword:
+Classes abstratas também podem ter construtores.
+Esses construtores inicializam propriedades da classe e impõem parâmetros obrigatórios às subclasses.
+Declare uma classe abstrata usando a palavra-chave `abstract`:
 
 ```kotlin
 abstract class Person(val name: String, val age: Int)
 ```
 
-An abstract class can have both abstract and non-abstract members (properties and functions). 
-To declare a member as abstract, you must use the `abstract` keyword explicitly. 
+Uma classe abstrata pode ter membros abstratos e não abstratos (propriedades e funções).
+Para declarar um membro como abstrato, você deve usar explicitamente a palavra-chave `abstract`.
 
-You don't need to annotate abstract classes or functions with the `open`
-keyword because they are implicitly inheritable by default.
-For more details about the `open` keyword, see [Inheritance](inheritance.md#open-keyword).
+Você não precisa anotar classes ou funções abstratas com a palavra-chave `open`,
+porque elas são implicitamente herdáveis por padrão.
+Para mais detalhes sobre a palavra-chave `open`, consulte [Herança](inheritance.md#open-keyword).
 
-Abstract members don't have an implementation
-in the abstract class.
-You define the implementation in a subclass or inheriting class with an `override` function or property:
+Membros abstratos não têm uma implementação
+na classe abstrata.
+Você define a implementação em uma subclasse ou classe herdeira com uma função ou propriedade `override`:
 
 ```kotlin
 // Abstract class with a primary constructor that declares name and age
@@ -563,12 +563,12 @@ fun main() {
 
 ## Companion objects
 
-In Kotlin, each class can have a [companion object](object-declarations.md#companion-objects). 
-Companion objects are a type of object declaration
-that allows you to access its members using the class name without creating a class instance.
+No Kotlin, cada classe pode ter um [companion object](object-declarations.md#companion-objects).
+Companion objects são um tipo de declaração de objeto
+que permite acessar seus membros usando o nome da classe, sem criar uma instância da classe.
 
-Suppose you need to write a function that can be called without creating an instance of a class, but it is still logically 
-connected to the class (such as a factory function). In that case, you can declare it inside a companion [object declaration](object-declarations.md) within the class:
+Suponha que você precise escrever uma função que possa ser chamada sem criar uma instância de uma classe, mas que ainda esteja logicamente
+ligada à classe (como uma função de fábrica). Nesse caso, você pode declarar a função dentro de um [companion object](object-declarations.md) na classe:
 
 ```kotlin
 // Class with a primary constructor that declares the name property
@@ -590,7 +590,9 @@ fun main() {
 ```
 {kotlin-runnable="true" id="class-with-companion-object"}
 
-If you declare a companion object inside your class,
-you can access its members using only the class name as a qualifier.
+Se você declarar um companion object dentro da sua classe,
+pode acessar os membros dele usando apenas o nome da classe como qualificador.
 
-For more information, see [Companion objects](object-declarations.md#companion-objects).
+Para mais informações, consulte [Companion objects](object-declarations.md#companion-objects).
+
+<!-- ia-translate: true -->
