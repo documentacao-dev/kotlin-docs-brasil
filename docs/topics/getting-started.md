@@ -88,6 +88,5 @@ Da criação de pipelines de dados à colocação de modelos de machine learning
 
 Se tiver alguma dificuldade ou problema, peça ajuda no ![Slack](slack.svg){width=25}{type="joined"} Slack: [peça um convite](https://surveys.jetbrains.com/s3/kotlin-slack-sign-up) ou relate um problema no nosso [rastreador de issues](https://youtrack.jetbrains.com/issues/KT).
 
-Se algo estiver faltando ou parecer confuso nesta página, [compartilhe seu feedback](https://surveys.hotjar.com/d82e82b0-00d9-44a7-b793-0611bf6189df).
 
 <!-- ia-translate: true -->

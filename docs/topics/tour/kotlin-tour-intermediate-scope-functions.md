@@ -288,9 +288,9 @@ O exemplo:
 * Cria a variável `medals` que contém uma lista de strings.
 * Cria a variável `reversedLongUpperCaseMedals` com o tipo `List<String>`.
 * Usa a extension function `.map()` na variável `medals`.
-* Passa uma expressão lambda para `.map()` que referencia `medals` pela palavra-chave `it` e chama a extension function `.uppercase()` nela.
+* Passa uma expressão lambda para `.map()` que referencia cada item de `medals` pela palavra-chave `it` e chama a extension function `.uppercase()` nele.
 * Usa a extension function `.filter()` na variável `medals`.
-* Passa uma expressão lambda como predicado para `.filter()` que referencia `medals` pela palavra-chave `it` e verifica se o item da lista tem mais de 4 caracteres.
+* Passa uma expressão lambda como predicado para `.filter()` que referencia cada item de `medals` pela palavra-chave `it` e verifica se o item da lista tem mais de 4 caracteres.
 * Usa a extension function `.reversed()` na variável `medals`.
 * Atribui o resultado à variável `reversedLongUpperCaseMedals`.
 * Imprime a lista contida na variável `reversedLongUpperCaseMedals`.
