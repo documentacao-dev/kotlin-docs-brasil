@@ -1,20 +1,20 @@
 [//]: # (title: Context parameters)
 
-> Context parameters replace an older experimental feature called [context receivers](whatsnew1620.md#prototype-of-context-receivers-for-kotlin-jvm).
-> You can find their main differences in the [design document for context parameters](https://github.com/Kotlin/KEEP/blob/master/proposals/context-parameters.md#summary-of-changes-from-the-previous-proposal).
-> To migrate from context receivers to context
-> parameters, you can use assisted support in IntelliJ IDEA, as described in
-> the related [blog post](https://blog.jetbrains.com/kotlin/2025/04/update-on-context-parameters/).
+> Os context parameters substituem um recurso experimental mais antigo chamado [context receivers](whatsnew1620.md#prototype-of-context-receivers-for-kotlin-jvm).
+> Você encontra as principais diferenças no [documento de design dos context parameters](https://github.com/Kotlin/KEEP/blob/master/proposals/context-parameters.md#summary-of-changes-from-the-previous-proposal).
+> Para migrar de context receivers para context
+> parameters, você pode usar o suporte assistido no IntelliJ IDEA, como descrito no
+> [post do blog](https://blog.jetbrains.com/kotlin/2025/04/update-on-context-parameters/) relacionado.
 >
 {style="tip"}
 
-Context parameters allow functions and properties to declare dependencies that are implicitly available in the
-surrounding context.
+Context parameters permitem que funções e propriedades declarem dependências que ficam disponíveis de forma implícita no
+contexto ao redor.
 
-With context parameters, you don't need to manually pass around values, such as services or dependencies, that are shared and rarely change across sets of function calls.
+Com context parameters, você não precisa passar manualmente valores, como serviços ou dependências, que são compartilhados e raramente mudam entre conjuntos de chamadas de função.
 
-To declare context parameters for properties and functions, use the `context` keyword
-followed by a list of parameters, with each parameter declared as `name: Type`. Here is an example with a dependency on the `UserService` interface:
+Para declarar context parameters para propriedades e funções, use a palavra-chave `context`
+seguida de uma lista de parâmetros, com cada parâmetro declarado como `name: Type`. Veja um exemplo com uma dependência da interface `UserService`:
 
 ```kotlin
 // UserService defines the dependency required in context 
@@ -56,8 +56,8 @@ fun main() {
 ```
 {kotlin-runnable="true" kotlin-min-compiler-version="2.4"}
 
-You can use `_` as a context parameter name when you don't need to refer to the parameter directly. An anonymous context parameter can still satisfy
-the context parameters required by called functions, but you can't access it by name. To access its value explicitly, use `contextOf<T>()`:
+Você pode usar `_` como nome de context parameter quando não precisar se referir ao parâmetro diretamente. Um context parameter anônimo ainda pode satisfazer
+os context parameters exigidos pelas funções chamadas, mas você não consegue acessá-lo pelo nome. Para acessar o valor explicitamente, use `contextOf<T>()`:
 
 ```kotlin
 // Uses "_" as context parameter name
@@ -72,10 +72,10 @@ fun logWelcome() {
 }
 ```
 
-## Context parameters resolution
+## Resolução de context parameters {id="context-parameters-resolution"}
 
-Kotlin resolves context parameters at the call site by searching for matching context values in the current scope. Kotlin matches them by their type.
-If multiple compatible values exist at the same scope level, the compiler reports an ambiguity:
+O Kotlin resolve os context parameters no ponto de chamada, procurando valores de contexto compatíveis no escopo atual. O Kotlin faz a correspondência pelo tipo.
+Se houver vários valores compatíveis no mesmo nível de escopo, o compilador reporta uma ambiguidade:
 
 ```kotlin
 // UserService defines the dependency required in context
@@ -108,12 +108,12 @@ fun main() {
 }
 ```
 
-### Pass context arguments explicitly
+### Passar argumentos de contexto explicitamente {id="pass-context-arguments-explicitly"}
 <primary-label ref="experimental-opt-in"/>
 
-When overloads differ only by context parameters, a call can become ambiguous if multiple matching context values are available.
+Quando sobrecargas diferem apenas pelos context parameters, uma chamada pode se tornar ambígua se houver vários valores de contexto compatíveis disponíveis.
 
-To resolve the ambiguity, pass an explicit context argument at the call site:
+Para resolver a ambiguidade, passe um argumento de contexto explícito no ponto de chamada:
 
 ```kotlin
 class EmailSender
@@ -139,12 +139,12 @@ fun notifyUser() {
 }
 ```
 
-You can also use explicit context arguments to reduce nesting in some function calls:
+Você também pode usar argumentos de contexto explícitos para reduzir o aninhamento em algumas chamadas de função:
 
-* For a single call, use explicit context arguments to make the call easier to read.
-* If multiple calls use the same context arguments, use the `context()` function.
+* Para uma única chamada, use argumentos de contexto explícitos para tornar a chamada mais fácil de ler.
+* Se várias chamadas usarem os mesmos argumentos de contexto, use a função `context()`.
 
-This feature is [Experimental](components-stability.md#stability-levels-explained). To opt in, add the following compiler option to your build file:
+Este recurso é [Experimental](components-stability.md#stability-levels-explained). Para habilitá-lo, adicione a seguinte opção de compilador ao arquivo de build:
 
 <tabs group="build-system">
 <tab title="Gradle" group-key="gradle">
@@ -179,13 +179,15 @@ kotlin {
 </tab>
 </tabs>
 
-## Restrictions
+## Restrições {id="restrictions"}
 
-Context parameters are in continuous improvement, and some of the current restrictions include:
+Os context parameters estão em constante evolução, e algumas das restrições atuais incluem:
 
-* Constructors can't declare context parameters.
-* Properties with context parameters can't have backing fields or initializers.
-* Properties with context parameters can't use delegation.
+* Construtores não podem declarar context parameters.
+* Propriedades com context parameters não podem ter backing fields nem inicializadores.
+* Propriedades com context parameters não podem usar delegação.
 
-Despite these restrictions, context parameters simplify managing dependencies through simplified dependency injection,
-improved DSL design, and scoped operations.
+Apesar dessas restrições, os context parameters simplificam o gerenciamento de dependências por meio de uma injeção de dependências simplificada,
+um design de DSL aprimorado e operações com escopo definido.
+
+<!-- ia-translate: true -->

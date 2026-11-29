@@ -1,11 +1,10 @@
-[//]: # (title: Using builders with builder type inference)
+[//]: # (title: Usando builders com inferência de tipo de builder)
 
-Kotlin supports _builder type inference_ (or builder inference), which can come in useful when you are working with 
-generic builders. It helps the compiler infer the type arguments of a builder call based on the type information
-about other calls inside its lambda argument.
+O Kotlin oferece suporte à _inferência de tipo de builder_ (ou builder inference), que pode ser útil ao trabalhar com
+builders genéricos. Ela ajuda o compilador a inferir os argumentos de tipo de uma chamada de builder com base nas informações de tipo
+sobre outras chamadas dentro do argumento lambda.
 
-Consider this example of [`buildMap()`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.collections/build-map.html)
-usage:
+Considere este exemplo de uso de [`buildMap()`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.collections/build-map.html):
 
 ```kotlin
 fun addEntryToMap(baseMap: Map<String, Number>, additionalEntry: Pair<String, Int>?) {
@@ -18,34 +17,34 @@ fun addEntryToMap(baseMap: Map<String, Number>, additionalEntry: Pair<String, In
 }
 ```
 
-There is not enough type information here to infer type arguments in a regular way, but builder inference can
-analyze the calls inside the lambda argument. Based on the type information about `putAll()` and `put()` calls,
-the compiler can automatically infer type arguments of the `buildMap()` call into `String` and `Number`. 
-Builder inference allows to omit type arguments while using generic builders.
+Aqui não há informação de tipo suficiente para inferir os argumentos de tipo da forma tradicional, mas a builder inference consegue
+analisar as chamadas dentro do argumento lambda. Com base nas informações de tipo das chamadas `putAll()` e `put()`,
+o compilador consegue inferir automaticamente os argumentos de tipo da chamada `buildMap()` como `String` e `Number`.
+A builder inference permite omitir os argumentos de tipo ao usar builders genéricos.
 
-## Writing your own builders
+## Escrevendo seus próprios builders {id="writing-your-own-builders"}
 
-### Requirements for enabling builder inference
+### Requisitos para habilitar a builder inference {id="requirements-for-enabling-builder-inference"}
 
-> Before Kotlin 1.7.0, enabling builder inference for a builder function required `-Xenable-builder-inference` compiler option. 
-> In 1.7.0 the option is enabled by default.
+> Antes do Kotlin 1.7.0, habilitar a builder inference para uma função builder exigia a opção de compilador `-Xenable-builder-inference`.
+> Na versão 1.7.0, a opção passou a ser habilitada por padrão.
 >
 {style="note"}
 
-To let builder inference work for your own builder, make sure its declaration has a builder lambda parameter of a
-function type with a receiver. There are also two requirements for the receiver type:
+Para que a builder inference funcione com o seu próprio builder, garanta que a declaração dele tenha um parâmetro lambda de builder
+de um tipo de função com receiver. Também há dois requisitos para o tipo do receiver:
 
-1. It should use the type arguments that builder inference is supposed to infer. For example:
+1. Ele deve usar os argumentos de tipo que a builder inference deve inferir. Por exemplo:
    ```kotlin
    fun <V> buildList(builder: MutableList<V>.() -> Unit) { ... }
    ```
    
-   > Note that passing the type parameter's type directly like `fun <T> myBuilder(builder: T.() -> Unit)` is not yet supported.
+   > Observe que passar o tipo do parâmetro de tipo diretamente, como em `fun <T> myBuilder(builder: T.() -> Unit)`, ainda não é permitido.
    > 
    {style="note"}
 
-2. It should provide public members or extensions that contain the corresponding type parameters in their signature. 
-   For example:
+2. Ele deve fornecer membros públicos ou extensões que contenham os parâmetros de tipo correspondentes na assinatura. 
+   Por exemplo:
    ```kotlin
    class ItemHolder<T> {
        private val items = mutableListOf<T>()
@@ -78,14 +77,14 @@ function type with a receiver. There are also two requirements for the receiver 
    }
    ```
 
-### Supported features
+### Recursos disponíveis {id="supported-features"}
 
-Builder inference supports: 
-* Inferring several type arguments
+A builder inference funciona com:
+* Inferência de vários argumentos de tipo
   ```kotlin
   fun <K, V> myBuilder(builder: MutableMap<K, V>.() -> Unit): Map<K, V> { ... }
   ```
-* Inferring type arguments of several builder lambdas within one call including interdependent ones
+* Inferência de argumentos de tipo de várias lambdas de builder em uma mesma chamada, incluindo as interdependentes
   ```kotlin
   fun <K, V> myBuilder(
       listBuilder: MutableList<V>.() -> Unit,
@@ -101,7 +100,7 @@ Builder inference supports:
       // result has Pair<List<Int>, Map<String, Int>> type
   }
   ```
-* Inferring type arguments whose type parameters are lambda's parameter or return types
+* Inferência de argumentos de tipo cujos parâmetros de tipo são tipos de parâmetro ou de retorno da lambda
   ```kotlin
   fun <K, V> myBuilder1(
       mapBuilder: MutableMap<K, V>.() -> K
@@ -126,15 +125,15 @@ Builder inference supports:
   }
   ```
 
-## How builder inference works
+## Como a builder inference funciona {id="how-builder-inference-works"}
 
-### Postponed type variables
+### Variáveis de tipo adiadas {id="postponed-type-variables"}
 
-Builder inference works in terms of _postponed type variables_, which appear inside the builder lambda during builder
-inference analysis. A postponed type variable is a type argument's type, which is in the process of inferring.
-The compiler uses it to collect type information about the type argument.
+A builder inference funciona em termos de _variáveis de tipo adiadas_, que aparecem dentro da lambda do builder durante
+a análise de builder inference. Uma variável de tipo adiada é o tipo de um argumento de tipo que está em processo de inferência.
+O compilador a usa para coletar informações de tipo sobre o argumento de tipo.
 
-Consider the example with [`buildList()`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.collections/build-list.html):
+Considere o exemplo com [`buildList()`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.collections/build-list.html):
 
 ```kotlin
 val result = buildList {
@@ -142,11 +141,11 @@ val result = buildList {
 }
 ```
 
-Here `x` has a type of postponed type variable: the `get()` call returns a value of type `E`, but `E` itself is not yet
-fixed. At this moment, a concrete type for `E` is unknown.
+Aqui, `x` tem o tipo de uma variável de tipo adiada: a chamada `get()` retorna um valor do tipo `E`, mas o próprio `E` ainda não
+está fixado. Nesse momento, o tipo concreto de `E` é desconhecido.
 
-When a value of a postponed type variable gets associated with a concrete type, builder inference collects this information
-to infer the resulting type of the corresponding type argument at the end of the builder inference analysis. For example:
+Quando um valor de uma variável de tipo adiada passa a ser associado a um tipo concreto, a builder inference coleta essa informação
+para inferir o tipo resultante do argumento de tipo correspondente ao final da análise. Por exemplo:
 
 ```kotlin
 val result = buildList {
@@ -155,25 +154,25 @@ val result = buildList {
 } // result has the List<String> type inferred
 ```
 
-After the postponed type variable gets assigned to a variable of the `String` type, builder inference gets the information
-that `x` is a subtype of `String`. This assignment is the last statement in the builder lambda, so the builder inference
-analysis ends with the result of inferring the type argument `E` into `String`.
+Depois que a variável de tipo adiada é atribuída a uma variável do tipo `String`, a builder inference obtém a informação
+de que `x` é um subtipo de `String`. Essa atribuição é a última instrução da lambda do builder, então a análise
+de builder inference termina com o resultado da inferência do argumento de tipo `E` como `String`.
 
-Note that you can always call `equals()`, `hashCode()`, and `toString()` functions with a postponed type variable as a
+Observe que você sempre pode chamar as funções `equals()`, `hashCode()` e `toString()` com uma variável de tipo adiada como
 receiver.
 
-### Contributing to builder inference results
+### Contribuindo para os resultados da builder inference {id="contributing-to-builder-inference-results"}
 
-Builder inference can collect different varieties of type information that contribute to the analysis result.
-It considers:
-* Calling methods on a lambda's receiver that use the type parameter's type
+A builder inference pode coletar diferentes tipos de informação de tipo que contribuem para o resultado da análise.
+Ela considera:
+* Chamar métodos no receiver de uma lambda que usam o tipo do parâmetro de tipo
   ```kotlin
   val result = buildList {
       // Type argument is inferred into String based on the passed "value" argument
       add("value")
   } // result has the List<String> type inferred
   ```
-* Specifying the expected type for calls that return the type parameter's type
+* Especificar o tipo esperado para chamadas que retornam o tipo do parâmetro de tipo
   ```kotlin
   val result = buildList {
       // Type argument is inferred into Float based on the expected type
@@ -194,7 +193,7 @@ It considers:
       } // result has the Foo<CharSequence> type
   }
   ```
-* Passing postponed type variables' types into methods that expect concrete types
+* Passar os tipos de variáveis de tipo adiadas para métodos que esperam tipos concretos
   ```kotlin
   fun takeMyLong(x: Long) { ... }
 
@@ -219,7 +218,7 @@ It considers:
       } // result3 has the List<String> type
   }
   ```
-* Taking a callable reference to the lambda receiver's member
+* Obter uma referência de callable para um membro do receiver da lambda
   ```kotlin
   fun main() {
       val result = buildList {
@@ -237,8 +236,8 @@ It considers:
   }
   ```
 
-At the end of the analysis, builder inference considers all collected type information and tries to merge it into 
-the resulting type. See the example.
+No fim da análise, a builder inference considera todas as informações de tipo coletadas e tenta uni-las
+no tipo resultante. Veja o exemplo.
 
 ```kotlin
 val result = buildList { // Inferring postponed type variable E
@@ -250,12 +249,12 @@ val result = buildList { // Inferring postponed type variable E
 } // result has the List<Int> type
 ```
 
-The resulting type is the most specific type that corresponds to the type information collected during the analysis.
-If the given type information is contradictory and cannot be merged, the compiler reports an error.
+O tipo resultante é o tipo mais específico que corresponde às informações de tipo coletadas durante a análise.
+Se as informações de tipo fornecidas forem contraditórias e não puderem ser unidas, o compilador reporta um erro.
 
-Note that the Kotlin compiler uses builder inference only if regular type inference cannot infer a type argument.
-This means you can contribute type information outside a builder lambda, and then builder inference analysis is not
-required. Consider the example:
+Observe que o compilador Kotlin usa a builder inference somente se a inferência de tipo comum não conseguir inferir um argumento de tipo.
+Isso significa que você pode fornecer informações de tipo fora da lambda do builder, e aí a análise
+de builder inference não é necessária. Considere o exemplo:
 
 ```kotlin
 fun someMap() = mutableMapOf<CharSequence, String>()
@@ -270,5 +269,7 @@ fun main() {
 }
 ```
 
-Here a type mismatch appears because the expected type of the map is specified outside the builder lambda. 
-The compiler analyzes all the statements inside with the fixed receiver type `Map<in String, String>`.
+Aqui aparece uma incompatibilidade de tipos porque o tipo esperado do mapa é especificado fora da lambda do builder.
+O compilador analisa todas as instruções internas com o tipo de receiver fixo `Map<in String, String>`.
+
+<!-- ia-translate: true -->

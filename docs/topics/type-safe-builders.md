@@ -1,15 +1,15 @@
-[//]: # (title: Type-safe builders)
+[//]: # (title: Builders com segurança de tipos)
 
-By using well-named functions as builders in combination with [function literals with receiver](lambdas.md#function-literals-with-receiver),
-it is possible to create type-safe, statically-typed builders in Kotlin.
+Ao usar funções com nomes bem escolhidos como builders, em combinação com [expressões lambda com receiver](lambdas.md#function-literals-with-receiver),
+é possível criar builders com segurança de tipos e tipagem estática em Kotlin.
 
-Type-safe builders allow creating Kotlin-based domain-specific languages (DSLs) suitable for building complex hierarchical 
-data structures in a semi-declarative way. Sample use cases for the builders are:
+Builders com segurança de tipos permitem criar DSLs (domain-specific languages, ou linguagens específicas de domínio) baseadas em Kotlin,
+adequadas para construir estruturas de dados hierárquicas complexas de forma semideclarativa. Exemplos de casos de uso para esses builders são:
 
-* Generating markup with Kotlin code, such as [HTML](https://github.com/Kotlin/kotlinx.html) or XML
-* Configuring routes for a web server: [Ktor](https://ktor.io/docs/routing.html)
+* Gerar markup com código Kotlin, como [HTML](https://github.com/Kotlin/kotlinx.html) ou XML
+* Configurar rotas para um servidor web: [Ktor](https://ktor.io/docs/routing.html)
 
-Consider the following code:
+Considere o código a seguir:
 
 ```kotlin
 package html
@@ -206,17 +206,17 @@ fun html(init: HTML.() -> Unit): HTML {
   </body>
 </html>
 ```
-{collapsible="true" collapsed-title="Example output"}
+{collapsible="true" collapsed-title="Exemplo de saída"}
 
-## How it works
+## Como funciona {id="how-it-works"}
 
-Assume that you need to implement a type-safe builder in Kotlin.
-First of all, define the model you want to build. In this case, you need to model HTML tags.
-It is easily done with a bunch of classes.
-For example, `HTML` is a class that describes the `<html>` tag defining children like `<head>` and `<body>`.
-(See its declaration [below](#full-definition-of-the-com-example-html-package).)
+Suponha que você precise implementar um builder com segurança de tipos em Kotlin.
+Antes de tudo, defina o modelo que você quer construir. Nesse caso, você precisa modelar as tags HTML.
+Isso é feito facilmente com um conjunto de classes.
+Por exemplo, `HTML` é uma classe que descreve a tag `<html>`, definindo filhos como `<head>` e `<body>`.
+(Veja a declaração dela [abaixo](#full-definition-of-the-com-example-html-package).)
 
-Now, let's recall why you can say something like this in the code:
+Agora, vamos relembrar por que você consegue escrever algo assim no código:
 
 ```kotlin
 html {
@@ -224,8 +224,8 @@ html {
 }
 ```
 
-`html` is actually a function call that takes a [lambda expression](lambdas.md) as an argument.
-This function is defined as follows:
+`html` é, na verdade, uma chamada de função que recebe uma [expressão lambda](lambdas.md) como argumento.
+Essa função é definida da seguinte forma:
 
 ```kotlin
 fun html(init: HTML.() -> Unit): HTML {
@@ -235,12 +235,12 @@ fun html(init: HTML.() -> Unit): HTML {
 }
 ```
 
-This function takes one parameter named `init`, which is itself a function.
-The type of the function is `HTML.() -> Unit`, which is a *function type with receiver*.
-This means that you need to pass an instance of type `HTML` (a *receiver*) to the function,
-and you can call members of that instance inside the function.
+Essa função recebe um parâmetro chamado `init`, que é ele próprio uma função.
+O tipo dessa função é `HTML.() -> Unit`, que é um *tipo de função com receiver*.
+Isso significa que você precisa passar para a função uma instância do tipo `HTML` (o *receiver*),
+e você pode chamar os membros dessa instância dentro da função.
 
-The receiver can be accessed through the `this` keyword:
+O receiver pode ser acessado pela palavra-chave `this`:
 
 ```kotlin
 html {
@@ -249,9 +249,9 @@ html {
 }
 ```
 
-(`head` and `body` are member functions of `HTML`.)
+(`head` e `body` são funções membro de `HTML`.)
 
-Now, `this` can be omitted, as usual, and you get something that looks very much like a builder already:
+Agora, o `this` pode ser omitido, como de costume, e você já tem algo que se parece muito com um builder:
 
 ```kotlin
 html {
@@ -260,13 +260,13 @@ html {
 }
 ```
 
-So, what does this call do? Let's look at the body of `html` function as defined above.
-It creates a new instance of `HTML`, then it initializes it by calling the function that is passed as an argument
-(in this example, this boils down to calling `head` and `body` on the `HTML` instance), and then it returns this instance. 
-This is exactly what a builder should do.
+Então, o que essa chamada faz? Vamos olhar o corpo da função `html`, definida acima.
+Ela cria uma nova instância de `HTML`, depois a inicializa chamando a função passada como argumento
+(neste exemplo, isso se resume a chamar `head` e `body` na instância de `HTML`) e, por fim, retorna essa instância.
+Exatamente o que um builder deveria fazer.
 
-The `head` and `body` functions in the `HTML` class are defined similarly to `html`. 
-The only difference is that they add the built instances to the `children` collection of the enclosing `HTML` instance:
+As funções `head` e `body` da classe `HTML` são definidas de forma semelhante a `html`.
+A única diferença é que elas adicionam as instâncias criadas à coleção `children` da instância `HTML` que as contém:
 
 ```kotlin
 fun head(init: Head.() -> Unit): Head {
@@ -284,7 +284,7 @@ fun body(init: Body.() -> Unit): Body {
 }
 ```
 
-Actually, these two functions do just the same thing, so you can have a generic version, `initTag`:
+Na prática, essas duas funções fazem exatamente a mesma coisa, então você pode ter uma versão genérica, `initTag`:
 
 ```kotlin
 protected fun <T : Element> initTag(tag: T, init: T.() -> Unit): T {
@@ -294,7 +294,7 @@ protected fun <T : Element> initTag(tag: T, init: T.() -> Unit): T {
 }
 ```
 
-So, now your functions are very simple:
+Agora, suas funções ficam bem simples:
 
 ```kotlin
 fun head(init: Head.() -> Unit) = initTag(Head(), init)
@@ -302,9 +302,9 @@ fun head(init: Head.() -> Unit) = initTag(Head(), init)
 fun body(init: Body.() -> Unit) = initTag(Body(), init)
 ```
 
-And you can use them to build `<head>` and `<body>` tags. 
+E você pode usá-las para construir as tags `<head>` e `<body>`.
 
-One other thing to be discussed here is how you add text to tag bodies. In the example above, you say something like:
+Outro ponto a discutir aqui é como você adiciona texto ao corpo das tags. No exemplo acima, você escreve algo como:
 
 ```kotlin
 html {
@@ -315,10 +315,10 @@ html {
 }
 ```
 
-So basically, you just put a string inside a tag body, but there is this little `+` in front of it,
-so it is a function call that invokes a prefix `unaryPlus()` operation.
-That operation is actually defined by an extension function `unaryPlus()` that is a member of the `TagWithText` abstract 
-class (a parent of `Title`):
+Basicamente, você apenas coloca uma string dentro do corpo da tag, mas há esse pequeno `+` na frente dela,
+então trata-se de uma chamada que invoca a operação de prefixo `unaryPlus()`.
+Essa operação é definida por uma extension function `unaryPlus()`, que é membro da classe abstrata `TagWithText`
+(pai de `Title`):
 
 ```kotlin
 operator fun String.unaryPlus() {
@@ -326,17 +326,17 @@ operator fun String.unaryPlus() {
 }
 ```
 
-So, what the prefix `+` does here is wrapping a string into an instance of `TextElement` and adding it to the `children` collection,
-so that it becomes a proper part of the tag tree.
+Portanto, o que o prefixo `+` faz aqui é encapsular uma string em uma instância de `TextElement` e adicioná-la à coleção `children`,
+para que ela se torne uma parte de fato da árvore de tags.
 
-All this is defined in a package `com.example.html` that is imported at the top of the builder example above.
-In the last section, you can read through the full definition of this package.
+Tudo isso é definido em um pacote `com.example.html`, importado no topo do exemplo de builder acima.
+Na última seção, você pode ler a definição completa desse pacote.
 
-## Scope control: @DslMarker
+## Controle de escopo: @DslMarker {id="scope-control-dslmarker"}
 
-When using DSLs, one might have come across the problem that too many functions can be called in the context. 
-You can call methods of every available [implicit receiver](lambdas.md#function-literals-with-receiver) inside a lambda and therefore get an inconsistent result, 
-like the tag `head` inside another `head`: 
+Ao usar DSLs, você pode ter esbarrado no problema de que funções demais podem ser chamadas no contexto.
+Dentro de uma lambda, você pode chamar métodos de qualquer [receiver implícito](lambdas.md#function-literals-with-receiver) disponível e, por isso, obter um resultado inconsistente,
+como a tag `head` dentro de outra `head`: 
 
 ```kotlin
 html {
@@ -347,14 +347,14 @@ html {
 }
 ```
 
-In this example, only members of the nearest implicit receiver `this@head` must be available; `head()` is a member of the 
-outer receiver `this@html`, so it must be illegal to call it.
+Neste exemplo, apenas os membros do receiver implícito mais próximo, `this@head`, devem estar disponíveis; `head()` é um membro do
+receiver externo `this@html`, então chamá-lo deve ser ilegal.
 
-To address this problem, there is a special mechanism to control receiver scope.
+Para resolver esse problema, existe um mecanismo especial para controlar o escopo do receiver.
 
-To make the compiler start controlling scopes, you only have to annotate the types of all receivers used in the DSL with 
-the same marker annotation.
-For instance, for HTML Builders you declare an annotation `@HtmlTagMarker`:
+Para que o compilador comece a controlar os escopos, basta anotar os tipos de todos os receivers usados na DSL com
+a mesma anotação de marcador.
+Por exemplo, para builders de HTML, você declara uma anotação `@HtmlTagMarker`:
 
 ```kotlin
 @DslMarker
@@ -362,31 +362,31 @@ For instance, for HTML Builders you declare an annotation `@HtmlTagMarker`:
 annotation class HtmlTagMarker
 ```
 
-An annotation class is called a DSL marker if it is annotated with the `@DslMarker` annotation.
+Uma classe de anotação é chamada de marcador de DSL se for anotada com `@DslMarker`.
 
-The `@Target` annotation restricts where `@HtmlTagMarker` can be applied.
-DSL markers only affect scope control when applied to:
+A anotação `@Target` restringe os lugares onde `@HtmlTagMarker` pode ser aplicada.
+Marcadores de DSL afetam o controle de escopo somente quando aplicados a:
 
-* Type declarations (`CLASS`): classes or interfaces used as DSL receivers.
-* Type usages (`TYPE`): receiver types in function type signatures.
-* Type aliases (`TYPEALIAS`): type aliases that expand to DSL receiver types.
+* Declarações de tipo (`CLASS`): classes ou interfaces usadas como receivers de DSL.
+* Usos de tipo (`TYPE`): tipos de receiver em assinaturas de tipos de função.
+* Aliases de tipo (`TYPEALIAS`): aliases de tipo que se expandem para tipos de receiver de DSL.
 
-Applying a DSL marker to other targets (such as functions or properties) has no effect on scope control.
+Aplicar um marcador de DSL a outros alvos (como funções ou propriedades) não tem efeito no controle de escopo.
 
-> For more details on how DSL marker works, see the corresponding [KEEP document](https://github.com/Kotlin/KEEP/blob/main/notes/0005-dsl-marker.md).
+> Para mais detalhes sobre como o marcador de DSL funciona, veja o [documento KEEP](https://github.com/Kotlin/KEEP/blob/main/notes/0005-dsl-marker.md) correspondente.
 >
 {style="note"}
 
-In our DSL, all the tag classes extend the same superclass `Tag`.
-It's enough to annotate only the superclass with `@HtmlTagMarker` and after that the Kotlin compiler will treat all the 
-inherited classes as annotated:
+Na nossa DSL, todas as classes de tag estendem a mesma superclasse `Tag`.
+Basta anotar somente a superclasse com `@HtmlTagMarker`, e a partir daí o compilador Kotlin trata todas as
+classes herdadas como anotadas:
 
 ```kotlin
 @HtmlTagMarker
 abstract class Tag(val name: String) { ... }
 ```
 
-You don't have to annotate the `HTML` or `Head` classes with `@HtmlTagMarker` because their superclass is already annotated:
+Você não precisa anotar as classes `HTML` ou `Head` com `@HtmlTagMarker`, porque a superclasse delas já está anotada:
 
 ```kotlin
 class HTML() : Tag("html") { ... }
@@ -394,7 +394,7 @@ class HTML() : Tag("html") { ... }
 class Head() : Tag("head") { ... }
 ```
 
-After you've added this annotation, the Kotlin compiler knows which implicit receivers are part of the same DSL and allows to call members of the nearest receivers only: 
+Depois de adicionar essa anotação, o compilador Kotlin sabe quais receivers implícitos fazem parte da mesma DSL e permite chamar apenas os membros dos receivers mais próximos: 
 
 ```kotlin
 html {
@@ -405,7 +405,7 @@ html {
 }
 ```
 
-Note that it's still possible to call the members of the outer receiver, but to do that you have to specify this receiver explicitly:
+Observe que ainda é possível chamar os membros do receiver externo, mas, para isso, você precisa especificar esse receiver explicitamente:
 
 ```kotlin
 html {
@@ -416,8 +416,8 @@ html {
 }
 ```
 
-You can also apply the `@DslMarker` annotation directly to [function types](lambdas.md#function-types).
-This requires including `AnnotationTarget.TYPE` in the annotation targets:
+Você também pode aplicar a anotação `@DslMarker` diretamente a [tipos de função](lambdas.md#function-types).
+Para isso, é preciso incluir `AnnotationTarget.TYPE` nos alvos da anotação:
 
 ```kotlin
 @DslMarker
@@ -425,7 +425,7 @@ This requires including `AnnotationTarget.TYPE` in the annotation targets:
 annotation class HtmlTagMarker
 ```
 
-As a result, the `@DslMarker` annotation can be applied to function types, most commonly to lambdas with receivers. For example:
+Como resultado, a anotação `@DslMarker` pode ser aplicada a tipos de função, mais comumente a lambdas com receivers. Por exemplo:
 
 ```kotlin
 fun html(init: @HtmlTagMarker HTML.() -> Unit): HTML { ... }
@@ -435,7 +435,7 @@ fun HTML.head(init: @HtmlTagMarker Head.() -> Unit): Head { ... }
 fun Head.title(init: @HtmlTagMarker Title.() -> Unit): Title { ... }
 ```
 
-When you call these functions, the `@DslMarker` annotation restricts access to outer receivers in the body of a lambda marked with it unless you specify them explicitly:
+Ao chamar essas funções, a anotação `@DslMarker` restringe o acesso aos receivers externos no corpo de uma lambda marcada com ela, a menos que você os especifique explicitamente:
 
 ```kotlin
 html {
@@ -447,11 +447,11 @@ html {
 }
 ```
 
-Only the nearest receiver's members and extensions are accessible within a lambda, preventing unintended interactions between nested scopes.
+Dentro de uma lambda, somente os membros e as extensões do receiver mais próximo ficam acessíveis, o que evita interações não intencionais entre escopos aninhados.
 
-When both a member of an implicit receiver and a declaration from a [context parameter](context-parameters.md) are in a scope with the same name,
-the compiler reports a warning because the implicit receiver is shadowed by the context parameter.
-To resolve this, use a `this` qualifier to explicitly call the receiver, or use `contextOf<T>()` to call the context declaration:
+Quando um membro de um receiver implícito e uma declaração de um [context parameter](context-parameters.md) estão no mesmo escopo com o mesmo nome,
+o compilador emite um aviso, porque o receiver implícito é ofuscado pelo context parameter.
+Para resolver isso, use o qualificador `this` para chamar o receiver explicitamente, ou use `contextOf<T>()` para chamar a declaração de contexto:
 
 ```kotlin
 interface HtmlTag {
@@ -481,11 +481,11 @@ fun test(head: HtmlTag, extraInfo: HtmlTag) {
 }
 ```
 
-### Full definition of the com.example.html package
+### Definição completa do pacote com.example.html {id="full-definition-of-the-com-example-html-package"}
 
-This is how the package `com.example.html` is defined (only the elements used in the example above).
-It builds an HTML tree. It makes heavy use of [extension functions](extensions.md) and
-[lambdas with receiver](lambdas.md#function-literals-with-receiver).
+Assim é definido o pacote `com.example.html` (somente os elementos usados no exemplo acima).
+Ele constrói uma árvore HTML e faz uso intenso de [extension functions](extensions.md) e
+[expressões lambda com receiver](lambdas.md#function-literals-with-receiver).
 
 ```kotlin
 package com.example.html
@@ -585,3 +585,5 @@ fun html(init: HTML.() -> Unit): HTML {
     return html
 }
 ```
+
+<!-- ia-translate: true -->
