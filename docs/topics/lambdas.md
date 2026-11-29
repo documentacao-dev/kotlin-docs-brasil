@@ -1,21 +1,20 @@
-[//]: # (title: Higher-order functions and lambdas)
+[//]: # (title: Funções de ordem superior e lambdas)
 
-Kotlin functions are [first-class](https://en.wikipedia.org/wiki/First-class_function), which means they can
-be stored in variables and data structures, and can be passed as arguments to and returned from other
-[higher-order functions](#higher-order-functions). You can perform any operations on functions that are possible for other
-non-function values.
+Funções em Kotlin são [de primeira classe](https://en.wikipedia.org/wiki/First-class_function), o que significa que podem ser armazenadas em variáveis e estruturas de dados, e podem ser passadas como argumentos para e retornadas de outras
+[funções de ordem superior](#higher-order-functions). Você pode realizar com funções quaisquer operações que são possíveis para outros
+valores que não são funções.
 
-To facilitate this, Kotlin, as a statically typed programming language, uses a family of
-[function types](#function-types) to represent functions, and provides a set of specialized language constructs, such as
-[lambda expressions](#lambda-expressions-and-anonymous-functions).
+Para isso, o Kotlin, como uma linguagem de tipagem estática, usa uma família de
+[tipos de função](#function-types) para representar funções, e oferece um conjunto de construções de linguagem especializadas, como
+[expressões lambda](#lambda-expressions-and-anonymous-functions).
 
-## Higher-order functions
+## Funções de ordem superior {id="higher-order-functions"}
 
-A higher-order function is a function that takes functions as parameters, or returns a function.
+Uma função de ordem superior é uma função que recebe funções como parâmetros ou retorna uma função.
 
-A good example of a higher-order function is the [functional programming idiom `fold`](https://en.wikipedia.org/wiki/Fold_(higher-order_function))
-for collections. It takes an initial accumulator value and a combining function and builds its return value by consecutively
-combining the current accumulator value with each collection element, replacing the accumulator value each time:
+Um bom exemplo de função de ordem superior é o [idioma de programação funcional `fold`](https://en.wikipedia.org/wiki/Fold_(higher-order_function))
+para coleções. Ele recebe um valor inicial de acumulador e uma função de combinação, e constrói seu valor de retorno combinando consecutivamente
+o valor atual do acumulador com cada elemento da coleção, substituindo o valor do acumulador a cada vez:
 
 ```kotlin
 fun <T, R> Collection<T>.fold(
@@ -30,13 +29,13 @@ fun <T, R> Collection<T>.fold(
 }
 ```
 
-In the code above, the `combine` parameter has the [function type](#function-types) `(R, T) -> R`, so it accepts a function
-that takes two arguments of types `R` and `T` and returns a value of type `R`.
-It is [invoked](#invoking-a-function-type-instance) inside the `for` loop, and the return value is then assigned to `accumulator`.
+No código acima, o parâmetro `combine` tem o [tipo de função](#function-types) `(R, T) -> R`, então aceita uma função
+que recebe dois argumentos dos tipos `R` e `T` e retorna um valor do tipo `R`.
+Ele é [invocado](#invoking-a-function-type-instance) dentro do loop `for`, e o valor retornado é então atribuído a `accumulator`.
 
-To call `fold`, you need to pass an [instance of the function type](#instantiating-a-function-type) to it as an argument,
-and lambda expressions ([described in more detail below](#lambda-expressions-and-anonymous-functions)) are widely used for
-this purpose at higher-order function call sites:
+Para chamar `fold`, você precisa passar a ele uma [instância do tipo de função](#instantiating-a-function-type) como argumento,
+e expressões lambda ([descritas em mais detalhes abaixo](#lambda-expressions-and-anonymous-functions)) são amplamente usadas para
+essa finalidade nas chamadas de funções de ordem superior:
 
 ```kotlin
 fun main() {
@@ -66,61 +65,61 @@ fun main() {
 ```
 {kotlin-runnable="true"}
 
-## Function types
+## Tipos de função {id="function-types"}
 
-Kotlin uses function types, such as `(Int) -> String`, for declarations that deal with functions: `val onClick: () -> Unit = ...`.
+O Kotlin usa tipos de função, como `(Int) -> String`, em declarações que lidam com funções: `val onClick: () -> Unit = ...`.
 
-These types have a special notation that corresponds to the signatures of the functions - their parameters and return values:
+Esses tipos têm uma notação especial que corresponde às assinaturas das funções: seus parâmetros e valores de retorno:
 
-* All function types have a parenthesized list of parameter types and a return type: `(A, B) -> C` denotes a type that
-  represents functions that take two arguments of types `A` and `B` and return a value of type `C`.
-  The list of parameter types may be empty, as in `() -> A`. The [`Unit` return type](functions.md#unit-returning-functions)
-  cannot be omitted.
+* Todos os tipos de função têm uma lista entre parênteses de tipos de parâmetros e um tipo de retorno: `(A, B) -> C` denota um tipo que
+  representa funções que recebem dois argumentos dos tipos `A` e `B` e retornam um valor do tipo `C`.
+  A lista de tipos de parâmetros pode estar vazia, como em `() -> A`. O [tipo de retorno `Unit`](functions.md#unit-returning-functions)
+  não pode ser omitido.
 
-* Function types can optionally have an additional *receiver* type, which is specified before the dot in the notation:
-  the type `A.(B) -> C` represents functions that can be called on a receiver object `A` with a parameter `B` and
-  return a value `C`.
-  [Function literals with receiver](#function-literals-with-receiver) are often used along with these types.
+* Tipos de função podem opcionalmente ter um tipo *receiver* adicional, que é especificado antes do ponto na notação:
+  o tipo `A.(B) -> C` representa funções que podem ser chamadas em um objeto receiver `A` com um parâmetro `B` e
+  que retornam um valor `C`.
+  [Literais de função com receiver](#function-literals-with-receiver) são frequentemente usados junto com esses tipos.
 
-* [Suspending functions](coroutines-basics.md) belong to a special kind of function type that have
-  a *suspend* modifier in their notation, such as `suspend () -> Unit` or `suspend A.(B) -> C`.
+* [Funções suspend](coroutines-basics.md) pertencem a um tipo especial de tipo de função que tem
+  um modificador *suspend* na notação, como `suspend () -> Unit` ou `suspend A.(B) -> C`.
 
-The function type notation can optionally include names for the function parameters: `(x: Int, y: Int) -> Point`.
-These names can be used for documenting the meaning of the parameters.
+A notação de tipo de função pode opcionalmente incluir nomes para os parâmetros: `(x: Int, y: Int) -> Point`.
+Esses nomes podem ser usados para documentar o significado dos parâmetros.
 
-To specify that a function type is [nullable](null-safety.md#nullable-types-and-non-nullable-types), use parentheses as follows:
+Para especificar que um tipo de função é [nullable](null-safety.md#nullable-types-and-non-nullable-types), use parênteses assim:
 `((Int, Int) -> Int)?`.
 
-Function types can also be combined using parentheses: `(Int) -> ((Int) -> Unit)`.
+Tipos de função também podem ser combinados usando parênteses: `(Int) -> ((Int) -> Unit)`.
 
-> The arrow notation is right-associative, `(Int) -> (Int) -> Unit` is equivalent to the previous example, but not to `((Int) -> (Int)) -> Unit`.
+> A notação de seta é associativa à direita: `(Int) -> (Int) -> Unit` é equivalente ao exemplo anterior, mas não a `((Int) -> (Int)) -> Unit`.
 >
 {style="note"}
 
-You can also give a function type an alternative name by using [a type alias](type-aliases.md):
+Você também pode dar a um tipo de função um nome alternativo usando [um alias de tipo](type-aliases.md):
 
 ```kotlin
 typealias ClickHandler = (Button, ClickEvent) -> Unit
 ```
 
-### Instantiating a function type
+### Instanciando um tipo de função {id="instantiating-a-function-type"}
 
-There are several ways to obtain an instance of a function type:
+Há várias formas de obter uma instância de um tipo de função:
 
-* Use a code block within a function literal, in one of the following forms:
-    * a [lambda expression](#lambda-expressions-and-anonymous-functions): `{ a, b -> a + b }`,
-    * an [anonymous function](#anonymous-functions): `fun(s: String): Int { return s.toIntOrNull() ?: 0 }`
+* Use um bloco de código dentro de um literal de função, em uma das seguintes formas:
+    * uma [expressão lambda](#lambda-expressions-and-anonymous-functions): `{ a, b -> a + b }`,
+    * uma [função anônima](#anonymous-functions): `fun(s: String): Int { return s.toIntOrNull() ?: 0 }`
 
-  [Function literals with receiver](#function-literals-with-receiver) can be used as values of function types with receiver.
+  [Literais de função com receiver](#function-literals-with-receiver) podem ser usados como valores de tipos de função com receiver.
 
-* Use a callable reference to an existing declaration:
-    * a top-level, local, member, or extension [function](#function-references): `::isOdd`, `String::toInt`,
-    * a top-level, member, or extension [property](#property-references): `List<Int>::size`,
-    * a [constructor](#constructor-references): `::Regex`
+* Use uma referência chamável (callable reference) para uma declaração existente:
+    * uma [função](#function-references) de nível superior, local, membro ou de extensão: `::isOdd`, `String::toInt`,
+    * uma [propriedade](#property-references) de nível superior, membro ou de extensão: `List<Int>::size`,
+    * um [construtor](#constructor-references): `::Regex`
 
-  These include [bound callable references](#bound-and-unbound-references) that point to a member of a particular instance: `foo::toString`.
+  Incluem as [referências chamáveis vinculadas](#bound-and-unbound-references) que apontam para um membro de uma instância específica: `foo::toString`.
 
-* Use instances of a custom class that implements a function type as an interface:
+* Use instâncias de uma classe customizada que implementa um tipo de função como uma interface:
 
 ```kotlin
 class IntTransformer: (Int) -> Int {
@@ -130,15 +129,15 @@ class IntTransformer: (Int) -> Int {
 val intFunction: (Int) -> Int = IntTransformer()
 ```
 
-The compiler can infer the function types for variables if there is enough information:
+O compilador pode inferir os tipos de função de variáveis se houver informação suficiente:
 
 ```kotlin
 val a = { i: Int -> i + 1 } // The inferred type is (Int) -> Int
 ```
 
-*Non-literal* values of function types with and without a receiver are interchangeable, so the receiver can stand in for
-the first parameter, and vice versa. For instance, a value of type `(A, B) -> C` can be passed or assigned where a value
-of type `A.(B) -> C` is expected, and the other way around:
+Valores *não literais* de tipos de função com e sem receiver são intercambiáveis, então o receiver pode substituir
+o primeiro parâmetro, e vice-versa. Por exemplo, um valor do tipo `(A, B) -> C` pode ser passado ou atribuído onde se espera um valor
+do tipo `A.(B) -> C`, e o contrário também:
 
 ```kotlin
 fun main() {
@@ -156,22 +155,22 @@ fun main() {
 ```
 {kotlin-runnable="true"}
 
-> A function type with no receiver is inferred by default, even if a variable is initialized with a reference
-> to an extension function.
-> To alter that, specify the variable type explicitly.
+> Um tipo de função sem receiver é inferido por padrão, mesmo que a variável seja inicializada com uma referência
+> a uma função de extensão.
+> Para mudar isso, especifique o tipo da variável explicitamente.
 >
 {style="note"}
 
-### Invoking a function type instance
+### Invocando uma instância de tipo de função {id="invoking-a-function-type-instance"}
 
-A value of a function type can be invoked by using its [`invoke(...)` operator](operator-overloading.md#invoke-operator):
-`f.invoke(x)` or just `f(x)`.
+Um valor de tipo de função pode ser invocado usando seu [operador `invoke(...)`](operator-overloading.md#invoke-operator):
+`f.invoke(x)` ou simplesmente `f(x)`.
 
-If the value has a receiver type, the receiver object should be passed as the first argument.
-Another way to invoke a value of a function type with receiver is to prepend it with the receiver object,
-as if the value were an [extension function](extensions.md): `1.foo(2)`.
+Se o valor tiver um tipo receiver, o objeto receiver deve ser passado como o primeiro argumento.
+Outra forma de invocar um valor de tipo de função com receiver é colocar o objeto receiver antes dele,
+como se o valor fosse uma [função de extensão](extensions.md): `1.foo(2)`.
 
-Example:
+Exemplo:
 
 ```kotlin
 fun main() {
@@ -190,16 +189,16 @@ fun main() {
 ```
 {kotlin-runnable="true"}
 
-### Inline functions
+### Funções inline {id="inline-functions"}
 
-Sometimes it is beneficial to use [inline functions](inline-functions.md), which provide flexible control flow, for higher-order functions.
+Às vezes é vantajoso usar [funções inline](inline-functions.md), que oferecem fluxo de controle flexível, em funções de ordem superior.
 
-## Callable reference
+## Referência chamável {id="callable-reference"}
 
-Callable references let you refer to a function, property, or constructor without calling or accessing it immediately.
-You can store the reference in a variable, pass it to another function, or invoke it later.
+Referências chamáveis permitem referir-se a uma função, propriedade ou construtor sem chamá-lo ou acessá-lo imediatamente.
+Você pode armazenar a referência em uma variável, passá-la para outra função ou invocá-la depois.
 
-To create a callable reference, use the `::` operator:
+Para criar uma referência chamável, use o operador `::`:
 
 ```kotlin
 fun isOdd(number: Int) = number % 2 != 0
@@ -214,11 +213,11 @@ fun main() {
 ```
 {kotlin-runnable="true"}
 
-Callable-reference objects implement [reflection](reflection.md) interfaces, such as `KFunction` and `KProperty`.
+Objetos de referência chamável implementam interfaces de [reflexão](reflection.md), como `KFunction` e `KProperty`.
 
-### Function references
+### Referências de função {id="function-references"}
 
-Use a function reference to pass or store an existing function as a value. To refer to a top-level or local named function,
+Use uma referência de função para passar ou armazenar uma função existente como valor. Para se referir a uma função nomeada de nível superior ou local,
 use `::functionName`:
 
 ```kotlin
@@ -235,10 +234,10 @@ fun main() {
 ```
 {kotlin-runnable="true"}
 
-Function references belong to one of the [`KFunction<out R>`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.reflect/-k-function/) subtypes, depending on the parameter count.
-For instance, `KFunction3<T1, T2, T3, R>`.
+Referências de função pertencem a um dos subtipos de [`KFunction<out R>`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.reflect/-k-function/), dependendo da quantidade de parâmetros.
+Por exemplo, `KFunction3<T1, T2, T3, R>`.
 
-If several functions have the same name, the compiler uses the expected function type to select the matching overload:
+Se várias funções tiverem o mesmo nome, o compilador usa o tipo de função esperado para selecionar a sobrecarga correspondente:
 
 ```kotlin
 fun parse(value: String) = "String: $value"
@@ -256,13 +255,13 @@ fun main() {
 ```
 {kotlin-runnable="true"}
 
-### Property references
+### Referências de propriedade {id="property-references"}
 
-Use a property reference when you need to pass a statically checked property accessor. For example, another function can
-use the reference to select which value to read or update.
+Use uma referência de propriedade quando precisar passar um acessor de propriedade verificado estaticamente. Por exemplo, outra função pode
+usar a referência para selecionar qual valor ler ou atualizar.
 
-To create a property reference, use the `::` operator. You can read the property by calling the reference as a function
-or by using the `get()` function. A mutable property reference also provides `set()`:
+Para criar uma referência de propriedade, use o operador `::`. Você pode ler a propriedade chamando a referência como uma função
+ou usando a função `get()`. Uma referência de propriedade mutável também fornece `set()`:
 
 ```kotlin
 var greeting = "Hello"
@@ -305,25 +304,25 @@ fun main() {
 ```
 {kotlin-runnable="true"}
 
-Property-reference types indicate how many receivers are required:
+Os tipos de referência de propriedade indicam quantos receivers são necessários:
 
-* [`KProperty0<V>`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.reflect/-k-property0/) requires no receiver. This includes top-level properties and properties bound to an object.
-* [`KProperty1<T, V>`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.reflect/-k-property1/) requires one receiver.
-* [`KProperty2<D, E, V>`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.reflect/-k-property2/) requires two receivers and represents a member extension property: one receiver for the containing class and another for the extended type.
+* [`KProperty0<V>`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.reflect/-k-property0/) não requer receiver. Isso inclui propriedades de nível superior e propriedades vinculadas a um objeto.
+* [`KProperty1<T, V>`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.reflect/-k-property1/) requer um receiver.
+* [`KProperty2<D, E, V>`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.reflect/-k-property2/) requer dois receivers e representa uma propriedade de extensão de membro: um receiver para a classe que a contém e outro para o tipo estendido.
 
-Mutable properties have corresponding [`KMutableProperty0`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.reflect/-k-mutable-property0/), [`KMutableProperty1`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.reflect/-k-mutable-property1/), and [`KMutableProperty2`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.reflect/-k-mutable-property2/) types.
-Usually, you don't need to write these types explicitly because the compiler infers them from the reference.
+Propriedades mutáveis têm os tipos correspondentes [`KMutableProperty0`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.reflect/-k-mutable-property0/), [`KMutableProperty1`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.reflect/-k-mutable-property1/) e [`KMutableProperty2`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.reflect/-k-mutable-property2/).
+Geralmente, você não precisa escrever esses tipos explicitamente, porque o compilador os infere a partir da referência.
 
-> To discover the property at runtime, use [Kotlin reflection](reflection.md).
+> Para descobrir a propriedade em tempo de execução, use a [reflexão do Kotlin](reflection.md).
 >
 {style="tip"}
 
-### Constructor references
+### Referências de construtor {id="constructor-references"}
 
-Use a constructor reference when an API needs a factory and an existing constructor already has the required parameters
-and return type. The constructor reference lets the API create new instances through a function value.
+Use uma referência de construtor quando uma API precisar de uma fábrica e um construtor existente já tiver os parâmetros
+e o tipo de retorno exigidos. A referência de construtor permite que a API crie novas instâncias por meio de um valor de função.
 
-To create a reference to a constructor, use `::ClassName`:
+Para criar uma referência a um construtor, use `::ClassName`:
 
 ```kotlin
 data class User(val name: String, val age: Int)
@@ -339,16 +338,16 @@ fun main() {
 ```
 {kotlin-runnable="true"}
 
-Callable references to constructors are typed as one of the [`KFunction<out R>`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.reflect/-k-function/) subtypes depending on the parameter count.
+Referências chamáveis a construtores têm como tipo um dos subtipos de [`KFunction<out R>`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.reflect/-k-function/), dependendo da quantidade de parâmetros.
 
-### Bound and unbound references
+### Referências vinculadas e não vinculadas {id="bound-and-unbound-references"}
 
-A reference to a member can be _bound_ and _unbound_:
+Uma referência a um membro pode ser _vinculada_ (bound) e _não vinculada_ (unbound):
 
-* Bound reference captures a particular instance and requires only the function's declared arguments. Use it when every
-  invocation should use the same object.
-* Unbound reference isn't attached to an instance, so its function type includes the receiver. Use it when the caller
-  should provide the object.
+* Uma referência vinculada captura uma instância específica e exige apenas os argumentos declarados da função. Use-a quando cada
+  invocação deve usar o mesmo objeto.
+* Uma referência não vinculada não está ligada a uma instância, então seu tipo de função inclui o receiver. Use-a quando quem chama
+  deve fornecer o objeto.
 
 ```kotlin
 class User(val name: String) {
@@ -371,85 +370,84 @@ fun main() {
 ```
 {kotlin-runnable="true"}
 
-Extension functions follow the same rule. For example, `String::isBlank` is unbound and needs a `String` receiver.
-`"Kotlin"::isBlank` is bound and takes no parameters.
+Funções de extensão seguem a mesma regra. Por exemplo, `String::isBlank` é não vinculada e precisa de um receiver `String`.
+`"Kotlin"::isBlank` é vinculada e não recebe parâmetros.
 
-## Lambda expressions and anonymous functions
+## Expressões lambda e funções anônimas {id="lambda-expressions-and-anonymous-functions"}
 
-Lambda expressions and anonymous functions are *function literals*. Function literals are functions that are not declared
-but are passed immediately as an expression. Consider the following example:
+Expressões lambda e funções anônimas são *literais de função*. Literais de função são funções que não são declaradas,
+mas são passadas imediatamente como uma expressão. Considere o exemplo a seguir:
 
 ```kotlin
 max(strings, { a, b -> a.length < b.length })
 ```
 
-The function `max` is a higher-order function, as it takes a function value as its second argument. This second argument
-is an expression that is itself a function, called a function literal, which is equivalent to the following named function:
+A função `max` é uma função de ordem superior, já que recebe um valor de função como seu segundo argumento. Esse segundo argumento
+é uma expressão que é ela mesma uma função, chamada literal de função, que é equivalente à seguinte função nomeada:
 
 ```kotlin
 fun compare(a: String, b: String): Boolean = a.length < b.length
 ```
 
-You can also create a _suspending lambda expression_ using the `suspend` keyword.
-A suspending lambda has the function type `suspend () -> Unit` and can call other suspending functions:
+Você também pode criar uma _expressão lambda suspend_ usando a palavra-chave `suspend`.
+Uma lambda suspend tem o tipo de função `suspend () -> Unit` e pode chamar outras funções suspend:
 
 ```kotlin
 val suspendingTask = suspend { doSuspendingWork() }
 ```
 
-### Lambda expression syntax
+### Sintaxe de expressão lambda {id="lambda-expression-syntax"}
 
-The full syntactic form of lambda expressions is as follows:
+A forma sintática completa de expressões lambda é a seguinte:
 
 ```kotlin
 val sum: (Int, Int) -> Int = { x: Int, y: Int -> x + y }
 ```
 
-* A lambda expression is always surrounded by curly braces.
-* Parameter declarations in the full syntactic form go inside curly braces and have optional type annotations.
-* The body goes after the `->`.
-* If the inferred return type of the lambda is not `Unit`, the last (or possibly single) expression inside the lambda body is treated as the return value.
+* Uma expressão lambda é sempre delimitada por chaves.
+* As declarações de parâmetros, na forma sintática completa, ficam dentro das chaves e têm anotações de tipo opcionais.
+* O corpo vem depois do `->`.
+* Se o tipo de retorno inferido da lambda não for `Unit`, a última expressão (ou a única) dentro do corpo da lambda é tratada como valor de retorno.
 
-If you leave all the optional annotations out, what's left looks like this:
+Se você omitir todas as anotações opcionais, o que sobra fica assim:
 
 ```kotlin
 val sum = { x: Int, y: Int -> x + y }
 ```
 
-### Passing trailing lambdas
+### Passando lambdas no final {id="passing-trailing-lambdas"}
 
-According to Kotlin convention, if the last parameter of a function is a function, then a lambda expression passed as the
-corresponding argument can be placed outside the parentheses:
+De acordo com a convenção do Kotlin, se o último parâmetro de uma função for uma função, a expressão lambda passada como
+argumento correspondente pode ser colocada fora dos parênteses:
 
 ```kotlin
 val product = items.fold(1) { acc, e -> acc * e }
 ```
 
-Such syntax is also known as *trailing lambda*.
+Essa sintaxe também é conhecida como *trailing lambda* (lambda no final).
 
-If the lambda is the only argument in that call, the parentheses can be omitted entirely:
+Se a lambda for o único argumento dessa chamada, os parênteses podem ser omitidos por completo:
 
 ```kotlin
 run { println("...") }
 ```
 
-### it: implicit name of a single parameter
+### it: nome implícito de um único parâmetro {id="it-implicit-name-of-a-single-parameter"}
 
-It's very common for a lambda expression to have only one parameter.
+É muito comum uma expressão lambda ter apenas um parâmetro.
 
-If the compiler can parse the signature without any parameters, the parameter does not need to be declared and `->` can
-be omitted. The parameter will be implicitly declared under the name `it`:
+Se o compilador conseguir inferir a assinatura com um único parâmetro, esse parâmetro não precisa ser declarado, e o `->` pode ser omitido. O parâmetro será declarado implicitamente com o nome `it`:
 
 ```kotlin
 ints.filter { it > 0 } // this literal is of type '(it: Int) -> Boolean'
 ```
 
-### Returning a value from a lambda expression
+### Retornando um valor de uma expressão lambda {id="returning-a-value-from-a-lambda-expression"}
 
-You can explicitly return a value from the lambda using the [qualified return](returns.md#return-to-labels) syntax.
-Otherwise, the value of the last expression is implicitly returned.
+Você pode retornar explicitamente um valor da lambda usando a sintaxe de [return qualificado](returns.md#return-to-labels).
+Caso contrário, o valor da última expressão é retornado implicitamente.
 
-Therefore, the two following snippets are equivalent:
+Portanto, os dois trechos a seguir são equivalentes:
 
 ```kotlin
 ints.filter {
@@ -463,37 +461,37 @@ ints.filter {
 }
 ```
 
-This convention, along with [passing a lambda expression outside of parentheses](#passing-trailing-lambdas), allows for
-[LINQ-style](https://learn.microsoft.com/en-us/dotnet/csharp/programming-guide/concepts/linq/) code:
+Essa convenção, junto com [passar uma expressão lambda fora dos parênteses](#passing-trailing-lambdas), permite um código no
+estilo [LINQ](https://learn.microsoft.com/en-us/dotnet/csharp/programming-guide/concepts/linq/):
 
 ```kotlin
 strings.filter { it.length == 5 }.sortedBy { it }.map { it.uppercase() }
 ```
 
-### Underscore for unused variables
+### Underscore para variáveis não utilizadas {id="underscore-for-unused-variables"}
 
-If the lambda parameter is unused, you can place an underscore instead of its name:
+Se o parâmetro da lambda não for usado, você pode colocar um underscore no lugar do nome dele:
 
 ```kotlin
 map.forEach { (_, value) -> println("$value!") }
 ```
 
-### Destructuring in lambdas
+### Desestruturação em lambdas {id="destructuring-in-lambdas"}
 
-Destructuring in lambdas is described as a part of [destructuring declarations](destructuring-declarations.md#destructuring-in-lambdas).
+A desestruturação em lambdas é descrita como parte das [declarações de desestruturação](destructuring-declarations.md#destructuring-in-lambdas).
 
-### Anonymous functions
+### Funções anônimas {id="anonymous-functions"}
 
-The lambda expression syntax above is missing one thing – the ability to specify the function's return type. In most cases,
-this is unnecessary because the return type can be inferred automatically. However, if you do need to specify it explicitly,
-you can use an alternative syntax: an *anonymous function*.
+A sintaxe de expressão lambda acima não permite uma coisa: especificar o tipo de retorno da função. Na maioria dos casos,
+isso é desnecessário, porque o tipo de retorno pode ser inferido automaticamente. No entanto, se você precisar especificá-lo explicitamente,
+pode usar uma sintaxe alternativa: uma *função anônima*.
 
 ```kotlin
 fun(x: Int, y: Int): Int = x + y
 ```
 
-An anonymous function looks very much like a regular function declaration, except its name is omitted. Its body can be
-either an expression (as shown above) or a block:
+Uma função anônima se parece muito com uma declaração de função comum, exceto que o nome é omitido. O corpo dela pode ser
+uma expressão (como mostrado acima) ou um bloco:
 
 ```kotlin
 fun(x: Int, y: Int): Int {
@@ -501,32 +499,31 @@ fun(x: Int, y: Int): Int {
 }
 ```
 
-The parameters and the return type are specified in the same way as for regular functions, except the parameter types can
-be omitted if they can be inferred from the context:
+Os parâmetros e o tipo de retorno são especificados da mesma forma que em funções comuns, exceto que os tipos dos parâmetros podem
+ser omitidos se puderem ser inferidos do contexto:
 
 ```kotlin
 ints.filter(fun(item) = item > 0)
 ```
 
-The return type inference for anonymous functions works just like for normal functions: the return type is inferred automatically
-for anonymous functions with an expression body, but it has to be specified explicitly (or is assumed to be `Unit`) for anonymous
-functions with a block body.
+A inferência do tipo de retorno em funções anônimas funciona como em funções normais: o tipo de retorno é inferido automaticamente
+para funções anônimas com corpo de expressão, mas precisa ser especificado explicitamente (ou é assumido como `Unit`) para funções anônimas
+com corpo de bloco.
 
-> When passing anonymous functions as parameters, place them inside the parentheses. The shorthand syntax that allows you to leave
-> the function outside the parentheses works only for lambda expressions.
+> Ao passar funções anônimas como parâmetros, coloque-as dentro dos parênteses. A sintaxe abreviada que permite deixar a função fora dos parênteses funciona apenas para expressões lambda.
 >
 {style="note"}
 
-Another difference between lambda expressions and anonymous functions is the behavior of [non-local returns](inline-functions.md#returns).
-A `return`  statement without a label always returns from the function declared with the `fun` keyword. This means that
-a `return` inside a lambda expression will return from the enclosing function, whereas a `return` inside an anonymous
-function will return from the anonymous function itself.
+Outra diferença entre expressões lambda e funções anônimas é o comportamento dos [returns não locais](inline-functions.md#returns).
+Uma instrução `return` sem rótulo sempre retorna da função declarada com a palavra-chave `fun`. Isso significa que
+um `return` dentro de uma expressão lambda retorna da função que a envolve, enquanto um `return` dentro de uma função anônima
+retorna da própria função anônima.
 
 ### Closures
 
-A lambda expression or anonymous function (as well as a [local function](functions.md#local-functions) and an [object expression](object-declarations.md#object-expressions))
-can access its *closure*, which includes the variables declared in the outer scope. The variables captured in the closure
-can be modified in the lambda:
+Uma expressão lambda ou função anônima (assim como uma [função local](functions.md#local-functions) e uma [expressão de objeto](object-declarations.md#object-expressions))
+pode acessar o *closure* dela, que inclui as variáveis declaradas no escopo externo. As variáveis capturadas no closure
+podem ser modificadas dentro da lambda:
 
 ```kotlin
 var sum = 0
@@ -536,36 +533,35 @@ ints.filter { it > 0 }.forEach {
 print(sum)
 ```
 
-### Function literals with receiver
+### Literais de função com receiver {id="function-literals-with-receiver"}
 
-[Function types](#function-types) with receiver, such as `A.(B) -> C`, can be instantiated with a special form of function
-literals – function literals with receiver.
+[Tipos de função](#function-types) com receiver, como `A.(B) -> C`, podem ser instanciados com uma forma especial de literais de função:
+literais de função com receiver.
 
-As mentioned above, Kotlin provides the ability [to call an instance](#invoking-a-function-type-instance) of a function
-type with receiver while providing the *receiver object*.
+Como mencionado acima, o Kotlin permite [chamar uma instância](#invoking-a-function-type-instance) de um tipo de função com receiver fornecendo o *objeto receiver*.
 
-Inside the body of the function literal, the receiver object passed to a call becomes an *implicit* `this`, so that you
-can access the members of that receiver object without any additional qualifiers, or access the receiver object using
-a [`this` expression](this-expressions.md).
+Dentro do corpo do literal de função, o objeto receiver passado na chamada se torna um `this` *implícito*, para que você
+possa acessar os membros desse objeto sem qualificadores adicionais, ou acessar o próprio objeto receiver usando
+uma [expressão `this`](this-expressions.md).
 
-This behavior is similar to that of [extension functions](extensions.md), which also allow you to access the members of
-the receiver object inside the function body.
+Esse comportamento é semelhante ao de [funções de extensão](extensions.md), que também permitem acessar os membros do
+objeto receiver dentro do corpo da função.
 
-Here is an example of a function literal with receiver along with its type, where `plus` is called on the receiver object:
+Aqui está um exemplo de literal de função com receiver junto com seu tipo, em que `plus` é chamado no objeto receiver:
 
 ```kotlin
 val sum: Int.(Int) -> Int = { other -> plus(other) }
 ```
 
-The anonymous function syntax allows you to specify the receiver type of a function literal directly.
-This can be useful if you need to declare a variable of a function type with receiver, and then to use it later.
+A sintaxe de função anônima permite especificar diretamente o tipo receiver de um literal de função.
+Isso pode ser útil se você precisar declarar uma variável de tipo de função com receiver e usá-la depois.
 
 ```kotlin
 val sum = fun Int.(other: Int): Int = this + other
 ```
 
-Lambda expressions can be used as function literals with receiver when the receiver type can be inferred from the context.
-One of the most important examples of their usage is [type-safe builders](type-safe-builders.md):
+Expressões lambda podem ser usadas como literais de função com receiver quando o tipo receiver puder ser inferido do contexto.
+Um dos exemplos mais importantes desse uso são os [builders type-safe](type-safe-builders.md):
 
 ```kotlin
 class HTML {
@@ -583,4 +579,4 @@ html {       // lambda with receiver begins here
 }
 ```
 
-
+<!-- ia-translate: true -->

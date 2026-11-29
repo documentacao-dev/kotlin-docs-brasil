@@ -1,11 +1,11 @@
-[//]: # (title: Functions)
+[//]: # (title: Funções)
 
-To declare a function in Kotlin:
-* Use the `fun` keyword.
-* Specify the parameters in parentheses `()`.
-* Include the [return type](#return-types) if needed.
+Para declarar uma função em Kotlin:
+* Use a palavra-chave `fun`.
+* Especifique os parâmetros entre parênteses `()`.
+* Inclua o [tipo de retorno](#return-types), se necessário.
 
-For example:
+Por exemplo:
 
 ```kotlin
 //sampleStart
@@ -24,34 +24,34 @@ fun main() {
 ```
 {kotlin-runnable="true" validate="false" id="kotlin-function-double"}
 
-## Function usage
+## Uso de funções {id="function-usage"}
 
-Functions are called using the standard approach:
+Funções são chamadas da forma usual:
 
 ```kotlin
 val result = double(2)
 ```
 
-To call a [member](classes.md) or [extension function](extensions.md#extension-functions), use a period `.`:
+Para chamar um [membro](classes.md) ou uma [função de extensão](extensions.md#extension-functions), use um ponto `.`:
 
 ```kotlin
 // Creates an instance of the Stream class and calls read()
 Stream().read()
 ```
 
-### Parameters
+### Parâmetros {id="parameters"}
 
-Declare function parameters using Pascal notation: `name: Type`.
-You must separate parameters using commas and give each parameter a type explicitly:
+Declare os parâmetros de função usando a notação Pascal: `name: Type`.
+Você deve separar os parâmetros com vírgulas e declarar explicitamente o tipo de cada um:
 
 ```kotlin
 fun powerOf(number: Int, exponent: Int): Int { /*...*/ }
 ```
 
-When you pass an object to a function, the compiler passes a copy of the reference to that object.
-The copied reference points to the same object, so the function can modify the object's mutable state.
+Quando você passa um objeto para uma função, o compilador passa uma cópia da referência a esse objeto.
+A referência copiada aponta para o mesmo objeto, então a função pode modificar o estado mutável do objeto.
 
-Function parameters are read-only inside the function body (implicitly declared as `val`), so you can't reassign them:
+Parâmetros de função são somente leitura dentro do corpo da função (implicitamente declarados como `val`), então você não pode reatribuí-los:
 
 ```kotlin
 class Counter(var value: Int)
@@ -62,7 +62,7 @@ fun reset(counter: Counter) {
 }
 ```
 
-You can use a [trailing comma](coding-conventions.md#trailing-commas) when declaring function parameters:
+Você pode usar uma [vírgula final](coding-conventions.md#trailing-commas) ao declarar parâmetros de função:
 
 ```kotlin
 fun powerOf(
@@ -71,24 +71,24 @@ fun powerOf(
 ) { /*...*/ }
 ```
 
-Trailing commas help with refactorings and code maintenance:
-you can move parameters within the declaration without worrying about which is going to be the last one.
+Vírgulas finais ajudam em refatorações e na manutenção do código:
+você pode mover parâmetros dentro da declaração sem se preocupar com qual será o último.
 
-> Kotlin functions can receive other functions as parameters — and be passed as arguments.
-> For more information, see [](lambdas.md).
+> Funções em Kotlin podem receber outras funções como parâmetros e ser passadas como argumentos.
+> Para mais informações, veja [](lambdas.md).
 > 
 {style="note"}
 
-### Parameters with default values {id="parameters-with-default-values"}
+### Parâmetros com valores padrão {id="parameters-with-default-values"}
 
-You can make a function parameter optional by specifying a default value for it.
-Kotlin uses the default value when you call the function without providing an argument that corresponds to that parameter.
-Parameters with default values are also known as _optional parameters_.
+Você pode tornar um parâmetro de função opcional especificando um valor padrão para ele.
+O Kotlin usa o valor padrão quando você chama a função sem fornecer um argumento correspondente a esse parâmetro.
+Parâmetros com valores padrão também são conhecidos como _parâmetros opcionais_.
 
-Optional parameters reduce the need for multiple overloads, since you don't have to declare different versions of a function
-just to allow skipping a parameter with a reasonable default.
+Parâmetros opcionais reduzem a necessidade de múltiplas sobrecargas, já que você não precisa declarar versões diferentes de uma função
+apenas para permitir pular um parâmetro com um padrão razoável.
 
-Set a default value by appending `=` to the parameter declaration:
+Defina um valor padrão acrescentando `=` à declaração do parâmetro:
 
 ```kotlin
 fun read(
@@ -101,8 +101,8 @@ fun read(
 ) { /*...*/ }
 ```
 
-When you declare a parameter **with** a default value before a parameter **without** a default value,
-you can only use the default value by [naming the argument](#named-arguments):
+Quando você declara um parâmetro **com** valor padrão antes de um parâmetro **sem** valor padrão,
+você só pode usar o valor padrão [nomeando o argumento](#named-arguments):
 
 ```kotlin
 fun greeting(
@@ -120,8 +120,8 @@ fun main() {
 ```
 {kotlin-runnable="true" validate="false" id="default-before-ordinary"}
 
-[Trailing lambdas](lambdas.md#passing-trailing-lambdas) are an exception to this rule,
-since the last parameter must correspond to the passed function:
+[Lambdas no final](lambdas.md#passing-trailing-lambdas) são uma exceção a essa regra,
+já que o último parâmetro precisa corresponder à função passada:
 
 ```kotlin
 fun main() {
@@ -145,8 +145,8 @@ greeting() {
 ```
 {kotlin-runnable="true" id="default-before-trailing-lambda"}
 
-[Overriding methods](inheritance.md#overriding-methods) always use the base method's default parameter values.
-When you override a method that has default parameter values, you must omit the default parameter values from the signature:
+[Métodos sobrescritos](inheritance.md#overriding-methods) sempre usam os valores padrão de parâmetros do método da base.
+Ao sobrescrever um método que tem valores padrão de parâmetros, você deve omitir esses valores da assinatura:
 
 ```kotlin
 open class Shape {
@@ -161,11 +161,11 @@ class Rectangle : Shape() {
 }
 ```
 
-#### Non-constant expressions as default values
+#### Expressões não constantes como valores padrão {id="non-constant-expressions-as-default-values"}
 
-You can assign a parameter a default value that isn't constant.
-For example, the default can be the result of a function call or a calculation that uses the values of other arguments,
-like the `len` parameter in this example:
+Você pode atribuir a um parâmetro um valor padrão que não seja constante.
+Por exemplo, o padrão pode ser o resultado de uma chamada de função ou de um cálculo que usa os valores de outros argumentos,
+como o parâmetro `len` neste exemplo:
 
 ```kotlin
 fun read(
@@ -175,13 +175,13 @@ fun read(
 ) { /*...*/ }
 ```
 
-Parameters that refer to the values of other parameters must be declared later in the order.
-In this example, `len` must be declared after `b`.
+Parâmetros que se referem aos valores de outros parâmetros devem ser declarados depois na ordem.
+Neste exemplo, `len` deve ser declarado depois de `b`.
 
-In general, you can assign any expression as the default value of a parameter.
-However, default values are only evaluated when the function is called **without** the corresponding parameter
-and a default value needs to be assigned.
-For example, this function prints out a line only when it is called without the `print` parameter:
+Em geral, você pode atribuir qualquer expressão como valor padrão de um parâmetro.
+No entanto, valores padrão só são avaliados quando a função é chamada **sem** o parâmetro correspondente
+e um valor padrão precisa ser atribuído.
+Por exemplo, esta função imprime uma linha apenas quando é chamada sem o parâmetro `print`:
 
 ```kotlin
 fun main() {
@@ -200,8 +200,8 @@ fun main() {
 ```
 {kotlin-runnable="true" id="non-constant-default"}
 
-If the last parameter in a function declaration has a functional type,
-you can pass the corresponding [lambda](lambdas.md#lambda-expression-syntax) argument either as a named argument or [outside the parentheses](lambdas.md#passing-trailing-lambdas):
+Se o último parâmetro em uma declaração de função tem tipo funcional,
+você pode passar o argumento [lambda](lambdas.md#lambda-expression-syntax) correspondente como argumento nomeado ou [fora dos parênteses](lambdas.md#passing-trailing-lambdas):
 
 ```kotlin
 fun main() {
@@ -227,15 +227,15 @@ fun main() {
 ```
 {kotlin-runnable="true" id="lambda-outside-parentheses"}
 
-### Named arguments
+### Argumentos nomeados {id="named-arguments"}
 
-You can name one or more of a function's arguments when calling it.
-This can be helpful when a function call has many arguments.
-In such cases, it's difficult to associate a value with an argument, especially if it's `null` or a boolean value.
+Você pode nomear um ou mais argumentos de uma função ao chamá-la.
+Isso pode ajudar quando a chamada tem muitos argumentos.
+Nesses casos, é difícil associar um valor a um argumento, especialmente se ele for `null` ou um valor booleano.
 
-When you use named arguments in a function call, you can list them in any order.
+Quando você usa argumentos nomeados em uma chamada de função, pode listá-los em qualquer ordem.
 
-Consider the `reformat()` function, which has 4 arguments with default values:
+Considere a função `reformat()`, que tem 4 argumentos com valores padrão:
 
 ```kotlin
 fun reformat(
@@ -247,7 +247,7 @@ fun reformat(
 ) { /*...*/ }
 ```
 
-When calling this function, you can name some of the arguments:
+Ao chamar essa função, você pode nomear alguns dos argumentos:
 
 ```kotlin
 reformat(
@@ -259,14 +259,14 @@ reformat(
 )
 ```
 
-You can skip all the arguments with default values:
+Você pode pular todos os argumentos com valores padrão:
 
 ```kotlin
 reformat("This is a long String!")
 ```
 
-You can also skip _some_ arguments with default values, rather than omitting them all.
-However, after the first skipped argument, you must name all subsequent arguments:
+Você também pode pular _alguns_ argumentos com valores padrão, em vez de omitir todos.
+No entanto, depois do primeiro argumento pulado, você precisa nomear todos os argumentos seguintes:
 
 ```kotlin
 reformat(
@@ -276,8 +276,8 @@ reformat(
 )
 ```
 
-You can pass a [variable number of arguments](#variable-number-of-arguments-varargs) (`vararg`) by naming the corresponding argument.
-In this example, it's an array:
+Você pode passar um [número variável de argumentos](#variable-number-of-arguments-varargs) (`vararg`) nomeando o argumento correspondente.
+Neste exemplo, é um array:
 
 ```kotlin
 fun mergeStrings(vararg strings: String) { /*...*/ }
@@ -287,27 +287,25 @@ mergeStrings(strings = arrayOf("a", "b", "c"))
 
 <!-- Rationale for named arguments interaction with varargs is here https://youtrack.jetbrains.com/issue/KT-52505#focus=Comments-27-6147916.0-0 -->
 
-> When calling Java functions on the JVM, you can't use the named argument syntax because Java bytecode does not
-> always preserve the names of function parameters.
+> Ao chamar funções Java na JVM, você não pode usar a sintaxe de argumentos nomeados, porque o bytecode Java nem sempre preserva os nomes dos parâmetros de função.
 >
 {style="note"}
 
-### Return types
+### Tipos de retorno {id="return-types"}
 
-When you declare a function with a block body (by putting instructions within curly braces `{}`), you must always specify
-a return type explicitly. The only exception is when the function returns `Unit`,[in which case specifying the return type is optional](#unit-returning-functions).
+Quando você declara uma função com corpo de bloco (colocando instruções entre chaves `{}`), você deve sempre especificar
+um tipo de retorno explicitamente. A única exceção é quando a função retorna `Unit`, [caso em que especificar o tipo de retorno é opcional](#unit-returning-functions).
 
-Kotlin doesn't infer return types for functions with block bodies. Their control flow can be complex, which makes the
-return type unclear to the reader and sometimes even to the compiler. However, Kotlin can infer the return type for
-[single-expression functions](#single-expression-functions) if you don't specify it.
+O Kotlin não infere tipos de retorno para funções com corpo de bloco. O fluxo de controle delas pode ser complexo, o que deixa o
+tipo de retorno pouco claro para quem lê e às vezes até para o compilador. No entanto, o Kotlin pode inferir o tipo de retorno de
+[funções de expressão única](#single-expression-functions) se você não o especificar.
 
-Kotlin functions return a single value, but that value can contain multiple pieces of data. For ways to represent these
-values, see [Return multiple values](#return-multiple-values).
+Funções em Kotlin retornam um único valor, mas esse valor pode conter vários dados. Para formas de representar esses
+valores, veja [Retornar múltiplos valores](#return-multiple-values).
 
-#### Return multiple values
+#### Retornar múltiplos valores {id="return-multiple-values"}
 
-When you need to return multiple related values with distinct meanings, declare a [data class](data-classes.md), even if you only use
-it with one function:
+Quando você precisa retornar vários valores relacionados com significados distintos, declare uma [data class](data-classes.md), mesmo que a use com apenas uma função:
 
 ```kotlin
 data class OrderSummary(
@@ -332,8 +330,8 @@ fun main() {
 ```
 {kotlin-runnable="true" id="return-multiple-values-data-class"}
 
-A data class works well when you need to return multiple values with distinct meanings. If the returned values
-are of the same kind and you want to handle them as a group, consider returning a collection instead:
+Uma data class funciona bem quando você precisa retornar vários valores com significados distintos. Se os valores retornados
+forem do mesmo tipo e você quiser tratá-los como um grupo, considere retornar uma coleção:
 
 ```kotlin
 data class Person(val name: String)
@@ -357,11 +355,11 @@ fun main() {
 ```
 {kotlin-runnable="true" kotlin-min-compiler-version="1.4" id="return-multiple-values-list"}
 
-If you need to return a fixed number of values, you can also use [`Pair`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-pair/) or [`Triple`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-triple/)
-data classes from the standard library. However, their properties have generic names such as `first`, `second`, and `third`,
-which can make the result difficult to understand.
+Se você precisa retornar um número fixo de valores, também pode usar as data classes [`Pair`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-pair/) ou [`Triple`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-triple/)
+da biblioteca padrão. No entanto, as propriedades delas têm nomes genéricos como `first`, `second` e `third`,
+o que pode tornar o resultado difícil de entender.
 
-For example, although the `calculateOrderTotals()` function returns a `Pair`, it's not clear what each `Double` represents:
+Por exemplo, embora a função `calculateOrderTotals()` retorne um `Pair`, não fica claro o que cada `Double` representa:
 
 ```kotlin
 fun calculateOrderTotals(prices: List<Double>): Pair<Double, Double> {
@@ -384,53 +382,52 @@ fun main() {
 ```
 {kotlin-runnable="true" id="return-multiple-values-pair"}
 
-For results with distinct meanings, prefer a data class with descriptive property names, as demonstrated in the 
-[`OrderSummary` data class example](#return-multiple-values).
+Para resultados com significados distintos, prefira uma data class com nomes de propriedades descritivos, como demonstrado no
+[exemplo da data class `OrderSummary`](#return-multiple-values).
 
-### Single-expression functions
+### Funções de expressão única {id="single-expression-functions"}
 
-When the function body consists of a single expression, you can omit the curly braces and specify the body after an `=` symbol:
+Quando o corpo da função consiste em uma única expressão, você pode omitir as chaves e especificar o corpo após o símbolo `=`:
 
 ```kotlin
 fun double(x: Int): Int = x * 2
 ```
 
-Most of the time you don't have to explicitly declare [the return type](#return-types):
+Na maioria das vezes, você não precisa declarar explicitamente [o tipo de retorno](#return-types):
 
 ```kotlin
 // Compiler infers that the function returns Int
 fun double(x: Int) = x * 2
 ```
 
-The compiler can sometimes run into problems when inferring return types from single expressions.
-In such cases, you should add the return type explicitly.
-For example, functions that are recursive or mutually recursive (calling each other)
-and functions with typeless expressions like `fun empty() = null` always require a return type.
+O compilador às vezes encontra problemas ao inferir tipos de retorno a partir de expressões únicas.
+Nesses casos, você deve adicionar o tipo de retorno explicitamente.
+Por exemplo, funções recursivas ou mutuamente recursivas (que chamam umas às outras)
+e funções com expressões sem tipo, como `fun empty() = null`, sempre exigem um tipo de retorno.
 
-When you do use an inferred return type,
-make sure to check the actual result because the compiler may infer a type that is less useful to you.
-In the example above, if you want the `double()` function to return `Number` instead of `Int`, 
-you have to declare this explicitly.
+Quando você usa um tipo de retorno inferido,
+confira o resultado real, porque o compilador pode inferir um tipo menos útil para você.
+No exemplo acima, se você quiser que a função `double()` retorne `Number` em vez de `Int`,
+você precisa declarar isso explicitamente.
 
-If you use a `return` statement inside an expression body, you must specify the return type explicitly:
+Se você usar uma instrução `return` dentro de um corpo de expressão, deve especificar o tipo de retorno explicitamente:
 
 ```kotlin
 fun getDisplayNameOrDefault(userId: String?): String =
     getDisplayName(userId ?: return "default")
 ```
 
-### Unit-returning functions
+### Funções que retornam Unit {id="unit-returning-functions"}
 
-If a function has a block body and no explicit return type, the compiler infers its return type as `Unit`.
+Se uma função tem corpo de bloco e nenhum tipo de retorno explícito, o compilador infere o tipo de retorno dela como `Unit`.
 
-`Unit` is a type that has only one value, also called `Unit`. This value is an [object](object-declarations.md), so only a single `Unit` instance exists.
-Unlike `void` in other programming languages, `Unit` is an actual type, and you can use its value if your code requires one.
-This way functions that produce results and functions that only perform actions fit the same type model: both return a value
-and can be represented by function types or used with generic APIs.
+`Unit` é um tipo que tem apenas um valor, que também se chama `Unit`. Esse valor é um [objeto](object-declarations.md), então existe apenas uma instância de `Unit`.
+Diferente de `void` em outras linguagens, `Unit` é um tipo de verdade, e você pode usar o valor dele se o seu código precisar de um.
+Assim, funções que produzem resultados e funções que apenas executam ações se encaixam no mesmo modelo de tipos: ambas retornam um valor
+e podem ser representadas por tipos de função ou usadas com APIs genéricas.
 
-You don't need to specify `Unit` in function declarations or return its value explicitly. However, you must specify
-`Unit` when it is part of a function type, such as `() -> Unit`. For example, let's declare a `printHello()` function
-without returning `Unit`:
+Você não precisa especificar `Unit` em declarações de função nem retornar o valor dele explicitamente. No entanto, você deve especificar
+`Unit` quando ele faz parte de um tipo de função, como `() -> Unit`. Por exemplo, vamos declarar uma função `printHello()` sem retornar `Unit`:
 
 ```kotlin
 // The declaration of the functional type parameter ('action') still 
@@ -460,7 +457,7 @@ fun main() {
 ```
 {kotlin-runnable="true" validate="false" id="return-unit-implicit"}
 
-This is equivalent to the following more verbose declaration, which specifies the return type and value explicitly:
+Isso é equivalente à declaração a seguir, mais verbosa, que especifica o tipo e o valor de retorno explicitamente:
 
 ```kotlin
 //sampleStart
@@ -492,11 +489,11 @@ fun main() {
 ```
 {kotlin-runnable="true" validate="false" id="return-unit-explicit"}
 
-### Variable number of arguments (varargs)
+### Número variável de argumentos (varargs) {id="variable-number-of-arguments-varargs"}
 
-To pass a variable number of arguments to a function, you can mark one of its parameters
-(usually the last one) with the `vararg` modifier.
-Inside a function, you can use a `vararg`-parameter of type `T` as an array of `T`:
+Para passar um número variável de argumentos para uma função, você pode marcar um dos parâmetros dela
+(geralmente o último) com o modificador `vararg`.
+Dentro da função, você pode usar um parâmetro `vararg` do tipo `T` como um array de `T`:
 
 ```kotlin
 fun <T> asList(vararg ts: T): List<T> {
@@ -507,7 +504,7 @@ fun <T> asList(vararg ts: T): List<T> {
 }
 ```
 
-Then you can pass a variable number of arguments to the function:
+Depois, você pode passar um número variável de argumentos para a função:
 
 ```kotlin
 fun <T> asList(vararg ts: T): List<T> {
@@ -527,14 +524,14 @@ fun main() {
 ```
 {kotlin-runnable="true" validate="false" id="varargs-aslist"}
 
-Only one parameter can be marked as `vararg`.
-If you declare a `vararg` parameter anywhere other than last in the parameter list, you must pass values for the following
-parameters using named arguments.
-If a parameter has a function type, you can also pass its value by placing a lambda outside the parentheses.
+Apenas um parâmetro pode ser marcado como `vararg`.
+Se você declarar um parâmetro `vararg` em qualquer posição que não seja a última da lista, deve passar valores para os parâmetros seguintes
+usando argumentos nomeados.
+Se um parâmetro tiver tipo de função, você também pode passar o valor dele colocando uma lambda fora dos parênteses.
 
-When you call a `vararg`-function, you can pass arguments individually, as in the example of `asList(1, 2, 3)`.
-If you already have an array and want to pass its contents to a function as a `vararg` parameter or as a part of it,
-use the [spread operator](arrays.md#pass-variable-number-of-arguments-to-a-function) by prefixing the array name with `*`:
+Ao chamar uma função `vararg`, você pode passar os argumentos individualmente, como no exemplo de `asList(1, 2, 3)`.
+Se você já tem um array e quer passar o conteúdo dele para uma função como parâmetro `vararg` ou como parte dele,
+use o [operador spread](arrays.md#pass-variable-number-of-arguments-to-a-function) colocando `*` antes do nome do array:
 
 ```kotlin
 fun <T> asList(vararg ts: T): List<T> {
@@ -558,8 +555,8 @@ fun main() {
 ```
 {kotlin-runnable="true" validate="false" id="varargs-aslist-with-array"}
 
-If you want to pass a [primitive type array](arrays.md#primitive-type-arrays)
-as `vararg`, you need to convert it to a regular (typed) array using the [`.toTypedArray()`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/to-typed-array.html) function:
+Se você quiser passar um [array de tipo primitivo](arrays.md#primitive-type-arrays)
+como `vararg`, precisa convertê-lo em um array comum (tipado) usando a função [`.toTypedArray()`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/to-typed-array.html):
 
 ```kotlin
 // 'a' is an IntArray, which is a primitive type array
@@ -567,10 +564,10 @@ val a = intArrayOf(1, 2, 3)
 val list = asList(-1, 0, *a.toTypedArray(), 4)
 ```
 
-### Infix notation
+### Notação infix {id="infix-notation"}
 
-You can declare functions that can be called without parentheses or the period by using the `infix` keyword.
-This can help make simple function calls in your code easier to read.
+Você pode declarar funções que podem ser chamadas sem parênteses nem ponto usando a palavra-chave `infix`.
+Isso pode deixar chamadas simples de função mais fáceis de ler no código.
 
 ```kotlin
 infix fun Int.shl(x: Int): Int { /*...*/ }
@@ -582,29 +579,29 @@ infix fun Int.shl(x: Int): Int { /*...*/ }
 1 shl 2
 ```
 
-Infix functions must meet the following requirements:
+Funções infix precisam atender aos seguintes requisitos:
 
-* They must be member functions of a class or [extension functions](extensions.md).
-* They must have a single parameter.
-* The parameter must not [accept a variable number of arguments](#variable-number-of-arguments-varargs) (`vararg`) and must have
-  no [default value](#parameters-with-default-values).
+* Devem ser funções membro de uma classe ou [funções de extensão](extensions.md).
+* Devem ter um único parâmetro.
+* O parâmetro não pode [aceitar um número variável de argumentos](#variable-number-of-arguments-varargs) (`vararg`) e não pode ter
+  [valor padrão](#parameters-with-default-values).
 
-> Infix function calls have lower precedence than arithmetic operators, type casts, and the `rangeTo` operator.
-> The following expressions are equivalent:
-> * `1 shl 2 + 3` is equivalent to `1 shl (2 + 3)`
-> * `0 until n * 2` is equivalent to `0 until (n * 2)`
-> * `xs union ys as Set<*>` is equivalent to `xs union (ys as Set<*>)`
+> Chamadas de funções infix têm precedência menor que os operadores aritméticos, as conversões de tipo (casts) e o operador `rangeTo`.
+> As expressões a seguir são equivalentes:
+> * `1 shl 2 + 3` é equivalente a `1 shl (2 + 3)`
+> * `0 until n * 2` é equivalente a `0 until (n * 2)`
+> * `xs union ys as Set<*>` é equivalente a `xs union (ys as Set<*>)`
 >
-> On the other hand, an infix function call's precedence is higher than that of the boolean operators `&&` and `||`, `is`-
-> and `in`-checks, and some other operators. These expressions are equivalent as well:
-> * `a && b xor c` is equivalent to `a && (b xor c)`
-> * `a xor b in c` is equivalent to `(a xor b) in c`
+> Por outro lado, a precedência de uma chamada de função infix é maior que a dos operadores booleanos `&&` e `||`, das verificações `is`
+> e `in`, e de alguns outros operadores. Estas expressões também são equivalentes:
+> * `a && b xor c` é equivalente a `a && (b xor c)`
+> * `a xor b in c` é equivalente a `(a xor b) in c`
 >
 {style="note"}
 
-Note that infix functions always require both the receiver and the parameter to be specified.
-When you call a method on the current receiver using the infix notation, use `this` explicitly.
-This ensures unambiguous parsing.
+Observe que funções infix sempre exigem que o receiver e o parâmetro sejam especificados.
+Ao chamar um método no receiver atual usando a notação infix, use `this` explicitamente.
+Isso garante uma análise sem ambiguidades.
 
 ```kotlin
 class MyStringCollection {
@@ -637,16 +634,16 @@ fun main() {
 ```
 {kotlin-runnable="true" id="infix-notation-example"}
 
-## Function scope
+## Escopo de funções {id="function-scope"}
 
-You can declare Kotlin functions at the top level in a file, meaning you do not need to create a class to hold a function.
-Functions can also be declared locally as _member functions_ or _extension functions_.
+Você pode declarar funções Kotlin no nível superior de um arquivo, o que significa que não precisa criar uma classe para conter a função.
+Funções também podem ser declaradas localmente como _funções membro_ ou _funções de extensão_.
 
-### Local functions
+### Funções locais {id="local-functions"}
 
-Kotlin supports local functions, which are functions declared inside other functions.
-For example, the following code implements the Depth-first search algorithm for a given graph.
-The local `dfs()` function inside the outer `dfs()` function to hide the implementation and handle recursive calls:
+O Kotlin permite funções locais, que são funções declaradas dentro de outras funções.
+Por exemplo, o código a seguir implementa o algoritmo de busca em profundidade (Depth-first search) para um grafo dado.
+A função local `dfs()`, dentro da função `dfs()` externa, serve para esconder a implementação e tratar as chamadas recursivas:
 
 ```kotlin
 class Person(val name: String) {
@@ -677,8 +674,8 @@ fun main() {
 ```
 {kotlin-runnable="true" id="local-functions-dfs"}
 
-A local function can access local variables of outer functions (the closure).
-In the case above, the `visited` function parameter can be a local variable:
+Uma função local pode acessar variáveis locais de funções externas (o closure).
+No exemplo acima, o `visited` pode ser uma variável local da função externa:
 
 ```kotlin
 class Person(val name: String) {
@@ -710,9 +707,9 @@ fun main() {
 ```
 {kotlin-runnable="true" id="local-functions-dfs-with-local-variable"}
 
-### Member functions
+### Funções membro {id="member-functions"}
 
-A member function is a function that is defined inside a class or object:
+Uma função membro é uma função definida dentro de uma classe ou objeto:
 
 ```kotlin
 class Sample {
@@ -720,31 +717,31 @@ class Sample {
 }
 ```
 
-To call member functions, write the instance or object name, then add a `.` and write the function name:
+Para chamar funções membro, escreva o nome da instância ou do objeto, depois adicione um `.` e escreva o nome da função:
 
 ```kotlin
 // Creates an instance of the Stream class and calls read()
 Stream().read()
 ```
 
-For more information on classes and overriding members see [Classes](classes.md) and [Inheritance](classes.md#inheritance).
+Para mais informações sobre classes e sobrescrita de membros, veja [Classes](classes.md) e [Herança](classes.md#inheritance).
 
-## Generic functions
+## Funções genéricas {id="generic-functions"}
 
-You can specify generic parameters for a function by using angle brackets `<>` before the function name:
+Você pode especificar parâmetros genéricos para uma função usando colchetes angulares `<>` antes do nome da função:
 
 ```kotlin
 fun <T> singletonList(item: T): List<T> { /*...*/ }
 ```
 
-For more information on generic functions, see [Generics](generics.md).
+Para mais informações sobre funções genéricas, veja [Generics](generics.md).
 
-## Tail recursive functions
+## Funções de recursão de cauda {id="tail-recursive-functions"}
 
-Kotlin supports a style of functional programming known as [tail recursion](https://en.wikipedia.org/wiki/Tail_call).
-For some algorithms that would normally use loops, you can use a recursive function instead without the risk of stack overflow.
-When a function is marked with the `tailrec` modifier and meets the required formal conditions, the compiler optimizes out
-the recursion, leaving behind a fast and efficient loop based version instead:
+O Kotlin permite um estilo de programação funcional conhecido como [recursão de cauda](https://en.wikipedia.org/wiki/Tail_call).
+Para alguns algoritmos que normalmente usariam loops, você pode usar uma função recursiva, sem o risco de estouro de pilha (stack overflow).
+Quando uma função é marcada com o modificador `tailrec` e atende às condições formais exigidas, o compilador otimiza a
+recursão, deixando em seu lugar uma versão em loop rápida e eficiente:
 
 ```kotlin
 import kotlin.math.cos
@@ -757,10 +754,10 @@ tailrec fun findFixPoint(x: Double = 1.0): Double =
     if (abs(x - cos(x)) < eps) x else findFixPoint(cos(x))
 ```
 
-This code calculates the fixed point of cosine (a mathematical constant).
-The function calls `cos()` repeatedly starting at `1.0` until the result no longer changes,
-yielding a result of `0.7390851332151611` for the specified `eps` precision.
-The code is equivalent to this more traditional style:
+Este código calcula o ponto fixo do cosseno (uma constante matemática).
+A função chama `cos()` repetidamente, começando em `1.0`, até que o resultado não mude mais,
+resultando em `0.7390851332151611` para a precisão `eps` especificada.
+O código é equivalente a este estilo mais tradicional:
 
 ```kotlin
 import kotlin.math.cos
@@ -779,12 +776,14 @@ private fun findFixPoint(): Double {
 }
 ```
 
-You can apply the `tailrec` modifier to a function only when it calls itself as its final operation.
-You cannot use tail recursion when there is more code after the recursive call,
-within [`try`/`catch`/`finally` blocks](exceptions.md#handle-exceptions-using-try-catch-blocks),
-or when the function is [open](inheritance.md).
+Você só pode aplicar o modificador `tailrec` a uma função quando ela chama a si mesma como sua última operação.
+Não é possível usar recursão de cauda quando há mais código depois da chamada recursiva,
+dentro de [blocos `try`/`catch`/`finally`](exceptions.md#handle-exceptions-using-try-catch-blocks),
+ou quando a função é [open](inheritance.md).
 
-**See also**:
-* [Inline functions](inline-functions.md)
-* [Extension functions](extensions.md)
-* [Higher-order functions and lambdas](lambdas.md)
+**Veja também**:
+* [Funções inline](inline-functions.md)
+* [Funções de extensão](extensions.md)
+* [Funções de ordem superior e lambdas](lambdas.md)
+
+<!-- ia-translate: true -->
